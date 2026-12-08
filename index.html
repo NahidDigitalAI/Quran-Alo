@@ -6,14 +6,19 @@
   <title>Quran Alo | কুরআন আলো — বাংলা অনুবাদ, শানে নুযুল ও অডিও</title>
   <meta name="description" content="পবিত্র কুরআনের ১১৪টি সূরা, শানে নুযুল, গল্পের আকারে বাংলা ব্যাখ্যা, ব্যাকগ্রাউন্ড অডিও তিলাওয়াত, নামাযের সময়সূচী, তাসবীহ ও আয়াত কার্ড স্টুডিও।" />
 
+  <!-- Favicon & PWA Icons (Relative paths work everywhere) -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+
   <!-- PWA Manifest & Theme -->
-  <link rel="manifest" href="/manifest.json" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#065f46" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Quran Alo" />
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,7 +65,7 @@
   <header class="sticky top-0 z-40 bg-emerald-900 text-white shadow-md">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
-        <img src="/icons/icon-192.png" alt="Quran Alo" class="w-10 h-10 rounded-xl shadow border border-amber-400/50" />
+        <img src="icons/icon-192.png" alt="Quran Alo" class="w-10 h-10 rounded-xl shadow border border-amber-400/50" />
         <div>
           <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-none">কুরআন আলো <span class="text-amber-300 text-sm font-normal">(Quran Alo)</span></h1>
           <p class="text-xs text-emerald-200 mt-0.5">১১৪টি সূরা • শানে নুযুল • ব্যাকগ্রাউন্ড অডিও</p>
@@ -102,7 +107,7 @@
       <!-- App Install Promo Banner (Auto-hides when opened as installed app) -->
       <div id="homeInstallBanner" class="bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 rounded-2xl p-4 shadow flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <img src="/icons/icon-192.png" alt="Quran Alo App" class="w-11 h-11 rounded-xl shadow-md border border-emerald-900/20 shrink-0" />
+          <img src="icons/icon-192.png" alt="Quran Alo App" class="w-11 h-11 rounded-xl shadow-md border border-emerald-900/20 shrink-0" />
           <div>
             <h3 class="font-bold text-sm sm:text-base leading-tight">কুরআন আলো মোবাইল অ্যাপ ইনস্টল করুন</h3>
             <p class="text-xs text-slate-900/85 mt-0.5">এক ক্লিকে হোম স্ক্রিনে যুক্ত করুন — একদম অ্যাপের মতো অফলাইনেও ব্যবহার করুন</p>
@@ -373,7 +378,7 @@
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-emerald-200 dark:border-slate-700 space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <img src="/icons/icon-192.png" alt="Quran Alo" class="w-11 h-11 rounded-xl shadow" />
+          <img src="icons/icon-192.png" alt="Quran Alo" class="w-11 h-11 rounded-xl shadow" />
           <div>
             <h3 class="font-bold text-base text-emerald-900 dark:text-emerald-300">Quran Alo অ্যাপ ইনস্টল</h3>
             <p class="text-xs text-slate-500">আপনার মোবাইলের হোম স্ক্রিনে যুক্ত করুন</p>
@@ -689,7 +694,7 @@
             title: `সূরা ${name}`,
             artist: 'মিশারী রশিদ আল-আফাসী',
             album: 'Quran Alo (কুরআন আলো)',
-            artwork: [{ src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }]
+            artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }]
           });
           navigator.mediaSession.setActionHandler('play', () => audioPlayer.play());
           navigator.mediaSession.setActionHandler('pause', () => audioPlayer.pause());
@@ -990,7 +995,7 @@
     // PWA Service Worker, Full Mobile App Install & Offline Detection
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(console.error);
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
       });
     }
 
