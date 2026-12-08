@@ -1,14 +1,20 @@
 {
+  "id": "/",
   "name": "Quran Alo — কুরআন আলো",
   "short_name": "Quran Alo",
-  "description": "পবিত্র কুরআনের ১১৪টি সূরা, বাংলা অনুবাদ, শানে নুযুল, নামাযের সময়সূচী, তাসবীহ ও অডিও তিলাওয়াত।",
-  "start_url": "/",
+  "description": "পবিত্র কুরআনের ১১৪টি সূরা, শানে নুযুল, গল্পের আকারে বাংলা ব্যাখ্যা, ব্যাকগ্রাউন্ড অডিও তিলাওয়াত, ৬৪ জেলার নামাযের সময়সূচী, তাসবীহ ও আয়াত কার্ড স্টুডিও।",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#022c22",
   "theme_color": "#065f46",
   "lang": "bn",
+  "dir": "ltr",
   "categories": [
     "education",
     "books",
@@ -26,6 +32,41 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "১১৪টি সূরা",
+      "short_name": "সূরা",
+      "url": "/?tab=surahs",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "নামাযের সময়সূচী",
+      "short_name": "নামায",
+      "url": "/?tab=prayer",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "ডিজিটাল তাসবীহ",
+      "short_name": "তাসবীহ",
+      "url": "/?tab=tasbih",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
