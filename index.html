@@ -199,7 +199,42 @@
               <option value="all">সব (১১৪)</option>
               <option value="মাক্কী">মাক্কী</option>
               <option value="মাদানী">মাদানী</option>
+              <option value="completed">✓ পড়া সম্পন্ন</option>
+              <option value="unread">বাকি আছে</option>
+              <option value="offline">📥 অফলাইনে সেভ</option>
             </select>
+          </div>
+        </div>
+
+        <!-- Continue Reading Card (Auto-Resume) + Reading Progress Tracker -->
+        <div class="grid md:grid-cols-2 gap-3.5">
+          <!-- Progress Bar Card -->
+          <div class="bg-emerald-50/70 dark:bg-slate-800/70 rounded-2xl p-4 border border-emerald-100 dark:border-slate-700 flex flex-col justify-center gap-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+              <span class="text-emerald-900 dark:text-emerald-300">📊 আপনার পড়ার অগ্রগতি</span>
+              <span id="pdfProgressLabel" class="text-amber-700 dark:text-amber-400">০ / ১১৪টি সূরা সম্পন্ন (০%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-emerald-200/70 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="pdfProgressBarFill" class="h-full bg-gradient-to-r from-emerald-600 to-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">নোট পড়া শেষ হলে রিডারের নিচে <strong>"✓ পড়া শেষ"</strong> বাটনে ক্লিক করে মার্ক করুন</p>
+          </div>
+
+          <!-- Continue Reading Card -->
+          <div id="continueReadingCard" class="hidden bg-gradient-to-r from-emerald-900 to-teal-900 text-white rounded-2xl p-4 shadow flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">🔖 পড়া চালিয়ে যান</span>
+              <h3 id="continueReadingTitle" class="font-bold text-sm sm:text-base truncate mt-0.5">সূরা আল-বাকারা</h3>
+              <p id="continueReadingMeta" class="text-xs text-emerald-200 mt-0.5">শেষ পঠিত অবস্থান সেভ করা আছে</p>
+            </div>
+            <button id="continueReadingBtn" class="shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow transition">▶ চালিয়ে যান</button>
+          </div>
+          <div id="continueReadingEmpty" class="bg-amber-50/60 dark:bg-slate-800/50 rounded-2xl p-4 border border-amber-200/70 dark:border-slate-700 flex items-center gap-3">
+            <span class="text-2xl">🔖</span>
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-300">অটো-রিজিউম চালু আছে</p>
+              <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">যেকোনো সূরার নোট পড়লে আপনার স্ক্রল অবস্থান অটো সেভ হবে — পরের বার ঠিক সেখান থেকেই পড়তে পারবেন।</p>
+            </div>
           </div>
         </div>
 
@@ -393,8 +428,14 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="playPrevSurah()" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs">⏮</button>
-        <button onclick="playNextSurah()" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs">⏭</button>
+        <select id="qariSelect" onchange="changeQari(this.value)" title="ক্বারী নির্বাচন করুন" class="bg-emerald-900 text-amber-200 border border-emerald-700 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs font-semibold focus:outline-none max-w-[140px] sm:max-w-[190px]">
+          <option value="afs">মিশারী আল-আফাসী</option>
+          <option value="sds">আব্দুর রহমান আস-সুদাইস</option>
+          <option value="s_gmd">সাদ আল-গামদী</option>
+          <option value="basit">আব্দুল বাসিত</option>
+        </select>
+        <button onclick="playPrevSurah()" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs" title="পূর্ববর্তী সূরা">⏮</button>
+        <button onclick="playNextSurah()" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs" title="পরবর্তী সূরা">⏭</button>
       </div>
     </div>
   </div>
@@ -453,6 +494,20 @@
 
       <!-- Controls -->
       <div class="flex flex-wrap items-center gap-1.5">
+        <!-- Play / Pause Current Surah Audio + Qari Switcher -->
+        <div class="inline-flex items-center rounded-lg overflow-hidden border border-emerald-500 shadow">
+          <button id="modalAudioBtn" onclick="toggleModalSurahAudio()" class="inline-flex items-center gap-1 px-2.5 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold transition" title="এই সূরার তিলাওয়াত শুনুন / বন্ধ করুন">
+            <span id="modalAudioIcon">▶</span>
+            <span id="modalAudioLabel">তিলাওয়াত</span>
+          </button>
+          <select id="modalQariSelect" onchange="changeQari(this.value)" title="ক্বারী পরিবর্তন করুন" class="bg-emerald-900 text-amber-200 text-[11px] font-semibold px-1.5 py-1.5 border-l border-emerald-600 focus:outline-none max-w-[105px]">
+            <option value="afs">আফাসী</option>
+            <option value="sds">সুদাইস</option>
+            <option value="s_gmd">গামদী</option>
+            <option value="basit">আব্দুল বাসিত</option>
+          </select>
+        </div>
+
         <!-- Eye-comfort Theme Switcher -->
         <div class="inline-flex rounded-lg bg-emerald-900 p-0.5 border border-emerald-700 text-[11px]" title="পড়ার থিম">
           <button id="pdfThemeBtn-normal" onclick="setPdfVisualTheme('normal')" class="px-2 py-1 rounded-md font-bold bg-amber-500 text-slate-950 transition">☀️</button>
@@ -471,6 +526,8 @@
         <!-- OCR Text Extract Toggle -->
         <button id="ocrToggleBtn" onclick="toggleOcrPanel()" class="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-xs font-semibold transition" title="বাংলা OCR টেক্সট পড়ুন">📝 টেক্সট (OCR)</button>
 
+        <button id="modalOfflineBtn" onclick="toggleOfflineSaveCurrentPdf()" class="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-white text-xs font-semibold transition" title="ইন্টারনেট ছাড়া পড়তে অফলাইনে সেভ করুন">📥 অফলাইন</button>
+        <button onclick="shareCurrentNoteLink()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition" title="ডাইরেক্ট নোট লিংক শেয়ার করুন">📤 শেয়ার</button>
         <a id="modalPdfDownload" href="#" download class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold" title="PDF ডাউনলোড">⬇</a>
         <button onclick="closePdfReaderModal()" class="w-8 h-8 rounded-lg bg-red-600/90 hover:bg-red-600 text-white font-bold text-sm flex items-center justify-center" title="বন্ধ করুন">✕</button>
       </div>
@@ -506,16 +563,20 @@
       </div>
     </div>
 
-    <!-- Bottom Prev / Next Surah Bar -->
-    <div class="bg-emerald-950 text-white border-t border-emerald-800 px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shrink-0 text-xs sm:text-sm">
-      <button onclick="openAdjacentPdf(-1)" class="px-3.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 font-semibold">⬅ পূর্ববর্তী সূরা</button>
-      <div class="flex items-center gap-3">
+    <!-- Bottom Prev / Mark Complete / Next Surah Bar -->
+    <div class="bg-emerald-950 text-white border-t border-emerald-800 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs sm:text-sm">
+      <button onclick="openAdjacentPdf(-1)" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 font-semibold">⬅ পূর্ববর্তী</button>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="modalCompleteBtn" onclick="toggleCurrentSurahComplete()" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-white text-xs font-bold transition">✓ পড়া শেষ</button>
         <button onclick="scrollModalToTop()" class="text-emerald-300 hover:text-white text-xs font-medium">⬆ উপরে</button>
-        <a id="modalPdfNewTab" href="#" target="_blank" rel="noopener" class="text-amber-300 hover:underline text-xs font-medium">নতুন ট্যাবে PDF ↗</a>
+        <a id="modalPdfNewTab" href="#" target="_blank" rel="noopener" class="hidden sm:inline text-amber-300 hover:underline text-xs font-medium">নতুন ট্যাবে PDF ↗</a>
       </div>
-      <button onclick="openAdjacentPdf(1)" class="px-3.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 font-semibold">পরবর্তী সূরা ➡</button>
+      <button onclick="openAdjacentPdf(1)" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 font-semibold">পরবর্তী ➡</button>
     </div>
   </div>
+
+  <!-- App Toast Notification -->
+  <div id="quranAloToast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[90] bg-emerald-950/95 text-amber-200 border border-amber-400/50 px-4 py-2.5 rounded-xl shadow-2xl text-xs sm:text-sm font-semibold text-center max-w-[90vw] transition-opacity"></div>
 
   <!-- Persistent Audio Element -->
   <audio id="quranAloAudio" preload="none" crossorigin="anonymous"></audio>
@@ -704,7 +765,6 @@
     function setSurahFilter(f) {
       currentSurahFilter = f;
       renderSurahList();
-    renderHomePdfGrid();
     }
     function renderSurahList() {
       const q = (document.getElementById('surahSearch').value || '').toLowerCase();
@@ -808,14 +868,48 @@
       switchTab('card');
     }
 
-    // Persistent Background Audio + MediaSession
+    // Persistent Background Audio + Multi-Qari Switcher + MediaSession
     const audioPlayer = document.getElementById('quranAloAudio');
+    const QARIS = {
+      afs: { name: 'মিশারী রশিদ আল-আফাসী', base: 'https://server8.mp3quran.net/afs/' },
+      sds: { name: 'আব্দুর রহমান আস-সুদাইস', base: 'https://server11.mp3quran.net/sds/' },
+      s_gmd: { name: 'সাদ আল-গামদী', base: 'https://server7.mp3quran.net/s_gmd/' },
+      basit: { name: 'আব্দুল বাসিত (মুরাত্তাল)', base: 'https://server7.mp3quran.net/basit/' }
+    };
+    let currentQariKey = localStorage.getItem('quranAloQari_v1') || 'afs';
+    if (!QARIS[currentQariKey]) currentQariKey = 'afs';
+
+    function getSurahAudioUrl(num) {
+      const padded = String(num).padStart(3, '0');
+      return `${QARIS[currentQariKey].base}${padded}.mp3`;
+    }
+
+    function syncQariSelectors() {
+      const s1 = document.getElementById('qariSelect');
+      const s2 = document.getElementById('modalQariSelect');
+      if (s1) s1.value = currentQariKey;
+      if (s2) s2.value = currentQariKey;
+    }
+
+    function changeQari(qariKey) {
+      if (!QARIS[qariKey]) return;
+      currentQariKey = qariKey;
+      localStorage.setItem('quranAloQari_v1', qariKey);
+      syncQariSelectors();
+      const s = SURAHS.find(x => x[0] === currentSurahNum) || SURAHS[0];
+      document.getElementById('audioTitle').textContent = `সূরা ${s[1]} — ${QARIS[currentQariKey].name}`;
+      if (!audioPlayer.paused && audioPlayer.src) {
+        playSurahAudio(s[0], s[1]);
+      }
+      showAppToast(`ক্বারী পরিবর্তন হয়েছে: ${QARIS[currentQariKey].name}`);
+    }
+
     function playSurahAudio(num, name) {
       currentSurahNum = num;
-      const padded = String(num).padStart(3, '0');
-      const url = `https://server8.mp3quran.net/afs/${padded}.mp3`;
+      const qari = QARIS[currentQariKey];
+      const url = getSurahAudioUrl(num);
       if (audioPlayer.src !== url) audioPlayer.src = url;
-      document.getElementById('audioTitle').textContent = `সূরা ${name} — মিশারী রশিদ আল-আফাসী`;
+      document.getElementById('audioTitle').textContent = `সূরা ${name} — ${qari.name}`;
       document.getElementById('audioStatus').textContent = 'লোড হচ্ছে...';
       audioPlayer.play().then(() => {
         document.getElementById('audioPlayPauseBtn').textContent = '⏸';
@@ -823,7 +917,7 @@
         if ('mediaSession' in navigator) {
           navigator.mediaSession.metadata = new MediaMetadata({
             title: `সূরা ${name}`,
-            artist: 'মিশারী রশিদ আল-আফাসী',
+            artist: qari.name,
             album: 'Quran Alo (কুরআন আলো)',
             artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }]
           });
@@ -1759,28 +1853,225 @@
       return `pdfs/${num}.pdf`;
     }
 
+    // =========================================================================
+    // Auto-Resume, Progress Tracker, Direct Share (?note=X), Offline PDF Cache
+    // =========================================================================
+    const PDF_OFFLINE_CACHE_NAME = 'quran-alo-offline-pdfs-v1';
+    let currentLoadedPdfUrl = '';
+    let toastTimer = null;
+
+    function showAppToast(msg) {
+      const el = document.getElementById('quranAloToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function getCompletedPdfs() {
+      try { return JSON.parse(localStorage.getItem('quranAloCompletedPdfs_v1') || '[]'); }
+      catch (e) { return []; }
+    }
+    function saveCompletedPdfs(arr) {
+      localStorage.setItem('quranAloCompletedPdfs_v1', JSON.stringify(arr));
+    }
+
+    function getOfflinePdfs() {
+      try { return JSON.parse(localStorage.getItem('quranAloOfflinePdfs_v1') || '[]'); }
+      catch (e) { return []; }
+    }
+    function saveOfflinePdfs(arr) {
+      localStorage.setItem('quranAloOfflinePdfs_v1', JSON.stringify(arr));
+    }
+
+    function getPdfScrollMap() {
+      try { return JSON.parse(localStorage.getItem('quranAloPdfProgress_v1') || '{}'); }
+      catch (e) { return {}; }
+    }
+    function savePdfScrollForSurah(num, ratio) {
+      const map = getPdfScrollMap();
+      const clamped = Math.max(0, Math.min(1, ratio));
+      const pct = Math.round(clamped * 100);
+      map[String(num)] = { ratio: clamped, pct, ts: Date.now() };
+      localStorage.setItem('quranAloPdfProgress_v1', JSON.stringify(map));
+      localStorage.setItem('quranAloLastReadPdf_v1', JSON.stringify({ num, ratio: clamped, pct, ts: Date.now() }));
+      renderProgressAndContinueUI();
+    }
+
+    function renderProgressAndContinueUI() {
+      const completed = getCompletedPdfs();
+      const count = completed.length;
+      const pct = Math.round((count / 114) * 100);
+      const label = document.getElementById('pdfProgressLabel');
+      const fill = document.getElementById('pdfProgressBarFill');
+      if (label) label.textContent = `${toBanglaDigits(count)} / ১১৪টি সূরা সম্পন্ন (${toBanglaDigits(pct)}%)`;
+      if (fill) fill.style.width = `${pct}%`;
+
+      const card = document.getElementById('continueReadingCard');
+      const empty = document.getElementById('continueReadingEmpty');
+      if (!card || !empty) return;
+      try {
+        const last = JSON.parse(localStorage.getItem('quranAloLastReadPdf_v1') || 'null');
+        if (last && last.num >= 1 && last.num <= 114) {
+          const s = SURAHS.find(x => x[0] === last.num);
+          if (s) {
+            document.getElementById('continueReadingTitle').textContent = `${toBanglaDigits(s[0])}. সূরা ${s[1]} (${s[3]})`;
+            document.getElementById('continueReadingMeta').textContent = `পড়া হয়েছে প্রায় ${toBanglaDigits(last.pct || 0)}% • শেষ অবস্থান সেভ আছে`;
+            document.getElementById('continueReadingBtn').onclick = () => openPdfReaderModal(s[0]);
+            card.classList.remove('hidden');
+            empty.classList.add('hidden');
+            return;
+          }
+        }
+      } catch (e) {}
+      card.classList.add('hidden');
+      empty.classList.remove('hidden');
+    }
+
+    function updateModalCompleteBtn() {
+      const btn = document.getElementById('modalCompleteBtn');
+      if (!btn) return;
+      const done = getCompletedPdfs().includes(modalPdfSurahNum);
+      if (done) {
+        btn.className = 'px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition';
+        btn.textContent = '✅ সম্পন্ন হয়েছে';
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-white text-xs font-bold transition';
+        btn.textContent = '✓ পড়া শেষ';
+      }
+    }
+
+    function toggleCurrentSurahComplete() {
+      let arr = getCompletedPdfs();
+      if (arr.includes(modalPdfSurahNum)) {
+        arr = arr.filter(x => x !== modalPdfSurahNum);
+        showAppToast('সম্পন্ন তালিকা থেকে সরানো হয়েছে');
+      } else {
+        arr.push(modalPdfSurahNum);
+        showAppToast('মাশাআল্লাহ! এই সূরার নোট সম্পন্ন হিসেবে সেভ হয়েছে ✅');
+      }
+      saveCompletedPdfs(arr);
+      updateModalCompleteBtn();
+      renderProgressAndContinueUI();
+      renderHomePdfGrid();
+    }
+
+    function updateModalOfflineBtn() {
+      const btn = document.getElementById('modalOfflineBtn');
+      if (!btn) return;
+      const saved = getOfflinePdfs().includes(modalPdfSurahNum);
+      if (saved) {
+        btn.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition';
+        btn.textContent = '✅ অফলাইনে সেভ';
+      } else {
+        btn.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-white text-xs font-semibold transition';
+        btn.textContent = '📥 অফলাইন';
+      }
+    }
+
+    async function toggleOfflineSaveCurrentPdf() {
+      if (!('caches' in window)) {
+        showAppToast('আপনার ব্রাউজার অফলাইন ক্যাশ সাপোর্ট করে না');
+        return;
+      }
+      if (!currentLoadedPdfUrl) {
+        showAppToast('আগে PDF নোটটি লোড হতে দিন');
+        return;
+      }
+      const btn = document.getElementById('modalOfflineBtn');
+      let list = getOfflinePdfs();
+      const cache = await caches.open(PDF_OFFLINE_CACHE_NAME);
+
+      if (list.includes(modalPdfSurahNum)) {
+        await cache.delete(currentLoadedPdfUrl);
+        list = list.filter(x => x !== modalPdfSurahNum);
+        saveOfflinePdfs(list);
+        updateModalOfflineBtn();
+        renderHomePdfGrid();
+        showAppToast('অফলাইন স্টোরেজ থেকে মুছে ফেলা হয়েছে');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳ সেভ হচ্ছে...';
+      try {
+        const res = await fetch(currentLoadedPdfUrl);
+        if (!res.ok) throw new Error('Fetch failed');
+        await cache.put(currentLoadedPdfUrl, res.clone());
+        list.push(modalPdfSurahNum);
+        saveOfflinePdfs(list);
+        updateModalOfflineBtn();
+        renderHomePdfGrid();
+        showAppToast('✅ অফলাইনে সেভ হয়েছে! এখন নেট ছাড়াও পড়তে পারবেন');
+      } catch (e) {
+        showAppToast('অফলাইনে সেভ করা যায়নি — ইন্টারনেট চেক করুন');
+        updateModalOfflineBtn();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function shareCurrentNoteLink() {
+      const s = SURAHS.find(x => x[0] === modalPdfSurahNum) || [modalPdfSurahNum, `সূরা ${modalPdfSurahNum}`, '', ''];
+      const shareUrl = `${window.location.origin}${window.location.pathname}?note=${modalPdfSurahNum}`;
+      const shareText = `সূরা ${s[1]} (${s[3]}) — বিস্তারিত নোট ও ইনফোগ্রাফিক পড়ুন Quran Alo-তে:`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `সূরা ${s[1]} — Quran Alo`, text: shareText, url: shareUrl });
+          return;
+        } catch (e) {}
+      }
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showAppToast('📤 ডাইরেক্ট নোট লিংক কপি হয়েছে! যেকোনো জায়গায় শেয়ার করুন');
+      } catch (e) {
+        prompt('এই লিংকটি কপি করে শেয়ার করুন:', shareUrl);
+      }
+    }
+
     function renderHomePdfGrid() {
       const grid = document.getElementById('homePdfGrid');
       if (!grid) return;
       const q = (document.getElementById('homePdfSearch')?.value || '').trim().toLowerCase();
       const flt = document.getElementById('homePdfFilter')?.value || 'all';
+      const completed = getCompletedPdfs();
+      const offline = getOfflinePdfs();
       grid.innerHTML = '';
 
-      SURAHS.filter(s => {
-        const matchF = flt === 'all' || s[5] === flt;
+      const filtered = SURAHS.filter(s => {
+        const isDone = completed.includes(s[0]);
+        const isOff = offline.includes(s[0]);
+        let matchF = true;
+        if (flt === 'মাক্কী' || flt === 'মাদানী') matchF = s[5] === flt;
+        else if (flt === 'completed') matchF = isDone;
+        else if (flt === 'unread') matchF = !isDone;
+        else if (flt === 'offline') matchF = isOff;
+
         const matchQ = !q || s[1].toLowerCase().includes(q) || String(s[0]).includes(q) || toBanglaDigits(s[0]).includes(q) || s[3].toLowerCase().includes(q);
         return matchF && matchQ;
-      }).forEach(s => {
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-sm text-slate-500">এই ফিল্টারে কোনো সূরা পাওয়া যায়নি।</div>';
+        return;
+      }
+
+      filtered.forEach(s => {
+        const isDone = completed.includes(s[0]);
+        const isOff = offline.includes(s[0]);
         const card = document.createElement('button');
         card.type = 'button';
         card.onclick = () => openPdfReaderModal(s[0]);
-        card.className = 'text-left bg-gradient-to-br from-emerald-50/70 to-white dark:from-slate-800/80 dark:to-slate-900 hover:from-emerald-100/80 hover:to-amber-50/40 dark:hover:from-slate-800 dark:hover:to-emerald-950/40 p-4 rounded-2xl border border-emerald-100 dark:border-slate-700 hover:border-emerald-500 transition-all shadow-sm hover:shadow flex items-center justify-between gap-3 group';
+        card.className = `text-left bg-gradient-to-br ${isDone ? 'from-emerald-100/80 to-emerald-50/40 dark:from-emerald-950/60 dark:to-slate-900 border-emerald-400/70' : 'from-emerald-50/70 to-white dark:from-slate-800/80 dark:to-slate-900 border-emerald-100 dark:border-slate-700'} hover:border-emerald-500 p-4 rounded-2xl border transition-all shadow-sm hover:shadow flex items-center justify-between gap-3 group`;
         card.innerHTML = `
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-emerald-900 text-amber-300 font-bold text-sm flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition">${toBanglaDigits(s[0])}</div>
+            <div class="w-10 h-10 rounded-xl ${isDone ? 'bg-emerald-600 text-white' : 'bg-emerald-900 text-amber-300'} font-bold text-sm flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition">${isDone ? '✓' : toBanglaDigits(s[0])}</div>
             <div class="min-w-0">
               <div class="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100 truncate">সূরা ${s[1]}</div>
               <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${s[3]} • ${s[5]} • ${toBanglaDigits(s[4])} আয়াত</div>
+              ${(isDone || isOff) ? `<div class="flex flex-wrap gap-1 mt-1">${isDone ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200/80 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-200">✓ সম্পন্ন</span>' : ''}${isOff ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">📥 অফলাইন</span>' : ''}</div>` : ''}
             </div>
           </div>
           <div class="flex flex-col items-end shrink-0 gap-1">
@@ -1824,6 +2115,10 @@
 
       document.getElementById('modalPdfNum').textContent = toBanglaDigits(num);
       document.getElementById('modalPdfTitle').textContent = `সূরা ${s[1]} (${s[3]})`;
+      currentLoadedPdfUrl = '';
+      updateModalAudioBtn();
+      updateModalCompleteBtn();
+      updateModalOfflineBtn();
       document.getElementById('modalPdfMeta').textContent = 'নোট লোড হচ্ছে...';
       document.getElementById('modalPdfStatus').classList.remove('hidden');
       document.getElementById('modalPdfStatus').textContent = '📄 আল্ট্রা-HD নোট লোড হচ্ছে...';
@@ -1881,18 +2176,19 @@
       }
 
       modalPdfDoc = loaded.doc;
+      currentLoadedPdfUrl = loaded.encoded;
       document.getElementById('modalPdfDownload').href = loaded.encoded;
       document.getElementById('modalPdfNewTab').href = loaded.encoded;
       document.getElementById('modalPdfStatus').classList.add('hidden');
       document.getElementById('modalPdfCanvasWrap').classList.remove('hidden');
       document.getElementById('modalPdfBody').scrollTop = 0;
 
-      await renderTiledPdf(token);
+      await renderTiledPdf(token, true);
     }
 
     // লম্বা (10,000px–35,000px) PDF-কে ছোট ছোট ঝকঝকে Ultra-HD স্লাইসে (Tiles) ভাগ করে রেন্ডার করা
     // এতে মোবাইল বা ডেস্কটপে কখনোই ঝাপসা বা ফাঁকা (Blank Canvas) হবে না!
-    async function renderTiledPdf(token = modalPdfToken) {
+    async function renderTiledPdf(token = modalPdfToken, restoreScroll = false) {
       if (!modalPdfDoc) return;
       const wrap = document.getElementById('modalPdfCanvasWrap');
       const bodyEl = document.getElementById('modalPdfBody');
@@ -1999,7 +2295,34 @@
           modalTileObserver.observe(job.slot);
         }
       });
+
+      // Auto-Resume saved scroll position
+      if (restoreScroll && token === modalPdfToken) {
+        const saved = getPdfScrollMap()[String(modalPdfSurahNum)];
+        if (saved && saved.ratio > 0.02) {
+          requestAnimationFrame(() => {
+            const maxScroll = Math.max(0, bodyEl.scrollHeight - bodyEl.clientHeight);
+            bodyEl.scrollTop = Math.round(saved.ratio * maxScroll);
+            showAppToast(`🔖 শেষ পঠিত অবস্থান (${toBanglaDigits(saved.pct)}%) থেকে চালু হয়েছে`);
+          });
+        } else {
+          savePdfScrollForSurah(modalPdfSurahNum, 0);
+        }
+      }
     }
+
+    // Save scroll progress while reading (throttled)
+    let pdfScrollSaveTimer = null;
+    document.getElementById('modalPdfBody').addEventListener('scroll', () => {
+      if (!modalPdfDoc || ocrModeActive) return;
+      clearTimeout(pdfScrollSaveTimer);
+      pdfScrollSaveTimer = setTimeout(() => {
+        const bodyEl = document.getElementById('modalPdfBody');
+        const maxScroll = Math.max(1, bodyEl.scrollHeight - bodyEl.clientHeight);
+        const ratio = bodyEl.scrollTop / maxScroll;
+        savePdfScrollForSurah(modalPdfSurahNum, ratio);
+      }, 300);
+    }, { passive: true });
 
     function zoomModalPdf(delta) {
       if (!modalPdfDoc) return;
@@ -2133,6 +2456,48 @@
       openPdfReaderModal(next);
     }
 
+    function updateModalAudioBtn() {
+      const btn = document.getElementById('modalAudioBtn');
+      const icon = document.getElementById('modalAudioIcon');
+      const label = document.getElementById('modalAudioLabel');
+      if (!btn || !icon || !label) return;
+
+      const isThisSurahPlaying = !audioPlayer.paused && currentSurahNum === modalPdfSurahNum && !!audioPlayer.src;
+      if (isThisSurahPlaying) {
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition';
+        icon.textContent = '⏸';
+        label.textContent = 'বিরতি';
+      } else {
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold transition';
+        icon.textContent = '▶';
+        label.textContent = 'তিলাওয়াত';
+      }
+    }
+
+    function toggleModalSurahAudio() {
+      const s = SURAHS.find(x => x[0] === modalPdfSurahNum) || [modalPdfSurahNum, `সূরা ${modalPdfSurahNum}`];
+      const expectedUrl = getSurahAudioUrl(modalPdfSurahNum);
+
+      if (audioPlayer.src === expectedUrl) {
+        if (audioPlayer.paused) {
+          audioPlayer.play();
+          document.getElementById('audioPlayPauseBtn').textContent = '⏸';
+          document.getElementById('audioStatus').textContent = 'ব্যাকগ্রাউন্ডে চলছে';
+        } else {
+          audioPlayer.pause();
+          document.getElementById('audioPlayPauseBtn').textContent = '▶';
+          document.getElementById('audioStatus').textContent = 'বিরতি দেওয়া হয়েছে';
+        }
+      } else {
+        playSurahAudio(s[0], s[1]);
+      }
+      updateModalAudioBtn();
+    }
+
+    ['play', 'pause', 'ended'].forEach(ev => {
+      audioPlayer.addEventListener(ev, updateModalAudioBtn);
+    });
+
     function closePdfReaderModal() {
       document.getElementById('pdfReaderModal').classList.add('hidden');
       document.body.style.overflow = '';
@@ -2150,11 +2515,20 @@
 
     // Init
     if (localStorage.getItem('quranAloDark') === '1') toggleDarkMode();
+    syncQariSelectors();
     renderDailyAyah();
     renderSurahList();
+    renderProgressAndContinueUI();
+    renderHomePdfGrid();
     renderTopics();
     initPrayerDistricts();
     loadRandomCardAyah();
+
+    // Direct Note Share Link (?note=36)
+    const urlNoteParam = parseInt(new URLSearchParams(window.location.search).get('note') || '', 10);
+    if (urlNoteParam >= 1 && urlNoteParam <= 114) {
+      setTimeout(() => openPdfReaderModal(urlNoteParam), 250);
+    }
   </script>
 </body>
 </html>

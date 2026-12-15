@@ -1,5 +1,6 @@
-const STATIC_CACHE = 'quran-alo-static-v8';
+const STATIC_CACHE = 'quran-alo-static-v10';
 const API_CACHE = 'quran-alo-api-v1';
+const PDF_CACHE = 'quran-alo-offline-pdfs-v1';
 
 const APP_SHELL = [
   './',
@@ -25,7 +26,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== STATIC_CACHE && key !== API_CACHE)
+          .filter((key) => key !== STATIC_CACHE && key !== API_CACHE && key !== PDF_CACHE)
           .map((key) => caches.delete(key))
       )
     )
@@ -45,6 +46,19 @@ self.addEventListener('fetch', (event) => {
     url.hostname.includes('youtu.be') ||
     url.hostname.includes('googlevideo.com')
   ) {
+    return;
+  }
+
+  // Offline-saved PDFs: Cache-First so saved notes work without internet
+  if (url.pathname.toLowerCase().endsWith('.pdf')) {
+    event.respondWith(
+      caches.open(PDF_CACHE).then((cache) =>
+        cache.match(request).then((cachedPdf) => {
+          if (cachedPdf) return cachedPdf;
+          return fetch(request);
+        })
+      )
+    );
     return;
   }
 
