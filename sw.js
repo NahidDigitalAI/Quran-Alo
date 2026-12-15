@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'quran-alo-static-v16';
+const STATIC_CACHE = 'quran-alo-static-v24';
 const API_CACHE = 'quran-alo-api-v1';
 const PDF_CACHE = 'quran-alo-offline-pdfs-v1';
 
@@ -42,9 +42,6 @@ self.addEventListener('fetch', (event) => {
     request.method !== 'GET' ||
     request.headers.has('range') ||
     url.hostname.includes('mp3quran.net') ||
-    url.hostname.includes('youtube.com') ||
-    url.hostname.includes('youtu.be') ||
-    url.hostname.includes('googlevideo.com')
   ) {
     return;
   }

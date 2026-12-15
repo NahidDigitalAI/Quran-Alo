@@ -45,10 +45,14 @@
     }
     body {
       font-family: 'Noto Sans Bengali', sans-serif;
-      padding-bottom: calc(148px + env(safe-area-inset-bottom));
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+    body.has-audio-bar {
+      padding-bottom: calc(144px + env(safe-area-inset-bottom));
     }
     @media (min-width: 768px) {
-      body { padding-bottom: 96px; }
+      body { padding-bottom: 32px; }
+      body.has-audio-bar { padding-bottom: 92px; }
     }
     .arabic-text { font-family: 'Amiri', serif; direction: rtl; line-height: 2.1; }
     .tab-active { background-color: #065f46; color: #ffffff; }
@@ -79,26 +83,28 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-emerald-900 text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
-        <img src="icons/icon-192.png" alt="Quran Alo" class="w-10 h-10 rounded-xl shadow border border-amber-400/50" />
-        <div>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-none">কুরআন আলো <span class="text-amber-300 text-sm font-normal">(Quran Alo)</span></h1>
-          <p class="text-xs text-emerald-200 mt-0.5">১১৪টি সূরা • শানে নুযুল • ব্যাকগ্রাউন্ড অডিও</p>
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchTab('home')">
+        <img src="icons/icon-192.png" alt="Quran Alo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow border border-amber-400/50 shrink-0" />
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-bold tracking-tight leading-none truncate">কুরআন আলো <span class="hidden sm:inline text-amber-300 text-sm font-normal">(Quran Alo)</span></h1>
+          <p class="text-[11px] sm:text-xs text-emerald-200 mt-0.5 truncate">১১৪টি সূরা • শানে নুযুল • PDF নোট</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button onclick="openGlobalSearch()" class="inline-flex items-center gap-1.5 bg-emerald-800 hover:bg-emerald-700 border border-emerald-600/80 text-white text-xs sm:text-sm font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg shadow-sm transition" title="গ্লোবাল কুইক সার্চ (Ctrl+K)">
-          <span>🔍</span><span class="hidden sm:inline">খুঁজুন</span><kbd class="hidden lg:inline-block text-[10px] bg-emerald-950/80 text-amber-300 px-1.5 py-0.5 rounded border border-emerald-700">Ctrl K</kbd>
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <button id="headerHomeBtn" onclick="switchTab('home')" class="hidden inline-flex items-center gap-1 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-bold px-2.5 py-1.5 rounded-lg transition" title="হোম পেজে ফিরুন">
+          <span>🏠</span><span class="hidden sm:inline">হোম</span>
         </button>
-        <button id="installPwaBtn" onclick="triggerAppInstall()" class="inline-flex items-center gap-1 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg shadow transition">
-          <span>📲</span><span>অ্যাপ ইনস্টল</span>
+        <button onclick="openGlobalSearch()" class="inline-flex items-center gap-1 bg-emerald-800 hover:bg-emerald-700 border border-emerald-600/80 text-white text-xs sm:text-sm font-semibold px-2.5 py-1.5 rounded-lg shadow-sm transition" title="খুঁজুন (Ctrl+K)">
+          <span>🔍</span><span class="hidden sm:inline">খুঁজুন</span>
         </button>
-        <button onclick="adjustFont(-1)" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs font-bold" title="ফন্ট ছোট করুন">A-</button>
-        <button onclick="adjustFont(1)" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs font-bold" title="ফন্ট বড় করুন">A+</button>
-        <button onclick="openBackupModal()" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm" title="প্রোগ্রেস ব্যাকআপ ও রিস্টোর">💾</button>
-        <button onclick="toggleDarkMode()" class="bg-emerald-800 hover:bg-emerald-700 px-3 py-1.5 rounded-lg text-xs sm:text-sm" id="darkModeBtn">🌙</button>
+        <button id="installPwaBtn" onclick="triggerAppInstall()" class="inline-flex items-center gap-1 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-2.5 sm:px-3 py-1.5 rounded-lg shadow transition" title="অ্যাপ ইনস্টল">
+          <span>📲</span><span class="hidden md:inline">অ্যাপ ইনস্টল</span>
+        </button>
+        <button onclick="adjustFont(1)" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs font-bold" title="লেখা বড়/স্বাভাবিক করুন">A+</button>
+        <button onclick="openBackupModal()" class="hidden sm:inline-flex bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm" title="ব্যাকআপ ও রিস্টোর">💾</button>
+        <button onclick="toggleDarkMode()" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm" id="darkModeBtn" title="ডার্ক মোড">🌙</button>
       </div>
     </div>
 
@@ -118,6 +124,7 @@
         <button onclick="switchTab('prophets')" id="nav-prophets" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">২৫ নবী</button>
         <button onclick="switchTab('connections')" id="nav-connections" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">সূরার যোগসূত্র</button>
         <button onclick="switchTab('notebook')" id="nav-notebook" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">আমার নোটবুক</button>
+        <button onclick="switchTab('ruqyah')" id="nav-ruqyah" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">রুকইয়াহ শারইয়্যাহ</button>
         <button onclick="switchTab('card')" id="nav-card" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">আয়াত কার্ড স্টুডিও</button>
       </div>
     </nav>
@@ -244,6 +251,27 @@
         </div>
       </div>
 
+      <!-- Mobile All-Features Quick Strip (visible on mobile so every section is 1-tap away) -->
+      <div class="md:hidden space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-bold text-emerald-900 dark:text-emerald-300">⚡ সব ফিচার এক ট্যাপে</span>
+          <button onclick="openBackupModal()" class="text-[11px] font-bold text-amber-700 dark:text-amber-400">💾 ব্যাকআপ</button>
+        </div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 text-xs font-bold">
+          <button onclick="switchTab('surahs')" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-800 text-white shadow-sm">📖 ১১৪ সূরা ও অডিও</button>
+          <button onclick="switchTab('duas')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700">🤲 আযকার ও দোয়া</button>
+          <button onclick="switchTab('asma')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700">✨ ৯৯ নাম</button>
+          <button onclick="switchTab('quiz')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700">🧠 কুইজ</button>
+          <button onclick="switchTab('gallery')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700">🖼️ ইনফোগ্রাফিক</button>
+          <button onclick="switchTab('mood')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700">💬 মুড সান্ত্বনা</button>
+          <button onclick="switchTab('prophets')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700">🕌 ২৫ নবী</button>
+          <button onclick="switchTab('connections')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700">🔗 সূরার যোগসূত্র</button>
+          <button onclick="switchTab('notebook')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700">📝 নোটবুক</button>
+          <button onclick="switchTab('ruqyah')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700">🌿 রুকইয়াহ</button>
+          <button onclick="switchTab('topics')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700">🌿 বিষয়ভিত্তিক</button>
+        </div>
+      </div>
+
       <!-- Quick Access Grid -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div onclick="switchTab('surahs')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
@@ -300,6 +328,11 @@
           <div class="text-2xl mb-2">📝</div>
           <h3 class="font-bold text-base">আয়াত নোটবুক ও ট্যাগ</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">সব সূরার ব্যক্তিগত নোট ও #ট্যাগ ড্যাশবোর্ড</p>
+        </div>
+        <div onclick="switchTab('ruqyah')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">🌿</div>
+          <h3 class="font-bold text-base">রুকইয়াহ শারইয়্যাহ</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">বদনজর, অস্থিরতা ও অসুস্থতায় সুরক্ষার আয়াত-দোয়া</p>
         </div>
         <div onclick="switchTab('prayer')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
           <div class="text-2xl mb-2">🕋</div>
@@ -405,9 +438,21 @@
               <h2 id="detTitle" class="text-2xl sm:text-3xl font-bold mt-1"></h2>
               <p id="detMeaning" class="text-sm text-emerald-200 mt-1"></p>
             </div>
-            <div class="text-right">
+            <div class="flex flex-col items-start sm:items-end gap-2.5">
               <div id="detArabic" class="arabic-text text-3xl text-amber-200"></div>
-              <button id="detPlayAudioBtn" class="mt-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow">▶ ব্যাকগ্রাউন্ড অডিও শুনুন</button>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="detQariSelect" onchange="changeQari(this.value)" title="ক্বারী নির্বাচন করুন" class="bg-emerald-950/90 text-amber-200 border border-amber-400/50 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="afs">মিশারী আল-আফাসী</option>
+                  <option value="sds">আব্দুর রহমান আস-সুদাইস</option>
+                  <option value="s_gmd">সাদ আল-গামদী</option>
+                  <option value="basit">আব্দুল বাসিত</option>
+                </select>
+                <button id="detPlayAudioBtn" onclick="toggleDetailSurahAudio()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow transition flex items-center gap-1.5">
+                  <span id="detAudioIcon">▶</span>
+                  <span id="detAudioLabel">চালু করুন</span>
+                </button>
+                <button type="button" id="autoNextSurahBtn" onclick="toggleAutoNextSurah()" title="একটি সূরা শেষ হলে স্বয়ংক্রিয়ভাবে পরবর্তী সূরা চালু হবে" class="bg-emerald-950/90 hover:bg-emerald-800 text-emerald-200 border border-emerald-600/70 rounded-xl px-3 py-2 text-xs font-bold transition">🔁 অটো নেক্সট: চালু</button>
+              </div>
             </div>
           </div>
         </div>
@@ -441,21 +486,23 @@
         </div>
 
         <!-- Video Section -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="text-lg font-bold text-emerald-800 dark:text-emerald-400">🎬 ভিডিও তিলাওয়াত ও তাফসির</h3>
-            <a id="detYtChannelLink" href="https://youtube.com/@hearnfeel" target="_blank" rel="noopener" class="text-xs sm:text-sm bg-red-600 hover:bg-red-700 text-white px-3.5 py-1.5 rounded-lg font-medium">ইউটিউবে দেখুন (@hearnfeel) ↗</a>
-          </div>
-          <div class="aspect-video w-full rounded-xl overflow-hidden bg-slate-900">
-            <iframe id="detYtFrame" class="w-full h-full" src="" title="YouTube Tafsir" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-        </div>
+
 
         <!-- Full Arabic + Bangla Ayahs -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-bold text-emerald-800 dark:text-emerald-400">📖 মূল আরবি ও বাংলা অনুবাদ</h3>
-            <button onclick="loadFullSurahAyahs()" id="loadAyahsBtn" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm px-4 py-2 rounded-xl font-medium">সম্পূর্ণ সূরা লোড করুন</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-emerald-800 dark:text-emerald-400">📖 সূরার আয়াত ও বাংলা অনুবাদ</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">শুধু বাংলা অর্থ দেখতে <strong class="text-emerald-700 dark:text-emerald-300">"শুধু বাংলা"</strong> বেছে নিন</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <div class="inline-flex rounded-xl bg-emerald-50 dark:bg-slate-800 p-1 border border-emerald-200 dark:border-slate-700 text-xs">
+                <button type="button" onclick="setAyahDisplayMode('bn')" id="ayahMode-bn" class="px-2.5 py-1 rounded-lg font-bold bg-emerald-700 text-white transition">শুধু বাংলা</button>
+                <button type="button" onclick="setAyahDisplayMode('both')" id="ayahMode-both" class="px-2.5 py-1 rounded-lg font-semibold text-slate-700 dark:text-slate-200 transition">আরবি + বাংলা</button>
+                <button type="button" onclick="setAyahDisplayMode('ar')" id="ayahMode-ar" class="px-2.5 py-1 rounded-lg font-semibold text-slate-700 dark:text-slate-200 transition">শুধু আরবি</button>
+              </div>
+              <button onclick="loadFullSurahAyahs()" id="loadAyahsBtn" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm px-4 py-2 rounded-xl font-bold shadow transition">সম্পূর্ণ সূরা লোড করুন</button>
+            </div>
           </div>
           <div id="ayahsContainer" class="space-y-4"></div>
         </div>
@@ -721,6 +768,20 @@
       <div id="notebookCardsGrid" class="grid md:grid-cols-2 gap-4"></div>
     </section>
 
+    <!-- RUQYAH SHARIYYAH GUIDE SECTION -->
+    <section id="tab-ruqyah" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white rounded-3xl p-5 sm:p-6 shadow flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">🌿 কুরআন ও সহীহ হাদীস ভিত্তিক</span>
+          <h2 class="text-xl sm:text-2xl font-bold">রুকইয়াহ শারইয়্যাহ (সুরক্ষা ও আরোগ্যের আয়াত-দোয়া)</h2>
+          <p class="text-xs sm:text-sm text-emerald-200 mt-1">বদনজর, অস্থিরতা, অসুস্থতা ও মানসিক ভারসাম্যহীনতা থেকে সুরক্ষার আয়াত, দোয়া ও পাঠের নিয়ম</p>
+        </div>
+        <div id="ruqyahCatBar" class="flex flex-wrap gap-1.5 text-xs"></div>
+      </div>
+
+      <div id="ruqyahGrid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
     <!-- AYAH CARD STUDIO -->
     <section id="tab-card" class="hidden">
       <div class="grid lg:grid-cols-2 gap-6 items-start">
@@ -764,7 +825,7 @@
   </main>
 
   <!-- Persistent Background Audio Bar (sits above mobile bottom nav) -->
-  <div id="audioBar" class="fixed bottom-[64px] md:bottom-0 left-0 right-0 z-40 bg-emerald-950/95 text-white border-t border-emerald-800 backdrop-blur px-4 py-2.5 shadow-2xl">
+  <div id="audioBar" class="hidden fixed bottom-[64px] md:bottom-0 left-0 right-0 z-40 bg-emerald-950/95 text-white border-t border-emerald-800 backdrop-blur px-3 sm:px-4 py-2 shadow-2xl">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <button onclick="toggleAudioPlay()" id="audioPlayPauseBtn" class="w-10 h-10 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold flex items-center justify-center shrink-0">▶</button>
@@ -773,28 +834,10 @@
           <p id="audioStatus" class="text-xs text-emerald-300">ব্যাকগ্রাউন্ড অডিও প্রস্তুত</p>
         </div>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <select id="qariSelect" onchange="changeQari(this.value)" title="ক্বারী নির্বাচন করুন" class="bg-emerald-900 text-amber-200 border border-emerald-700 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs font-semibold focus:outline-none max-w-[120px] sm:max-w-[175px]">
-          <option value="afs">মিশারী আল-আফাসী</option>
-          <option value="sds">আব্দুর রহমান আস-সুদাইস</option>
-          <option value="s_gmd">সাদ আল-গামদী</option>
-          <option value="basit">আব্দুল বাসিত</option>
-        </select>
-        <select id="audioSpeedSelect" onchange="changeAudioSpeed(this.value)" title="তিলাওয়াতের গতি" class="bg-emerald-900 text-emerald-100 border border-emerald-700 rounded-lg px-1.5 py-1.5 text-[11px] font-bold focus:outline-none">
-          <option value="0.75">0.75x</option>
-          <option value="1" selected>1x</option>
-          <option value="1.25">1.25x</option>
-          <option value="1.5">1.5x</option>
-        </select>
-        <select id="sleepTimerSelect" onchange="setSleepTimer(this.value)" title="স্লিপ টাইমার (সময় শেষে অডিও বন্ধ হবে)" class="bg-emerald-900 text-emerald-100 border border-emerald-700 rounded-lg px-1.5 py-1.5 text-[11px] font-semibold focus:outline-none">
-          <option value="0">🌙 টাইমার</option>
-          <option value="15">🌙 ১৫ মি.</option>
-          <option value="30">🌙 ৩০ মি.</option>
-          <option value="60">🌙 ৬০ মি.</option>
-        </select>
-        <span id="sleepTimerBadge" class="hidden text-[11px] font-bold text-amber-300 bg-emerald-900/90 border border-amber-400/40 px-2 py-1 rounded-lg"></span>
+      <div class="flex items-center gap-1.5 shrink-0">
         <button onclick="playPrevSurah()" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs" title="পূর্ববর্তী সূরা">⏮</button>
         <button onclick="playNextSurah()" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs" title="পরবর্তী সূরা">⏭</button>
+        <button onclick="stopAndHideAudioBar()" class="px-2.5 py-1.5 rounded-lg bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold" title="অডিও বন্ধ করুন">✕</button>
       </div>
     </div>
   </div>
@@ -1097,6 +1140,22 @@
     </div>
   </div>
 
+  <!-- Exit / Leave Confirmation Modal -->
+  <div id="exitConfirmModal" onclick="if(event.target===this) closeExitConfirmModal()" class="hidden fixed inset-0 z-[95] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-emerald-200 dark:border-slate-700 text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-2xl flex items-center justify-center">🚪</div>
+      <div class="space-y-1">
+        <h3 class="font-bold text-lg text-emerald-950 dark:text-white">কুরআন আলো থেকে বের হবেন?</h3>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">আপনি কি ওয়েবসাইট/ট্যাব বন্ধ করতে চান, নাকি হোম পেজে ফিরে যেতে চান?</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <button onclick="returnToHomeFromExitModal()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow transition">🏠 হোম পেজে যান</button>
+        <button onclick="confirmCloseOrLeave()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow transition">হ্যাঁ, বের হব</button>
+      </div>
+      <button onclick="closeExitConfirmModal()" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">থাকুন (বাতিল)</button>
+    </div>
+  </div>
+
   <!-- Progress Backup & Restore Modal -->
   <div id="backupRestoreModal" class="hidden fixed inset-0 z-[80] bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-emerald-200 dark:border-slate-700 space-y-5">
@@ -1265,7 +1324,7 @@
 
     // Navigation
     function switchTab(tab) {
-      ['home','surahs','topics','prayer','tasbih','duas','asma','quiz','gallery','mood','prophets','connections','notebook','card'].forEach(t => {
+      ['home','surahs','topics','prayer','tasbih','duas','asma','quiz','gallery','mood','prophets','connections','notebook','ruqyah','card'].forEach(t => {
         const sec = document.getElementById('tab-' + t);
         const nav = document.getElementById('nav-' + t);
         const mob = document.getElementById('mob-' + t);
@@ -1273,6 +1332,9 @@
         if (nav) nav.classList.toggle('tab-active', t === tab);
         if (mob) mob.classList.toggle('mob-nav-active', t === tab);
       });
+      const homeBtn = document.getElementById('headerHomeBtn');
+      if (homeBtn) homeBtn.classList.toggle('hidden', tab === 'home');
+      if (typeof resetAutoHomeTimer === 'function') resetAutoHomeTimer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (tab === 'card') drawAyahCard();
     }
@@ -1370,8 +1432,7 @@
       document.getElementById('detSources').innerHTML = sourcesList
         .map(src => `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">📖 ${src}</span>`)
         .join('');
-      document.getElementById('detPlayAudioBtn').onclick = () => playSurahAudio(s[0], s[1]);
-      document.getElementById('detYtFrame').src = `https://www.youtube.com/embed?listType=search&list=Surah+${encodeURIComponent(s[1])}+Bangla+Tafsir`;
+      updateDetailAudioBtn();
       document.getElementById('ayahsContainer').innerHTML = '';
       document.getElementById('detOpenPdfModalBtn').onclick = () => openPdfReaderModal(num);
       resolvePdfUrlForSurah(num).then(u => {
@@ -1383,32 +1444,101 @@
     function closeSurahDetail() {
       document.getElementById('surahDetailView').classList.add('hidden');
       document.getElementById('surahListView').classList.remove('hidden');
-      document.getElementById('detYtFrame').src = '';
+    }
+
+    let ayahDisplayMode = localStorage.getItem('quranAloAyahDisplayMode_v1') || 'bn';
+    let cachedLoadedSurahNum = null;
+    let cachedLoadedAyahs = null;
+
+    function syncAyahDisplayModeButtons() {
+      ['bn', 'both', 'ar'].forEach(m => {
+        const btn = document.getElementById('ayahMode-' + m);
+        if (!btn) return;
+        btn.className = m === ayahDisplayMode
+          ? 'px-2.5 py-1 rounded-lg font-bold bg-emerald-700 text-white transition'
+          : 'px-2.5 py-1 rounded-lg font-semibold text-slate-700 dark:text-slate-200 hover:bg-emerald-100/70 dark:hover:bg-slate-700 transition';
+      });
+    }
+
+    function setAyahDisplayMode(mode) {
+      if (!['bn', 'both', 'ar'].includes(mode)) return;
+      ayahDisplayMode = mode;
+      localStorage.setItem('quranAloAyahDisplayMode_v1', mode);
+      syncAyahDisplayModeButtons();
+      if (cachedLoadedSurahNum === currentSurahNum && cachedLoadedAyahs) {
+        renderLoadedAyahsList(cachedLoadedAyahs);
+      } else {
+        loadFullSurahAyahs();
+      }
+    }
+
+    function renderLoadedAyahsList(payload) {
+      const container = document.getElementById('ayahsContainer');
+      const s = SURAHS.find(x => x[0] === currentSurahNum) || [currentSurahNum, `সূরা ${currentSurahNum}`];
+      container.innerHTML = '';
+
+      const list = payload.primaryAyahs || [];
+      list.forEach((item, i) => {
+        const arText = payload.arAyahs && payload.arAyahs[i] ? payload.arAyahs[i].text : '';
+        const bnText = payload.bnAyahs && payload.bnAyahs[i] ? payload.bnAyahs[i].text : item.text;
+        const ayahNum = item.numberInSurah || (i + 1);
+        const cardAr = ayahDisplayMode === 'bn' ? '' : arText;
+        const cardBn = ayahDisplayMode === 'ar' ? '' : bnText;
+
+        const div = document.createElement('div');
+        div.className = 'p-4 rounded-xl bg-emerald-50/50 dark:bg-slate-800/50 border border-emerald-100 dark:border-slate-700 space-y-2';
+
+        const arHtml = (ayahDisplayMode === 'both' || ayahDisplayMode === 'ar') && arText
+          ? `<p class="arabic-text text-2xl text-right text-emerald-950 dark:text-amber-100">${arText}</p>`
+          : '';
+
+        const bnHtml = (ayahDisplayMode === 'both' || ayahDisplayMode === 'bn') && bnText
+          ? `<p class="${ayahDisplayMode === 'bn' ? 'text-base sm:text-lg font-medium leading-relaxed' : 'text-sm sm:text-base'} text-slate-800 dark:text-slate-100">${bnText}</p>`
+          : '';
+
+        const safeAr = String(cardAr).replace(/'/g, "\'").replace(/"/g, '&quot;');
+        const safeBn = String(cardBn).replace(/'/g, "\'").replace(/"/g, '&quot;');
+        const safeRef = `সূরা ${s[1]} • আয়াত ${toBanglaDigits(ayahNum)}`;
+
+        div.innerHTML = `
+          <div class="flex justify-between items-center text-xs text-emerald-700 dark:text-emerald-400">
+            <span class="font-bold">আয়াত ${toBanglaDigits(ayahNum)}</span>
+            <button class="hover:underline font-semibold" onclick="sendToCard('${safeAr}', '${safeBn}', '${safeRef}')">কার্ড বানান</button>
+          </div>
+          ${arHtml}
+          ${bnHtml}
+        `;
+        container.appendChild(div);
+      });
     }
 
     async function loadFullSurahAyahs() {
       const container = document.getElementById('ayahsContainer');
-      container.innerHTML = '<p class="text-sm text-emerald-700">আয়াত লোড হচ্ছে...</p>';
+      container.innerHTML = '<p class="text-sm text-emerald-700 dark:text-emerald-300">আয়াত লোড হচ্ছে...</p>';
       try {
-        const res = await fetch(`https://api.alquran.cloud/v1/surah/${currentSurahNum}/editions/quran-uthmani,bn.bengali`);
-        const data = await res.json();
-        const arAyahs = data.data[0].ayahs;
-        const bnAyahs = data.data[1].ayahs;
-        const s = SURAHS.find(x => x[0] === currentSurahNum);
-        container.innerHTML = '';
-        arAyahs.forEach((a, i) => {
-          const div = document.createElement('div');
-          div.className = 'p-4 rounded-xl bg-emerald-50/50 dark:bg-slate-800/50 border border-emerald-100 dark:border-slate-700 space-y-2';
-          div.innerHTML = `
-            <div class="flex justify-between items-center text-xs text-emerald-700 dark:text-emerald-400">
-              <span>আয়াত ${a.numberInSurah}</span>
-              <button class="hover:underline font-semibold" onclick="sendToCard('${a.text.replace(/'/g, "\\'")}', '${bnAyahs[i].text.replace(/'/g, "\\'")}', 'সূরা ${s[1]} • আয়াত ${a.numberInSurah}')">কার্ড বানান</button>
-            </div>
-            <p class="arabic-text text-2xl text-right">${a.text}</p>
-            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200">${bnAyahs[i].text}</p>
-          `;
-          container.appendChild(div);
-        });
+        if (ayahDisplayMode === 'bn') {
+          const res = await fetch(`https://api.alquran.cloud/v1/surah/${currentSurahNum}/bn.bengali`);
+          const data = await res.json();
+          const bnAyahs = data.data.ayahs || [];
+          cachedLoadedSurahNum = currentSurahNum;
+          cachedLoadedAyahs = { primaryAyahs: bnAyahs, bnAyahs: bnAyahs, arAyahs: [] };
+          renderLoadedAyahsList(cachedLoadedAyahs);
+        } else if (ayahDisplayMode === 'ar') {
+          const res = await fetch(`https://api.alquran.cloud/v1/surah/${currentSurahNum}/quran-uthmani`);
+          const data = await res.json();
+          const arAyahs = data.data.ayahs || [];
+          cachedLoadedSurahNum = currentSurahNum;
+          cachedLoadedAyahs = { primaryAyahs: arAyahs, arAyahs: arAyahs, bnAyahs: [] };
+          renderLoadedAyahsList(cachedLoadedAyahs);
+        } else {
+          const res = await fetch(`https://api.alquran.cloud/v1/surah/${currentSurahNum}/editions/quran-uthmani,bn.bengali`);
+          const data = await res.json();
+          const arAyahs = data.data[0].ayahs || [];
+          const bnAyahs = data.data[1].ayahs || [];
+          cachedLoadedSurahNum = currentSurahNum;
+          cachedLoadedAyahs = { primaryAyahs: arAyahs, arAyahs: arAyahs, bnAyahs: bnAyahs };
+          renderLoadedAyahsList(cachedLoadedAyahs);
+        }
       } catch (e) {
         container.innerHTML = '<p class="text-sm text-red-600">অফলাইন মোডে বা নেটওয়ার্ক সমস্যার কারণে আয়াত লোড করা যায়নি।</p>';
       }
@@ -1438,10 +1568,10 @@
     }
 
     function syncQariSelectors() {
-      const s1 = document.getElementById('qariSelect');
       const s2 = document.getElementById('modalQariSelect');
-      if (s1) s1.value = currentQariKey;
+      const s3 = document.getElementById('detQariSelect');
       if (s2) s2.value = currentQariKey;
+      if (s3) s3.value = currentQariKey;
     }
 
     function changeQari(qariKey) {
@@ -1449,6 +1579,8 @@
       currentQariKey = qariKey;
       localStorage.setItem('quranAloQari_v1', qariKey);
       syncQariSelectors();
+    syncAyahDisplayModeButtons();
+    updateAutoNextSurahUI();
       const s = SURAHS.find(x => x[0] === currentSurahNum) || SURAHS[0];
       document.getElementById('audioTitle').textContent = `সূরা ${s[1]} — ${QARIS[currentQariKey].name}`;
       if (!audioPlayer.paused && audioPlayer.src) {
@@ -1457,8 +1589,27 @@
       showAppToast(`ক্বারী পরিবর্তন হয়েছে: ${QARIS[currentQariKey].name}`);
     }
 
+    function showAudioBar() {
+      const bar = document.getElementById('audioBar');
+      if (bar) bar.classList.remove('hidden');
+      document.body.classList.add('has-audio-bar');
+    }
+
+    function stopAndHideAudioBar() {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      document.getElementById('audioPlayPauseBtn').textContent = '▶';
+      document.getElementById('audioStatus').textContent = 'বন্ধ করা হয়েছে';
+      const bar = document.getElementById('audioBar');
+      if (bar) bar.classList.add('hidden');
+      document.body.classList.remove('has-audio-bar');
+      updateDetailAudioBtn();
+      updateModalAudioBtn();
+    }
+
     function playSurahAudio(num, name) {
       currentSurahNum = num;
+      showAudioBar();
       const qari = QARIS[currentQariKey];
       const url = getSurahAudioUrl(num);
       if (audioPlayer.src !== url) audioPlayer.src = url;
@@ -1873,7 +2024,7 @@
 
     // Handle App Shortcut URL (?tab=surahs / prayer / tasbih)
     const urlTab = new URLSearchParams(window.location.search).get('tab');
-    if (urlTab && ['home','surahs','topics','prayer','tasbih','duas','asma','quiz','gallery','mood','prophets','connections','notebook','card'].includes(urlTab)) {
+    if (urlTab && ['home','surahs','topics','prayer','tasbih','duas','asma','quiz','gallery','mood','prophets','connections','notebook','ruqyah','card'].includes(urlTab)) {
       switchTab(urlTab);
     }
 
@@ -3264,8 +3415,81 @@
       updateModalAudioBtn();
     }
 
-    ['play', 'pause', 'ended'].forEach(ev => {
-      audioPlayer.addEventListener(ev, updateModalAudioBtn);
+    function updateDetailAudioBtn() {
+      const icon = document.getElementById('detAudioIcon');
+      const label = document.getElementById('detAudioLabel');
+      const btn = document.getElementById('detPlayAudioBtn');
+      if (!icon || !label || !btn) return;
+      const isPlayingThis = !audioPlayer.paused && audioPlayer.src === getSurahAudioUrl(currentSurahNum);
+      if (isPlayingThis) {
+        icon.textContent = '⏹';
+        label.textContent = 'স্টপ করুন';
+        btn.className = 'bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow transition flex items-center gap-1.5';
+      } else {
+        icon.textContent = '▶';
+        label.textContent = 'চালু করুন';
+        btn.className = 'bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow transition flex items-center gap-1.5';
+      }
+    }
+
+    function toggleDetailSurahAudio() {
+      const s = SURAHS.find(x => x[0] === currentSurahNum) || [currentSurahNum, `সূরা ${currentSurahNum}`];
+      const expectedUrl = getSurahAudioUrl(currentSurahNum);
+      if (audioPlayer.src === expectedUrl && !audioPlayer.paused) {
+        audioPlayer.pause();
+        audioPlayer.currentTime = 0;
+        document.getElementById('audioPlayPauseBtn').textContent = '▶';
+        document.getElementById('audioStatus').textContent = 'বন্ধ করা হয়েছে';
+      } else {
+        playSurahAudio(s[0], s[1]);
+      }
+      updateDetailAudioBtn();
+      updateModalAudioBtn();
+    }
+
+    let autoNextSurahEnabled = localStorage.getItem('quranAloAutoNextSurah_v1') !== '0';
+
+    function updateAutoNextSurahUI() {
+      const btn = document.getElementById('autoNextSurahBtn');
+      if (!btn) return;
+      if (autoNextSurahEnabled) {
+        btn.textContent = '🔁 অটো নেক্সট: চালু';
+        btn.className = 'bg-emerald-950/90 hover:bg-emerald-800 text-amber-300 border border-amber-400/50 rounded-xl px-3 py-2 text-xs font-bold transition';
+      } else {
+        btn.textContent = '🔁 অটো নেক্সট: বন্ধ';
+        btn.className = 'bg-emerald-950/70 hover:bg-emerald-800 text-slate-300 border border-emerald-700 rounded-xl px-3 py-2 text-xs font-semibold transition';
+      }
+    }
+
+    function toggleAutoNextSurah() {
+      autoNextSurahEnabled = !autoNextSurahEnabled;
+      localStorage.setItem('quranAloAutoNextSurah_v1', autoNextSurahEnabled ? '1' : '0');
+      updateAutoNextSurahUI();
+      showAppToast(autoNextSurahEnabled ? '🔁 একটি সূরা শেষ হলে পরবর্তী সূরা স্বয়ংক্রিয়ভাবে চলবে' : '🔁 অটো নেক্সট বন্ধ করা হয়েছে');
+    }
+
+    audioPlayer.addEventListener('ended', () => {
+      if (autoNextSurahEnabled) {
+        const nextNum = currentSurahNum < 114 ? currentSurahNum + 1 : 1;
+        const nextObj = SURAHS.find(x => x[0] === nextNum) || [nextNum, `সূরা ${nextNum}`];
+        if (!document.getElementById('surahDetailView')?.classList.contains('hidden')) {
+          openSurahDetail(nextNum);
+        }
+        playSurahAudio(nextObj[0], nextObj[1]);
+        showAppToast(`⏭ পরবর্তী সূরা শুরু হচ্ছে: সূরা ${nextObj[1]}`);
+      } else {
+        document.getElementById('audioPlayPauseBtn').textContent = '▶';
+        document.getElementById('audioStatus').textContent = 'তিলাওয়াত শেষ হয়েছে';
+      }
+      updateModalAudioBtn();
+      updateDetailAudioBtn();
+    });
+
+    ['play', 'pause'].forEach(ev => {
+      audioPlayer.addEventListener(ev, () => {
+        updateModalAudioBtn();
+        updateDetailAudioBtn();
+      });
     });
 
     function closePdfReaderModal() {
@@ -3529,13 +3753,15 @@
           currentQariKey = localStorage.getItem('quranAloQari_v1') || 'afs';
           currentAudioSpeed = parseFloat(localStorage.getItem('quranAloAudioSpeed_v1') || '1') || 1;
           syncQariSelectors();
-          const spdSel = document.getElementById('audioSpeedSelect');
-          if (spdSel) spdSel.value = String(currentAudioSpeed);
+          
           renderReadingStreakUI();
           renderProgressAndContinueUI();
           renderHomePdfGrid();
           initPrayerDistricts();
     evaluateJummahSpecialMode();
+    renderRuqyahCategories();
+    renderRuqyahGrid();
+    resetAutoHomeTimer();
     setInterval(evaluateJummahSpecialMode, 60000);
           openBackupModal();
           showAppToast('✅ আপনার সব প্রোগ্রেস সফলভাবে রিস্টোর হয়েছে!');
@@ -3910,14 +4136,8 @@
     }
 
     function isCurrentlyJummahWindow(now = new Date()) {
-      const day = now.getDay(); // 4 = Thursday, 5 = Friday
-      const nowMin = now.getHours() * 60 + now.getMinutes();
-      const maghribMin = parseTime24ToMinutes(latestPrayerTimes.Maghrib, 17 * 60 + 15);
-      const asrMin = parseTime24ToMinutes(latestPrayerTimes.Asr, 15 * 60 + 40);
-
-      if (day === 4 && nowMin >= maghribMin) return true;
-      if (day === 5 && nowMin <= asrMin) return true;
-      return false;
+      // Strictly show automatically only when the device day is Friday (day === 5)
+      return now.getDay() === 5;
     }
 
     function getJummahWeekKey(now = new Date()) {
@@ -3997,13 +4217,13 @@
       const card = document.getElementById('jummahSpecialCard');
       const badge = document.getElementById('jummahAutoBadge');
       if (!card) return;
-      const inWindow = isCurrentlyJummahWindow();
-      const shouldShow = jummahManualOverride !== null ? jummahManualOverride : inWindow;
+      const isFriday = isCurrentlyJummahWindow();
+      const shouldShow = jummahManualOverride !== null ? jummahManualOverride : isFriday;
       card.classList.toggle('hidden', !shouldShow);
       if (badge) {
-        badge.textContent = inWindow
-          ? '🟢 এখন জুমার বিশেষ সময় চলছে'
-          : 'বৃহস্পতিবার মাগরিব – শুক্রবার আসর';
+        badge.textContent = isFriday
+          ? '🟢 আজ শুক্রবার — জুমার বিশেষ আমল চালু'
+          : 'শুক্রবারে অটো চালু হয়';
       }
       if (shouldShow) {
         updateDuroodUI();
@@ -4638,7 +4858,7 @@
     // =========================================================================
     // 1. Practical Salah, Wudu, Ghusl, Sijdah Sahu & Qasr Guide
     // =========================================================================
-    const SALAH_GUIDE_DATA = [{"cat": "ওযু ও গোসল", "badge": "💧 পবিত্রতা অর্জন", "title": "ওযুর ৪টি ফরয ও গুরুত্বপূর্ণ সুন্নাহসমূহ", "summary": "পবিত্রতা ছাড়া নামায কবুল হয় না। সূরা আল-মায়িদাহ (৫:৬) অনুযায়ী ওযুর ৪টি ফরয অবশ্যই পূর্ণ করতে হবে:", "points": ["১. সমস্ত মুখমণ্ডল একবার ধোয়া (কপালের চুলের গোড়া থেকে থুতনির নিচ পর্যন্ত এবং এক কানের লতি থেকে অপর কানের লতি পর্যন্ত)।", "২. উভয় হাত কনুইসহ একবার ধোয়া।", "৩. মাথার এক-চতুর্থাংশ মাসেহ করা (সুন্নাহ হলো সম্পূর্ণ মাথা ও কান মাসেহ করা)।", "৪. উভয় পা টাখনুসহ একবার ধোয়া।", "প্রধান সুন্নাহ: বিসমিল্লাহ বলা, শুরুতে কব্জি পর্যন্ত হাত ধোয়া, মিসওয়াক করা, কুলি করা ও নাকে পানি দেওয়া, এবং অঙ্গগুলো ৩ বার করে ধোয়া।"]}, {"cat": "ওযু ও গোসল", "badge": "🚿 ফরয গোসল", "title": "গোসলের ৩টি ফরয ও সুন্নাহ পদ্ধতি", "summary": "গোসল ফরয হলে নিচের ৩টি কাজ অবশ্যই আদায় করতে হবে—একটিও বাদ পড়লে গোসল শুদ্ধ হবে না:", "points": ["১. গড়গড়াসহ ভালোভাবে কুলি করা (রোযা অবস্থায় গড়গড়া করবে না)।", "২. নাকের নরম হাড় পর্যন্ত পানি পৌঁছানো।", "৩. সমস্ত শরীর এমনভাবে ধোয়া যেন একটি পশম পরিমাণ জায়গাও শুকনো না থাকে (নাভী ও কানের ছিদ্রে পানি পৌঁছানো)।", "সুন্নাহ ক্রম: প্রথমে দুই হাত ধোয়া → ইস্তিঞ্জা ও নাপাক জায়গা ধোয়া → পূর্ণ ওযু করা → মাথায় ৩ বার পানি ঢেলে ডান ও বাম কাঁধসহ সারা শরীর ধোয়া।"]}, {"cat": "৫ ওয়াক্ত রাকাত", "badge": "🕌 দৈনিক নামাযের চার্ট", "title": "৫ ওয়াক্ত নামায ও জুমার রাকাত সংখ্যা", "summary": "প্রতিদিনের ফরয, ওয়াজিব ও সুন্নাতে মুয়াক্কাদাহ নামাযের সংক্ষিপ্ত তালিকা:", "points": ["ফজর (মোট ৪ রাকাত): ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত ফরয।", "যোহর (মোট ১২ রাকাত): ৪ রাকাত সুন্নাতে মুয়াক্কাদাহ + ৪ রাকাত ফরয + ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত নফল।", "আসর (মোট ৮ রাকাত): ৪ রাকাত সুন্নাতে গাইরে মুয়াক্কাদাহ + ৪ রাকাত ফরয।", "মাগরিব (মোট ৭ রাকাত): ৩ রাকাত ফরয + ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত নফল।", "এশা (মোট ১৫/১৭ রাকাত): ৪ রাকাত সুন্নাহ + ৪ রাকাত ফরয + ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত নফল + ৩ রাকাত বিতর (ওয়াজিব) + ২ রাকাত নফল।", "জুমা (শুক্রবার): ৪ রাকাত কাবলাল জুমা + ২ রাকাত ফরয + ৪ রাকাত বা'দাল জুমা + ২ রাকাত সুন্নাহ।"]}, {"cat": "সিজদা সাহু ও কসর", "badge": "⚖️ জরুরি মাসআলা", "title": "সিজদা সাহু (ভুল সংশোধনের সিজদা) আদায়ের নিয়ম", "summary": "নামাযের কোনো ওয়াজিব ভুলবশত ছুটে গেলে বা আগে-পরে হলে সিজদা সাহু ওয়াজিব হয় (যেমন: প্রথম বৈঠক ভুলে দাঁড়িয়ে যাওয়া, সূরা ফাতিহা দুবার পড়া, বা ৩/৪ রাকাত নিয়ে সন্দেহ হওয়া):", "points": ["১. শেষ বৈঠকে তাশাহহুদ (আত্তাহিয়্যাতু) পড়ার পর শুধু ডান দিকে এক সালাম ফেরাবেন।", "২. এরপর 'আল্লাহু আকবার' বলে পরপর দুটি সিজদা করবেন (সাধারণ সিজদার মতো তাসবীহ পড়বেন)।", "৩. পুনরায় বসে তাশাহহুদ, দরূদ শরীফ ও দোয়া মাসূরা পড়ে উভয় দিকে সালাম ফিরিয়ে নামায শেষ করবেন।", "দ্রষ্টব্য: ফরয কাজ (যেমন রুকু বা সিজদা) বাদ পড়লে সিজদা সাহুতে হবে না—ওই রাকাত পুনরায় আদায় করতে হবে।"]}, {"cat": "সিজদা সাহু ও কসর", "badge": "✈️ সফর ও কসর", "title": "মুসাফিরের কসর নামাযের সংক্ষিপ্ত নিয়ম", "summary": "নিজ এলাকা থেকে প্রায় ৪৮ মাইল (প্রায় ৭৮ কি.মি.) বা তার বেশি দূরে সফরের নিয়তে বের হলে এবং সেখানে ১৫ দিনের কম থাকার নিয়ত থাকলে তিনি শরয়ী মুসাফির:", "points": ["১. যোহর, আসর ও এশার ৪ রাকাত ফরয নামায কমিয়ে ২ রাকাত করে (কসর) পড়া ওয়াজিব।", "২. ফজর (২ রাকাত), মাগরিব (৩ রাকাত) এবং বিতর (৩ রাকাত) পূর্ণ আদায় করতে হবে—এগুলোতে কসর নেই।", "৩. মুকীম ইমামের পেছনে জামাতে নামায পড়লে ইমামের অনুসরণে পূর্ণ ৪ রাকাতই পড়তে হবে।", "৪. সফরে ব্যস্ততা থাকলে সুন্নাতে মুয়াক্কাদাহ ছাড়া যাবে, তবে ফজরের ২ রাকাত সুন্নাহ গুরুত্বের সাথে পড়া উত্তম।"]}, {"cat": "নামাযের দোয়া ও তাসবীহ", "badge": "🤲 নামাযের ভেতরের পাঠ", "title": "সানা, রুকু-সিজদার তাসবীহ ও তাশাহহুদ", "summary": "নামাযের প্রতিটি রুকনের গুরুত্বপূর্ণ তাসবীহ ও দোয়াসমূহ:", "points": ["সানা (তাকবীরে তাহরীমার পর): سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ (সুবহানাকাল্লাহুম্মা ওয়া বিহামদিকা ওয়া তাবারাকাসমুকা ওয়া তাআলা জাদ্দুকা ওয়া লা ইলাহা গাইরুক)।", "রুকুর তাসবীহ (৩/৫/৭ বার): سُبْحَانَ رَبِّيَ الْعَظِيمِ (সুবহানা রাব্বিয়াল আযীম — আমার মহান রবের পবিত্রতা ঘোষণা করছি)।", "সিজদার তাসবীহ (৩/৫/৭ বার): سُبْحَانَ رَبِّيَ الْأَعْلَى (সুবহানা রাব্বিয়াল আ'লা — আমার সর্বোচ্চ মহান রবের পবিত্রতা ঘোষণা করছি)।", "দুই সিজদার মাঝে: رَبِّ اغْفِرْ لِي وَارْحَمْنِي (রাব্বিগফিরলী ওয়ারহামনী — হে আমার রব! আমাকে ক্ষমা করুন ও দয়া করুন)।", "তাশাহহুদ (আত্তাহিয়্যাতু): التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ।"]}];
+    const SALAH_GUIDE_DATA = [{"cat": "ওযু ও গোসল", "badge": "💧 পবিত্রতা অর্জন", "title": "ওযুর ৪টি ফরয ও গুরুত্বপূর্ণ সুন্নাহসমূহ", "summary": "পবিত্রতা ছাড়া নামায কবুল হয় না। সূরা আল-মায়িদাহ (৫:৬) অনুযায়ী ওযুর ৪টি ফরয অবশ্যই পূর্ণ করতে হবে:", "points": ["১. সমস্ত মুখমণ্ডল একবার ধোয়া (কপালের চুলের গোড়া থেকে থুতনির নিচ পর্যন্ত এবং এক কানের লতি থেকে অপর কানের লতি পর্যন্ত)।", "২. উভয় হাত কনুইসহ একবার ধোয়া।", "৩. মাথার এক-চতুর্থাংশ মাসেহ করা (সুন্নাহ হলো সম্পূর্ণ মাথা ও কান মাসেহ করা)।", "৪. উভয় পা টাখনুসহ একবার ধোয়া।", "প্রধান সুন্নাহ: বিসমিল্লাহ বলা, শুরুতে কব্জি পর্যন্ত হাত ধোয়া, মিসওয়াক করা, কুলি করা ও নাকে পানি দেওয়া, এবং অঙ্গগুলো ৩ বার করে ধোয়া।"]}, {"cat": "ওযু ও গোসল", "badge": "🚿 ফরয গোসল", "title": "গোসলের ৩টি ফরয ও সুন্নাহ পদ্ধতি", "summary": "গোসল ফরয হলে নিচের ৩টি কাজ অবশ্যই আদায় করতে হবে—একটিও বাদ পড়লে গোসল শুদ্ধ হবে না:", "points": ["১. গড়গড়াসহ ভালোভাবে কুলি করা (রোযা অবস্থায় গড়গড়া করবে না)।", "২. নাকের নরম হাড় পর্যন্ত পানি পৌঁছানো।", "৩. সমস্ত শরীর এমনভাবে ধোয়া যেন একটি পশম পরিমাণ জায়গাও শুকনো না থাকে (নাভী ও কানের ছিদ্রে পানি পৌঁছানো)।", "সুন্নাহ ক্রম: প্রথমে দুই হাত ধোয়া → ইস্তিঞ্জা ও নাপাক জায়গা ধোয়া → পূর্ণ ওযু করা → মাথায় ৩ বার পানি ঢেলে ডান ও বাম কাঁধসহ সারা শরীর ধোয়া।"]}, {"cat": "ওযু ও গোসল", "badge": "⚠️ ওযু ভঙ্গের কারণ", "title": "যেসব কারণে ওযু ভেঙে যায়", "summary": "নিচের কোনো একটি বিষয় ঘটলে পুনরায় ওযু করতে হবে:", "points": ["১. পায়খানা বা প্রস্রাবের রাস্তা দিয়ে কোনো কিছু নির্গত হওয়া (বায়ু, তরল বা অন্য কিছু)।", "২. শরীরের কোনো স্থান থেকে রক্ত, পুঁজ বা হলুদ পানি বের হয়ে গড়িয়ে পড়া।", "৩. হেলান দিয়ে বা চিৎ-কাত হয়ে গভীরভাবে ঘুমিয়ে পড়া (বসে স্থির হয়ে থাকলে নয়)।", "৪. বেহুঁশ, মাতাল বা পাগল হয়ে যাওয়া এবং নামাযের মধ্যে উচ্চস্বরে হাসা।"]}, {"cat": "৫ ওয়াক্ত রাকাত", "badge": "🕌 দৈনিক নামাযের চার্ট", "title": "৫ ওয়াক্ত নামায ও জুমার রাকাত সংখ্যা", "summary": "প্রতিদিনের ফরয, ওয়াজিব ও সুন্নাতে মুয়াক্কাদাহ নামাযের সংক্ষিপ্ত তালিকা:", "points": ["ফজর (মোট ৪ রাকাত): ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত ফরয।", "যোহর (মোট ১২ রাকাত): ৪ রাকাত সুন্নাতে মুয়াক্কাদাহ + ৪ রাকাত ফরয + ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত নফল।", "আসর (মোট ৮ রাকাত): ৪ রাকাত সুন্নাতে গাইরে মুয়াক্কাদাহ + ৪ রাকাত ফরয।", "মাগরিব (মোট ৭ রাকাত): ৩ রাকাত ফরয + ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত নফল।", "এশা (মোট ১৫/১৭ রাকাত): ৪ রাকাত সুন্নাহ + ৪ রাকাত ফরয + ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত নফল + ৩ রাকাত বিতর (ওয়াজিব) + ২ রাকাত নফল।", "জুমা (শুক্রবার): ৪ রাকাত কাবলাল জুমা + ২ রাকাত ফরয + ৪ রাকাত বা'দাল জুমা + ২ রাকাত সুন্নাহ।"]}, {"cat": "সিজদা সাহু ও কসর", "badge": "⚖️ জরুরি মাসআলা", "title": "সিজদা সাহু (ভুল সংশোধনের সিজদা) আদায়ের নিয়ম", "summary": "নামাযের কোনো ওয়াজিব ভুলবশত ছুটে গেলে বা আগে-পরে হলে সিজদা সাহু ওয়াজিব হয় (যেমন: প্রথম বৈঠক ভুলে দাঁড়িয়ে যাওয়া, সূরা ফাতিহা দুবার পড়া, বা ৩/৪ রাকাত নিয়ে সন্দেহ হওয়া):", "points": ["১. শেষ বৈঠকে তাশাহহুদ (আত্তাহিয়্যাতু) পড়ার পর শুধু ডান দিকে এক সালাম ফেরাবেন।", "২. এরপর 'আল্লাহু আকবার' বলে পরপর দুটি সিজদা করবেন (সাধারণ সিজদার মতো তাসবীহ পড়বেন)।", "৩. পুনরায় বসে তাশাহহুদ, দরূদ শরীফ ও দোয়া মাসূরা পড়ে উভয় দিকে সালাম ফিরিয়ে নামায শেষ করবেন।", "দ্রষ্টব্য: ফরয কাজ (যেমন রুকু বা সিজদা) বাদ পড়লে সিজদা সাহুতে হবে না—ওই রাকাত পুনরায় আদায় করতে হবে।"]}, {"cat": "সিজদা সাহু ও কসর", "badge": "✈️ সফর ও কসর", "title": "মুসাফিরের কসর নামাযের সংক্ষিপ্ত নিয়ম", "summary": "নিজ এলাকা থেকে প্রায় ৪৮ মাইল (প্রায় ৭৮ কি.মি.) বা তার বেশি দূরে সফরের নিয়তে বের হলে এবং সেখানে ১৫ দিনের কম থাকার নিয়ত থাকলে তিনি শরয়ী মুসাফির:", "points": ["১. যোহর, আসর ও এশার ৪ রাকাত ফরয নামায কমিয়ে ২ রাকাত করে (কসর) পড়া ওয়াজিব।", "২. ফজর (২ রাকাত), মাগরিব (৩ রাকাত) এবং বিতর (৩ রাকাত) পূর্ণ আদায় করতে হবে—এগুলোতে কসর নেই।", "৩. মুকীম ইমামের পেছনে জামাতে নামায পড়লে ইমামের অনুসরণে পূর্ণ ৪ রাকাতই পড়তে হবে।", "৪. সফরে ব্যস্ততা থাকলে সুন্নাতে মুয়াক্কাদাহ ছাড়া যাবে, তবে ফজরের ২ রাকাত সুন্নাহ গুরুত্বের সাথে পড়া উত্তম।"]}, {"cat": "নামাযের দোয়া ও তাসবীহ", "badge": "🤲 নামাযের ভেতরের পাঠ", "title": "সানা, রুকু-সিজদার তাসবীহ ও তাশাহহুদ", "summary": "নামাযের প্রতিটি রুকনের গুরুত্বপূর্ণ তাসবীহ ও দোয়াসমূহ:", "points": ["সানা (তাকবীরে তাহরীমার পর): سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ (সুবহানাকাল্লাহুম্মা ওয়া বিহামদিকা ওয়া তাবারাকাসমুকা ওয়া তাআলা জাদ্দুকা ওয়া লা ইলাহা গাইরুক)।", "রুকুর তাসবীহ (৩/৫/৭ বার): سُبْحَانَ رَبِّيَ الْعَظِيمِ (সুবহানা রাব্বিয়াল আযীম — আমার মহান রবের পবিত্রতা ঘোষণা করছি)।", "সিজদার তাসবীহ (৩/৫/৭ বার): سُبْحَانَ رَبِّيَ الْأَعْلَى (সুবহানা রাব্বিয়াল আ'লা — আমার সর্বোচ্চ মহান রবের পবিত্রতা ঘোষণা করছি)।", "দুই সিজদার মাঝে: رَبِّ اغْفِرْ لِي وَارْحَمْنِي (রাব্বিগফিরলী ওয়ারহামনী — হে আমার রব! আমাকে ক্ষমা করুন ও দয়া করুন)।", "তাশাহহুদ (আত্তাহিয়্যাতু): التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ।"]}, {"cat": "নামাযের দোয়া ও তাসবীহ", "badge": "🕊️ দরূদ ও শেষ দোয়া", "title": "দরূদে ইব্রাহীম ও নামায শেষে মাসনুন দোয়া", "summary": "শেষ বৈঠকে তাশাহহুদের পর দরূদ ও দোয়া মাসূরা পড়ে সালাম ফিরাতে হয় এবং সালামের পর নির্ধারিত জিকির করা সুন্নাহ:", "points": ["দরূদে ইব্রাহীম: اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ", "দোয়া মাসূরা: اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ", "সালামের পর জিকির: ৩ বার 'আস্তাগফিরুল্লাহ', তারপর 'আল্লাহুম্মা আনতাস সালাম ওয়া মিনকাস সালাম, তাবারাকতা ইয়া যাল জালালি ওয়াল ইকরাম', এরপর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৪ বার আল্লাহু আকবার।"]}];
     let currentSalahGuideCat = 'সব';
 
     function renderSalahGuideCategories() {
@@ -5016,11 +5236,123 @@
       }).join('');
     }
 
+    // =========================================================================
+    // Ruqyah Shar'iyyah Guide (Protection, Anxiety, Illness & Rules)
+    // =========================================================================
+    const RUQYAH_DATA = [{"cat": "সুরক্ষা ও বদনজর", "badge": "🛡️ দৈনিক সুরক্ষা", "title": "সূরা আল-ফাতিহা, আল-ফালাক ও আন-নাস (৩ কুল)", "ar": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ • قُلْ أَعُوذُ بِرَبِّ النَّاسِ", "bn": "সকল প্রকার সৃষ্টিজীবের অনিষ্ট, বদনজর, রাতের অন্ধকারের অনিষ্ট এবং মানুষের অন্তরে কুমন্ত্রণাদানকারী শয়তানের অনিষ্ট থেকে আল্লাহর কাছে আশ্রয় প্রার্থনা।", "method": "সকাল-সন্ধ্যা এবং ঘুমানোর আগে উভয় হাত একত্রিত করে ৩ বার পড়ে হাতে ফুঁ দিয়ে মুখ থেকে শুরু করে সমস্ত শরীরে যথাসম্ভব মাসেহ করুন। অসুস্থতা বা বদনজরের ক্ষেত্রেও ৩ বার পড়ে ফুঁ দিন।", "ref": "সহীহ বুখারী: ৫০১৭, সুনানে আবু দাউদ: ৩৮৮০", "surahNum": 113}, {"cat": "সুরক্ষা ও বদনজর", "badge": "🔒 সর্বোচ্চ সুরক্ষা", "title": "আয়াতুল কুরসী (সূরা আল-বাকারা • ২:২৫৫)", "ar": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...", "bn": "আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই; তিনি চিরঞ্জীব ও সর্বসত্তার ধারক। তাঁকে তন্দ্রা বা নিদ্রা স্পর্শ করে না। আসমান ও জমিনে যা কিছু আছে সবই তাঁর।", "method": "প্রতি ফরয নামাযের পর এবং রাতে ঘুমানোর সময় একবার পাঠ করুন। হাদীস অনুযায়ী রাতে পড়লে সকাল পর্যন্ত আল্লাহর পক্ষ থেকে একজন পাহারাদার নিযুক্ত থাকেন এবং শয়তান কাছে ঘেঁষতে পারে না।", "ref": "সহীহ বুখারী: ২৩১১, ৫০১০", "surahNum": 2}, {"cat": "সুরক্ষা ও বদনজর", "badge": "🌿 বদনজর ও শয়তান তাড়ানো", "title": "নবীজী (সা.)-এর বদনজর ও সুরক্ষার মাসনুন দোয়া", "ar": "أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ", "bn": "আমি তোমাদের উভয়কে আল্লাহর পরিপূর্ণ কালেমাগুলোর আশ্রয়ে সমর্পণ করছি—প্রত্যেক শয়তান, বিষাক্ত প্রাণী এবং প্রত্যেক ক্ষতিকর বদনজর থেকে।", "method": "নিজের বা সন্তানের বদনজর, ভয় ও অস্থিরতা দূর করতে এই দোয়াটি ৩ বার বা ৭ বার পড়ে ফুঁ দিন।", "ref": "সহীহ বুখারী: ৩৩৭১", "surahNum": 68}, {"cat": "অস্থিরতা ও মানসিক চাপ", "badge": "💚 মানসিক প্রশান্তি", "title": "দুশ্চিন্তা, মানসিক চাপ ও হৃদয়ের প্রশান্তির আয়াত", "ar": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ • وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ", "bn": "জেনে রেখো, কেবল আল্লাহর জিকিরেই অন্তরসমূহ প্রশান্তি লাভ করে। আর আমি কুরআনে এমন বিষয় নাযিল করি যা মুমিনদের জন্য শিফা (আরোগ্য) ও রহমত।", "method": "মনে অস্থিরতা, অতিরিক্ত চিন্তা বা ঘুমে ব্যাঘাত ঘটলে বুকের ওপর হাত রেখে শান্ত মনে আয়াতগুলো ৩ বা ৭ বার পাঠ করুন।", "ref": "সূরা আর-রাদ: ২৮, সূরা আল-ইসরা: ৮২", "surahNum": 13}, {"cat": "অস্থিরতা ও মানসিক চাপ", "badge": "🌊 গভীর সংকটে মুক্তি", "title": "দোয়া ইউনুস — চরম অস্থিরতা ও বিপদ মুক্তির দোয়া", "ar": "لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ", "bn": "তুমি ছাড়া কোনো সত্য উপাস্য নেই, তুমি মহাপবিত্র! নিশ্চয়ই আমি নিজের প্রতি জুলুমকারীদের অন্তর্ভুক্ত ছিলাম।", "method": "অবসাদ, মানসিক ভারসাম্যহীনতা বা কঠিন বিপদে যেকোনো মুমিন এই দোয়াটি পাঠ করলে আল্লাহ তাঁর দুশ্চিন্তা ও বিপদ দূর করে দেন।", "ref": "সূরা আল-আম্বিয়া: ৮৭, সুনানে তিরমিযী: ৩৫০৫", "surahNum": 21}, {"cat": "অসুস্থতা ও আরোগ্য", "badge": "🩺 শারীরিক ও আত্মিক শিফা", "title": "কুরআনের ৬টি 'শিফা' (আরোগ্য) আয়াত", "ar": "وَيَشْفِ صُدُورَ قَوْمٍ مُّؤْمِنِينَ • وَشِفَاءٌ لِّمَا فِي الصُّدُورِ • فِيهِ شِفَاءٌ لِّلنَّاسِ", "bn": "আল্লাহ মুমিন সম্প্রদায়ের অন্তরসমূহকে আরোগ্য দান করবেন; অন্তরের ব্যাধির নিরাময় রয়েছে; আর এতে মানুষের জন্য আরোগ্য নিহিত রয়েছে।", "method": "অসুস্থতার সময় ওযুসহ পরিষ্কার পানি বা নিজের ব্যথার স্থানে হাত রেখে শিফার আয়াতগুলো ও সূরা ফাতিহা পড়ে দোয়া করুন।", "ref": "সূরা আত-তাওবা: ১৪, সূরা ইউনুস: ৫৭, সূরা আন-নাহল: ৬৯", "surahNum": 16}, {"cat": "অসুস্থতা ও আরোগ্য", "badge": "🤲 রোগমুক্তির দোয়া", "title": "রোগী ও নিজের সুস্থতার জন্য নবীজীর দোয়া", "ar": "اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا", "bn": "হে আল্লাহ! মানুষের রব! কষ্ট দূর করে দিন, আরোগ্য দান করুন—আপনিই তো প্রকৃত আরোগ্যদাতা; আপনার আরোগ্য ছাড়া কোনো আরোগ্য নেই, এমন আরোগ্য দিন যা কোনো রোগ বাকি রাখে না।", "method": "কষ্টদায়ক স্থানে ডান হাত রেখে ৩ বার 'বিসমিল্লাহ' এবং ৭ বার 'আউযু বিল্লাহি ওয়া কুদরাতিহী মিন শাররি মা আজিদু ওয়া উহাজিরু' পড়ার পর এই দোয়াটি পড়ুন।", "ref": "সহীহ বুখারী: ৫৬৭৫, সহীহ মুসলিম: ২২০২", "surahNum": 1}, {"cat": "রুকইয়াহর নিয়মাবলী", "badge": "📌 শরয়ী নীতিমালা", "title": "রুকইয়াহ শারইয়্যাহ করার সঠিক নিয়ম ও সতর্কতা", "summary": "শিরক ও কুসংস্কারমুক্ত বিশুদ্ধ রুকইয়াহর জন্য নিচের নিয়মগুলো মেনে চলা জরুরি:", "points": ["১. একমাত্র আল্লাহর ওপর পূর্ণ তাওয়াক্কুল রাখুন—আয়াত বা দোয়া মাধ্যম মাত্র, প্রকৃত আরোগ্যদাতা কেবল আল্লাহ।", "২. ওযু অবস্থায় একাগ্রতার সাথে পড়ুন এবং পাঠের সময় হাত বা পরিষ্কার পানিতে ফুঁ দিন।", "৩. তাবীয-কবচ, অস্পষ্ট মন্ত্র বা জ্যোতিষ-গণকের শরণাপন্ন হবেন না—এগুলো শিরক বা গুনাহের কাজ।", "৪. শারীরিক অসুস্থতায় প্রয়োজনীয় চিকিৎসা ও ডাক্তারের পরামর্শও সাথে রাখুন।"]}];
+    let currentRuqyahCat = 'সব';
+
+    function renderRuqyahCategories() {
+      const bar = document.getElementById('ruqyahCatBar');
+      if (!bar) return;
+      const cats = ['সব', ...Array.from(new Set(RUQYAH_DATA.map(x => x.cat)))];
+      bar.innerHTML = cats.map(c => `
+        <button onclick="setRuqyahCat('${c}')" class="px-3 py-1.5 rounded-xl font-semibold transition ${currentRuqyahCat === c ? 'bg-amber-400 text-slate-950 font-bold shadow' : 'bg-white/15 hover:bg-white/25 text-white'}">${c}</button>
+      `).join('');
+    }
+
+    function setRuqyahCat(cat) {
+      currentRuqyahCat = cat;
+      renderRuqyahCategories();
+      renderRuqyahGrid();
+    }
+
+    function renderRuqyahGrid() {
+      const grid = document.getElementById('ruqyahGrid');
+      if (!grid) return;
+      const items = RUQYAH_DATA.filter(x => currentRuqyahCat === 'সব' || x.cat === currentRuqyahCat);
+      grid.innerHTML = items.map(item => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">${item.badge}</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">${item.cat}</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-emerald-950 dark:text-emerald-200">${item.title}</h3>
+            ${item.ar ? `<p class="arabic-text text-xl sm:text-2xl text-right text-emerald-900 dark:text-amber-200 bg-emerald-50/60 dark:bg-slate-800/70 p-3 rounded-xl">${item.ar}</p>` : ''}
+            ${item.bn ? `<p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed">${item.bn}</p>` : ''}
+            ${item.summary ? `<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${item.summary}</p>` : ''}
+            ${item.method ? `<div class="bg-amber-50/80 dark:bg-slate-800/70 border-l-4 border-amber-500 p-3 rounded-r-xl text-xs text-slate-700 dark:text-slate-300 leading-relaxed"><strong>পাঠের নিয়ম:</strong> ${item.method}</div>` : ''}
+            ${Array.isArray(item.points) ? `<ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">${item.points.map(pt => `<li class="p-2.5 rounded-xl bg-emerald-50/60 dark:bg-slate-800/70 border border-emerald-100/80 dark:border-slate-700">${pt}</li>`).join('')}</ul>` : ''}
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-emerald-100 dark:border-slate-800">
+            <span class="text-[11px] font-semibold text-amber-700 dark:text-amber-400">${item.ref || 'কুরআন ও সহীহ হাদীস'}</span>
+            ${item.surahNum ? `<button onclick="openPdfReaderModal(${item.surahNum})" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">📖 সূরার নোট</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // Exit Confirmation Prompt + Automatic Return to Home
+    // =========================================================================
+    let allowDirectExit = false;
+    let autoHomeTimerId = null;
+
+    function openExitConfirmModal() {
+      const m = document.getElementById('exitConfirmModal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeExitConfirmModal() {
+      const m = document.getElementById('exitConfirmModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function returnToHomeFromExitModal() {
+      closeExitConfirmModal();
+      switchTab('home');
+    }
+
+    function confirmCloseOrLeave() {
+      allowDirectExit = true;
+      closeExitConfirmModal();
+      try { window.close(); } catch (e) {}
+      setTimeout(() => {
+        switchTab('home');
+        showAppToast('🏠 হোম পেজে ফিরিয়ে আনা হয়েছে');
+      }, 150);
+    }
+
+    window.addEventListener('beforeunload', (e) => {
+      if (allowDirectExit) return;
+      e.preventDefault();
+      e.returnValue = 'আপনি কি কুরআন আলো থেকে বের হতে চান?';
+      return e.returnValue;
+    });
+
+    function isHomeCurrentlyActive() {
+      const homeSec = document.getElementById('tab-home');
+      return homeSec && !homeSec.classList.contains('hidden');
+    }
+
+    function resetAutoHomeTimer() {
+      if (autoHomeTimerId) clearTimeout(autoHomeTimerId);
+      if (isHomeCurrentlyActive()) return;
+      // After 2 minutes of inactivity on any inner tab, automatically return to Home
+      autoHomeTimerId = setTimeout(() => {
+        if (!isHomeCurrentlyActive() && document.getElementById('pdfReaderModal')?.classList.contains('hidden')) {
+          switchTab('home');
+          showAppToast('🏠 স্বয়ংক্রিয়ভাবে হোম পেজে ফিরে আসা হয়েছে');
+        }
+      }, 120000);
+    }
+
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(evt => {
+      document.addEventListener(evt, resetAutoHomeTimer, { passive: true });
+    });
+
+    // When user switches back to the browser tab/app after leaving, return to Home cleanly
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && !isHomeCurrentlyActive()) {
+        switchTab('home');
+      }
+    });
+
     // Init
     if (localStorage.getItem('quranAloDark') === '1') toggleDarkMode();
     syncQariSelectors();
-    const spdSel = document.getElementById('audioSpeedSelect');
-    if (spdSel) spdSel.value = String(currentAudioSpeed);
+    
     renderReadingStreakUI();
     renderDailyAyah();
     renderSurahList();
@@ -5030,7 +5362,17 @@
     renderDuaCategories();
     renderDuasList();
     renderAsmaGrid();
+    renderVisualGallery();
+    renderSalahGuideCategories();
+    renderSalahGuideGrid();
+    renderMoodSelector();
+    renderMoodComfortContent();
+    renderProphetsGrid();
+    renderConnectionCategories();
+    renderConnectionsGrid();
+    renderNotebookDashboard();
     initPrayerDistricts();
+    evaluateJummahSpecialMode();
     loadRandomCardAyah();
 
     // Direct Note Share Link (?note=36)
