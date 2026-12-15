@@ -88,7 +88,10 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="openGlobalSearch()" class="inline-flex items-center gap-1.5 bg-emerald-800 hover:bg-emerald-700 border border-emerald-600/80 text-white text-xs sm:text-sm font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg shadow-sm transition" title="গ্লোবাল কুইক সার্চ (Ctrl+K)">
+          <span>🔍</span><span class="hidden sm:inline">খুঁজুন</span><kbd class="hidden lg:inline-block text-[10px] bg-emerald-950/80 text-amber-300 px-1.5 py-0.5 rounded border border-emerald-700">Ctrl K</kbd>
+        </button>
         <button id="installPwaBtn" onclick="triggerAppInstall()" class="inline-flex items-center gap-1 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg shadow transition">
           <span>📲</span><span>অ্যাপ ইনস্টল</span>
         </button>
@@ -654,6 +657,31 @@
         <a id="modalPdfNewTab" href="#" target="_blank" rel="noopener" class="hidden sm:inline text-amber-300 hover:underline text-xs font-medium">নতুন ট্যাবে PDF ↗</a>
       </div>
       <button onclick="openAdjacentPdf(1)" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 font-semibold">পরবর্তী ➡</button>
+    </div>
+  </div>
+
+  <!-- Global Quick Search Modal -->
+  <div id="globalSearchModal" onclick="if(event.target===this) closeGlobalSearch()" class="hidden fixed inset-0 z-[85] bg-slate-950/75 backdrop-blur-sm flex items-start justify-center pt-6 sm:pt-14 px-3 sm:px-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-emerald-200 dark:border-slate-700 overflow-hidden flex flex-col max-h-[84vh]">
+      <!-- Search Input Header -->
+      <div class="p-3.5 sm:p-4 bg-emerald-950 text-white border-b border-emerald-800 flex items-center gap-2.5">
+        <span class="text-lg">🔍</span>
+        <input type="text" id="globalSearchInput" oninput="runGlobalSearch()" placeholder="সূরা, ৯৯ নাম, দোয়া, শানে নুযুল বা বিষয় খুঁজুন..." class="flex-1 bg-transparent text-white placeholder-emerald-300/70 text-sm sm:text-base focus:outline-none" autocomplete="off" />
+        <button id="globalSearchClearBtn" onclick="clearGlobalSearchInput()" class="hidden text-xs px-2 py-1 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-emerald-200">মুছুন</button>
+        <button onclick="closeGlobalSearch()" class="w-8 h-8 rounded-xl bg-emerald-900 hover:bg-red-600 text-white font-bold text-sm flex items-center justify-center transition" title="বন্ধ করুন (Esc)">✕</button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="globalSearchFilters" class="px-3.5 py-2.5 bg-emerald-50/80 dark:bg-slate-950/70 border-b border-emerald-100 dark:border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar text-xs">
+        <button onclick="setGlobalSearchCat('all')" id="gsCat-all" class="px-3 py-1.5 rounded-lg font-bold bg-emerald-700 text-white whitespace-nowrap transition">সব ফলাফল</button>
+        <button onclick="setGlobalSearchCat('surah')" id="gsCat-surah" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">📖 ১১৪ সূরা ও নোট</button>
+        <button onclick="setGlobalSearchCat('asma')" id="gsCat-asma" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">✨ আসমাউল হুসনা</button>
+        <button onclick="setGlobalSearchCat('dua')" id="gsCat-dua" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">🤲 আযকার ও দোয়া</button>
+        <button onclick="setGlobalSearchCat('topic')" id="gsCat-topic" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">🌿 বিষয়ভিত্তিক আয়াত</button>
+      </div>
+
+      <!-- Search Results Body -->
+      <div id="globalSearchResults" class="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-2.5"></div>
     </div>
   </div>
 
@@ -3097,6 +3125,268 @@
       };
       reader.readAsText(file);
     }
+
+    // =========================================================================
+    // Global Quick Search (114 Surahs + Notes + Asmaul Husna + Duas + Topics)
+    // =========================================================================
+    let globalSearchCat = 'all';
+
+    function openGlobalSearch(prefill = '') {
+      const modal = document.getElementById('globalSearchModal');
+      const input = document.getElementById('globalSearchInput');
+      if (!modal || !input) return;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (prefill) input.value = prefill;
+      runGlobalSearch();
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function closeGlobalSearch() {
+      const modal = document.getElementById('globalSearchModal');
+      if (modal) modal.classList.add('hidden');
+      if (document.getElementById('pdfReaderModal')?.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function clearGlobalSearchInput() {
+      const input = document.getElementById('globalSearchInput');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      runGlobalSearch();
+    }
+
+    function setGlobalSearchCat(cat) {
+      globalSearchCat = cat;
+      ['all', 'surah', 'asma', 'dua', 'topic'].forEach(c => {
+        const b = document.getElementById('gsCat-' + c);
+        if (!b) return;
+        b.className = c === cat
+          ? 'px-3 py-1.5 rounded-lg font-bold bg-emerald-700 text-white whitespace-nowrap transition'
+          : 'px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition';
+      });
+      runGlobalSearch();
+    }
+
+    function applyQuickSearchChip(term) {
+      const input = document.getElementById('globalSearchInput');
+      if (input) {
+        input.value = term;
+        input.focus();
+      }
+      runGlobalSearch();
+    }
+
+    function jumpToGlobalResult(type, idOrKey, extraIdx = 0) {
+      closeGlobalSearch();
+      if (type === 'pdf') {
+        openPdfReaderModal(Number(idOrKey));
+      } else if (type === 'surah_detail') {
+        switchTab('surahs');
+        openSurahDetail(Number(idOrKey));
+      } else if (type === 'asma') {
+        const input = document.getElementById('asmaSearchInput');
+        if (input) input.value = idOrKey;
+        switchTab('asma');
+        renderAsmaGrid();
+      } else if (type === 'dua') {
+        currentDuaCategory = 'সব';
+        renderDuaCategories();
+        const input = document.getElementById('duaSearchInput');
+        if (input) input.value = idOrKey;
+        switchTab('duas');
+        renderDuasList();
+      } else if (type === 'topic') {
+        switchTab('topics');
+        showTopic(idOrKey);
+      }
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function runGlobalSearch() {
+      const input = document.getElementById('globalSearchInput');
+      const clearBtn = document.getElementById('globalSearchClearBtn');
+      const wrap = document.getElementById('globalSearchResults');
+      if (!input || !wrap) return;
+
+      const rawQ = input.value.trim();
+      const q = rawQ.toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle('hidden', !rawQ);
+
+      if (!q) {
+        const chips = ['ইয়াসিন', 'বাকারা', 'রিযিক', 'দুশ্চিন্তা', 'রাহমান', 'ঘুম', 'তাওবা', 'সফর', 'মুলক', 'ইখলাস'];
+        wrap.innerHTML = `
+          <div class="py-5 px-2 text-center space-y-4">
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">এক জায়গা থেকেই <strong>১১৪ সূরা ও PDF নোট</strong>, <strong>আসমাউল হুসনা (৯৯ নাম)</strong>, <strong>মাসনুন দোয়া</strong> এবং <strong>বিষয়ভিত্তিক আয়াত</strong> খুঁজুন</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              ${chips.map(c => `<button onclick="applyQuickSearchChip('${c}')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-slate-800 hover:bg-emerald-700 hover:text-white text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-slate-700 transition">🔎 ${c}</button>`).join('')}
+            </div>
+          </div>`;
+        return;
+      }
+
+      const personalNotes = getPersonalNotesMap();
+      const surahHits = [];
+      const asmaHits = [];
+      const duaHits = [];
+      const topicHits = [];
+
+      // 1. Search 114 Surahs + Shane Nuzul + Personal Notes
+      if (globalSearchCat === 'all' || globalSearchCat === 'surah') {
+        SURAHS.forEach(s => {
+          const det = SURAH_DETAILS[s[0]];
+          const pNote = personalNotes[String(s[0])] || '';
+          const hit =
+            s[1].toLowerCase().includes(q) ||
+            s[2].includes(rawQ) ||
+            s[3].toLowerCase().includes(q) ||
+            String(s[0]) === q ||
+            toBanglaDigits(s[0]) === q ||
+            (det && (det.shaneNuzul.toLowerCase().includes(q) || det.story.toLowerCase().includes(q))) ||
+            (pNote && pNote.toLowerCase().includes(q));
+          if (hit) surahHits.push({ s, hasPersonalNote: pNote.toLowerCase().includes(q) });
+        });
+      }
+
+      // 2. Search Asmaul Husna (99 Names)
+      if (globalSearchCat === 'all' || globalSearchCat === 'asma') {
+        ASMAUL_HUSNA.forEach(a => {
+          const hit =
+            a[1].includes(rawQ) ||
+            a[2].toLowerCase().includes(q) ||
+            a[3].toLowerCase().includes(q) ||
+            a[4].toLowerCase().includes(q) ||
+            String(a[0]) === q ||
+            toBanglaDigits(a[0]) === q;
+          if (hit) asmaHits.push(a);
+        });
+      }
+
+      // 3. Search Adhkar & Duas
+      if (globalSearchCat === 'all' || globalSearchCat === 'dua') {
+        ADHKAR_DUAS.forEach((d, idx) => {
+          const hit =
+            d.title.toLowerCase().includes(q) ||
+            d.cat.toLowerCase().includes(q) ||
+            d.bn.toLowerCase().includes(q) ||
+            d.pron.toLowerCase().includes(q) ||
+            d.fazilat.toLowerCase().includes(q);
+          if (hit) duaHits.push({ d, idx });
+        });
+      }
+
+      // 4. Search Topic-based Quran Ayahs
+      if (globalSearchCat === 'all' || globalSearchCat === 'topic') {
+        Object.keys(TOPICS).forEach(topicName => {
+          TOPICS[topicName].forEach(item => {
+            const hit =
+              topicName.toLowerCase().includes(q) ||
+              item.bn.toLowerCase().includes(q) ||
+              item.ref.toLowerCase().includes(q);
+            if (hit) topicHits.push({ topicName, item });
+          });
+        });
+      }
+
+      const total = surahHits.length + asmaHits.length + duaHits.length + topicHits.length;
+      if (total === 0) {
+        wrap.innerHTML = `<div class="text-center py-10 text-sm text-slate-500"><strong>"${escapeHtmlSafe(rawQ)}"</strong> এর জন্য কোনো ফলাফল পাওয়া যায়নি। অন্য বানানে চেষ্টা করুন।</div>`;
+        return;
+      }
+
+      const limit = globalSearchCat === 'all' ? 6 : 30;
+      let htmlOut = `<div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 px-1">মোট ${toBanglaDigits(total)}টি ফলাফল পাওয়া গেছে</div>`;
+
+      // Render Surahs
+      if (surahHits.length > 0) {
+        htmlOut += `<div class="text-xs font-bold text-emerald-800 dark:text-emerald-400 pt-1 px-1">📖 ১১৪ সূরা ও PDF নোট (${toBanglaDigits(surahHits.length)})</div>`;
+        surahHits.slice(0, limit).forEach(({ s, hasPersonalNote }) => {
+          htmlOut += `
+            <div class="p-3 rounded-2xl bg-emerald-50/60 dark:bg-slate-800/80 border border-emerald-100 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">${toBanglaDigits(s[0])}</span>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-slate-800 dark:text-slate-100 truncate">সূরা ${s[1]} <span class="arabic-text text-base text-emerald-700 dark:text-emerald-300 mr-1">${s[2]}</span></div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${s[3]} • ${s[5]} • ${toBanglaDigits(s[4])} আয়াত ${hasPersonalNote ? '• ✍️ ব্যক্তিগত নোটে মিলেছে' : ''}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="jumpToGlobalResult('pdf', ${s[0]})" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">📄 PDF নোট</button>
+                <button onclick="jumpToGlobalResult('surah_detail', ${s[0]})" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">📜 শানে নুযুল</button>
+              </div>
+            </div>`;
+        });
+      }
+
+      // Render Asmaul Husna
+      if (asmaHits.length > 0) {
+        htmlOut += `<div class="text-xs font-bold text-amber-700 dark:text-amber-400 pt-2 px-1">✨ আসমাউল হুসনা (${toBanglaDigits(asmaHits.length)})</div>`;
+        asmaHits.slice(0, limit).forEach(a => {
+          htmlOut += `
+            <div onclick="jumpToGlobalResult('asma', '${escapeHtmlSafe(a[2])}')" class="cursor-pointer p-3 rounded-2xl bg-amber-50/50 dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 hover:border-amber-500 flex items-center justify-between gap-3 transition">
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-emerald-900 dark:text-emerald-300">${toBanglaDigits(a[0])}. ${a[2]} — <span class="text-amber-700 dark:text-amber-400">${a[3]}</span></div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-1 mt-0.5">${a[4]}</p>
+              </div>
+              <span class="arabic-text text-2xl text-emerald-900 dark:text-amber-200 shrink-0">${a[1]}</span>
+            </div>`;
+        });
+      }
+
+      // Render Duas
+      if (duaHits.length > 0) {
+        htmlOut += `<div class="text-xs font-bold text-sky-700 dark:text-sky-400 pt-2 px-1">🤲 আযকার ও মাসনুন দোয়া (${toBanglaDigits(duaHits.length)})</div>`;
+        duaHits.slice(0, limit).forEach(({ d }) => {
+          htmlOut += `
+            <div onclick="jumpToGlobalResult('dua', '${escapeHtmlSafe(d.title)}')" class="cursor-pointer p-3 rounded-2xl bg-sky-50/50 dark:bg-slate-800/80 border border-sky-200/70 dark:border-slate-700 hover:border-sky-500 space-y-1 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">${d.title}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-300 shrink-0">${d.cat}</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">${d.bn}</p>
+            </div>`;
+        });
+      }
+
+      // Render Topic Ayahs
+      if (topicHits.length > 0) {
+        htmlOut += `<div class="text-xs font-bold text-teal-700 dark:text-teal-400 pt-2 px-1">🌿 বিষয়ভিত্তিক আয়াত (${toBanglaDigits(topicHits.length)})</div>`;
+        topicHits.slice(0, limit).forEach(({ topicName, item }) => {
+          htmlOut += `
+            <div onclick="jumpToGlobalResult('topic', '${escapeHtmlSafe(topicName)}')" class="cursor-pointer p-3 rounded-2xl bg-teal-50/50 dark:bg-slate-800/80 border border-teal-200/70 dark:border-slate-700 hover:border-teal-500 space-y-1 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-teal-800 dark:text-teal-300">${topicName}</span>
+                <span class="text-[11px] text-amber-700 dark:text-amber-400 font-semibold">${item.ref}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 line-clamp-2">${item.bn}</p>
+            </div>`;
+        });
+      }
+
+      wrap.innerHTML = htmlOut;
+    }
+
+    // Global Keyboard Shortcuts: Ctrl+K / Cmd+K to open search, Esc to close modals
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const modal = document.getElementById('globalSearchModal');
+        if (modal && !modal.classList.contains('hidden')) closeGlobalSearch();
+        else openGlobalSearch();
+      } else if (e.key === 'Escape') {
+        if (!document.getElementById('globalSearchModal')?.classList.contains('hidden')) {
+          closeGlobalSearch();
+        } else if (!document.getElementById('backupRestoreModal')?.classList.contains('hidden')) {
+          closeBackupModal();
+        }
+      }
+    });
 
     // Init
     if (localStorage.getItem('quranAloDark') === '1') toggleDarkMode();
