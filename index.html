@@ -112,6 +112,8 @@
         <button onclick="switchTab('tasbih')" id="nav-tasbih" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">ডিজিটাল তাসবীহ</button>
         <button onclick="switchTab('duas')" id="nav-duas" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">আযকার ও দোয়া</button>
         <button onclick="switchTab('asma')" id="nav-asma" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">আসমাউল হুসনা</button>
+        <button onclick="switchTab('quiz')" id="nav-quiz" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">কুরআন কুইজ</button>
+        <button onclick="switchTab('gallery')" id="nav-gallery" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">ইনফোগ্রাফিক গ্যালারি</button>
         <button onclick="switchTab('card')" id="nav-card" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">আয়াত কার্ড স্টুডিও</button>
       </div>
     </nav>
@@ -264,6 +266,16 @@
           <div class="text-2xl mb-2">✨</div>
           <h3 class="font-bold text-base">আসমাউল হুসনা (৯৯ নাম)</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">আল্লাহর ৯৯টি নামের অর্থ, ব্যাখ্যা ও কার্ড</p>
+        </div>
+        <div onclick="switchTab('quiz')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">🧠</div>
+          <h3 class="font-bold text-base">কুরআন ও শানে নুযুল কুইজ</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">নোট পড়ার পর ব্যাখ্যাসহ নিজের জ্ঞান যাচাই করুন</p>
+        </div>
+        <div onclick="switchTab('gallery')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">🖼️</div>
+          <h3 class="font-bold text-base">ভিজ্যুয়াল তাফসীর গ্যালারি</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">সেরা চার্ট, গাণিতিক বিস্ময় ও শেয়ার কার্ড</p>
         </div>
         <div onclick="switchTab('card')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
           <div class="text-2xl mb-2">🎨</div>
@@ -501,6 +513,102 @@
       <div id="asmaGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
+    <!-- INTERACTIVE QURAN & SHANE NUZUL QUIZ SECTION -->
+    <section id="tab-quiz" class="hidden space-y-5">
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-emerald-950 text-white rounded-3xl p-5 sm:p-6 shadow flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">🧠 জ্ঞান যাচাই চ্যালেঞ্জ</span>
+          <h2 class="text-xl sm:text-2xl font-bold">ইন্টারেক্টিভ কুরআন ও শানে নুযুল কুইজ</h2>
+          <p class="text-xs sm:text-sm text-emerald-200 mt-1">শানে নুযুল, নবীদের ঘটনা ও কুরআনের শব্দবিশ্লেষণ — প্রতিটি প্রশ্নের বিস্তারিত ব্যাখ্যাসহ</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-amber-300/30 rounded-2xl px-4 py-2.5 text-right">
+          <div class="text-[11px] text-amber-200 font-semibold">🏆 সর্বোচ্চ স্কোর</div>
+          <div id="quizBestScoreDisplay" class="text-lg font-extrabold text-amber-300">০%</div>
+        </div>
+      </div>
+
+      <!-- Quiz Setup & Filter Bar -->
+      <div id="quizSetupCard" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+            <button onclick="setQuizCategory('all')" id="qCat-all" class="px-3.5 py-2 rounded-xl font-bold bg-emerald-700 text-white shadow transition">সব বিষয় (৩০)</button>
+            <button onclick="setQuizCategory('shane_nuzul')" id="qCat-shane_nuzul" class="px-3.5 py-2 rounded-xl font-semibold bg-emerald-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-emerald-200 dark:border-slate-700 transition">📜 শানে নুযুল</button>
+            <button onclick="setQuizCategory('prophets')" id="qCat-prophets" class="px-3.5 py-2 rounded-xl font-semibold bg-emerald-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-emerald-200 dark:border-slate-700 transition">🕌 নবীদের ঘটনা</button>
+            <button onclick="setQuizCategory('miracles')" id="qCat-miracles" class="px-3.5 py-2 rounded-xl font-semibold bg-emerald-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-emerald-200 dark:border-slate-700 transition">💎 শব্দবিশ্লেষণ ও বিস্ময়</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select id="quizLengthSelect" class="px-3 py-2 rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-semibold">
+              <option value="5">৫টি প্রশ্ন</option>
+              <option value="10" selected>১০টি প্রশ্ন</option>
+              <option value="30">সব প্রশ্ন</option>
+            </select>
+            <button onclick="startQuranQuiz()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition">▶ কুইজ শুরু করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="quizPlayCard" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 dark:border-slate-800 pb-3">
+          <div class="flex items-center gap-2">
+            <span id="quizProgressBadge" class="bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-xs font-bold px-3 py-1 rounded-full">প্রশ্ন ১ / ১০</span>
+            <span id="quizCategoryBadge" class="bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-semibold px-2.5 py-1 rounded-full">শানে নুযুল</span>
+          </div>
+          <span id="quizLiveScoreBadge" class="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400">স্কোর: ০</span>
+        </div>
+
+        <h3 id="quizQuestionText" class="text-base sm:text-xl font-bold text-slate-800 dark:text-slate-100 leading-relaxed"></h3>
+
+        <div id="quizOptionsWrap" class="space-y-2.5"></div>
+
+        <!-- Explanation Box (Revealed after answer) -->
+        <div id="quizExplanationBox" class="hidden rounded-2xl p-4 sm:p-5 border space-y-2.5">
+          <div id="quizAnswerVerdict" class="font-bold text-sm sm:text-base"></div>
+          <p id="quizExplanationText" class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200"></p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10 dark:border-white/10">
+            <span id="quizReferenceText" class="text-[11px] font-semibold text-amber-700 dark:text-amber-400"></span>
+            <button id="quizOpenNoteBtn" class="text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:underline">📄 সংশ্লিষ্ট সূরার PDF নোট পড়ুন →</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="resetQuizToStart()" class="text-xs text-slate-500 hover:underline font-semibold">↺ নতুন কুইজ সেটআপ</button>
+          <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow transition">পরবর্তী প্রশ্ন ➡</button>
+        </div>
+      </div>
+
+      <!-- Final Result Card -->
+      <div id="quizResultCard" class="hidden bg-gradient-to-br from-emerald-900 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-400/50 text-center space-y-4">
+        <div id="quizResultEmoji" class="text-5xl">🏆</div>
+        <h3 id="quizResultHeadline" class="text-2xl font-extrabold text-amber-300">মাশাআল্লাহ! চমৎকার ফলাফল</h3>
+        <p id="quizResultScoreText" class="text-base sm:text-lg text-emerald-100"></p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="startQuranQuiz()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl shadow transition">🔄 আবার খেলুন</button>
+          <button onclick="shareQuizScore()" class="bg-white/15 hover:bg-white/25 text-white font-bold text-sm px-5 py-2.5 rounded-xl backdrop-blur transition">📤 স্কোর শেয়ার করুন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL TAFSIR & INFOGRAPHIC GALLERY SECTION -->
+    <section id="tab-gallery" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white rounded-3xl p-5 sm:p-6 shadow flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">🖼️ PDF নোটের নির্বাচিত চার্ট ও ডায়াগ্রাম</span>
+          <h2 class="text-xl sm:text-2xl font-bold">ভিজ্যুয়াল তাফসীর ও ইনফোগ্রাফিক গ্যালারি</h2>
+          <p class="text-xs sm:text-sm text-emerald-200 mt-1">কুরআনের গাণিতিক বিস্ময়, শব্দরহস্য ও বৈজ্ঞানিক নিদর্শনগুলো সুন্দর কার্ডে দেখুন ও শেয়ার করুন</p>
+        </div>
+        <input type="text" id="gallerySearchInput" oninput="renderVisualGallery()" placeholder="চার্ট খুঁজুন (যেমন: চাঁদ, দরজা, ৮টি গুণ)..." class="w-full sm:w-64 px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="galleryCategoryBar" class="flex flex-wrap gap-2"></div>
+
+      <!-- Infographic Cards Grid -->
+      <div id="visualGalleryGrid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
     <!-- AYAH CARD STUDIO -->
     <section id="tab-card" class="hidden">
       <div class="grid lg:grid-cols-2 gap-6 items-start">
@@ -726,6 +834,7 @@
       <button onclick="openAdjacentPdf(-1)" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 font-semibold">⬅ পূর্ববর্তী</button>
       <div class="flex items-center gap-2 sm:gap-3">
         <button id="modalCompleteBtn" onclick="toggleCurrentSurahComplete()" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-white text-xs font-bold transition">✓ পড়া শেষ</button>
+        <button onclick="startQuizFromCurrentNote()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition" title="নোট পড়ার পর কুইজ খেলুন">🧠 কুইজ</button>
         <button onclick="scrollModalToTop()" class="text-emerald-300 hover:text-white text-xs font-medium">⬆ উপরে</button>
         <a id="modalPdfNewTab" href="#" target="_blank" rel="noopener" class="hidden sm:inline text-amber-300 hover:underline text-xs font-medium">নতুন ট্যাবে PDF ↗</a>
       </div>
@@ -750,11 +859,46 @@
         <button onclick="setGlobalSearchCat('surah')" id="gsCat-surah" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">📖 ১১৪ সূরা ও নোট</button>
         <button onclick="setGlobalSearchCat('asma')" id="gsCat-asma" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">✨ আসমাউল হুসনা</button>
         <button onclick="setGlobalSearchCat('dua')" id="gsCat-dua" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">🤲 আযকার ও দোয়া</button>
+        <button onclick="setGlobalSearchCat('gallery')" id="gsCat-gallery" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">🖼️ ইনফোগ্রাফিক</button>
         <button onclick="setGlobalSearchCat('topic')" id="gsCat-topic" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">🌿 বিষয়ভিত্তিক আয়াত</button>
       </div>
 
       <!-- Search Results Body -->
       <div id="globalSearchResults" class="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Visual Infographic Share Card Modal -->
+  <div id="infographicShareModal" onclick="if(event.target===this) closeInfographicModal()" class="hidden fixed inset-0 z-[83] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-emerald-200 dark:border-slate-700 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="igModalTitle" class="font-bold text-base sm:text-lg text-emerald-900 dark:text-emerald-300 truncate">ইনফোগ্রাফিক শেয়ার কার্ড</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">সোশ্যাল মিডিয়ায় শেয়ার বা PNG হিসেবে ডাউনলোড করুন</p>
+        </div>
+        <button onclick="closeInfographicModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-lg font-bold shrink-0">✕</button>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">কার্ড থিম:</span>
+        <div class="flex gap-1.5">
+          <button onclick="setInfographicCardTheme('emerald')" class="px-3 py-1 rounded-lg bg-emerald-800 text-white text-xs font-semibold">ইসলামিক গ্রিন</button>
+          <button onclick="setInfographicCardTheme('midnight')" class="px-3 py-1 rounded-lg bg-slate-900 text-amber-300 text-xs font-semibold">মিডনাইট গোল্ড</button>
+          <button onclick="setInfographicCardTheme('teal')" class="px-3 py-1 rounded-lg bg-teal-800 text-white text-xs font-semibold">রয়েল টিল</button>
+        </div>
+      </div>
+
+      <!-- Canvas Preview -->
+      <div class="flex justify-center">
+        <canvas id="infographicCanvas" width="1080" height="1080" class="w-full max-w-sm rounded-2xl shadow-xl border border-amber-400/50"></canvas>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap gap-2.5 pt-1">
+        <button onclick="downloadInfographicCard()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm shadow transition">⬇ PNG ডাউনলোড</button>
+        <button onclick="shareInfographicCard()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm shadow transition">📤 শেয়ার করুন</button>
+      </div>
     </div>
   </div>
 
@@ -960,7 +1104,7 @@
 
     // Navigation
     function switchTab(tab) {
-      ['home','surahs','topics','prayer','tasbih','duas','asma','card'].forEach(t => {
+      ['home','surahs','topics','prayer','tasbih','duas','asma','quiz','gallery','card'].forEach(t => {
         const sec = document.getElementById('tab-' + t);
         const nav = document.getElementById('nav-' + t);
         const mob = document.getElementById('mob-' + t);
@@ -1568,7 +1712,7 @@
 
     // Handle App Shortcut URL (?tab=surahs / prayer / tasbih)
     const urlTab = new URLSearchParams(window.location.search).get('tab');
-    if (urlTab && ['home','surahs','topics','prayer','tasbih','duas','asma','card'].includes(urlTab)) {
+    if (urlTab && ['home','surahs','topics','prayer','tasbih','duas','asma','quiz','gallery','card'].includes(urlTab)) {
       switchTab(urlTab);
     }
 
@@ -3136,6 +3280,7 @@
       'quranAloTasbihTotal',
       'quranAloDuroodTotal_v1',
       'quranAloJummahChecks_v1',
+      'quranAloQuizBestPct_v1',
       'quranAloQari_v1',
       'quranAloAudioSpeed_v1',
       'quranAloDistrict',
@@ -3275,7 +3420,7 @@
 
     function setGlobalSearchCat(cat) {
       globalSearchCat = cat;
-      ['all', 'surah', 'asma', 'dua', 'topic'].forEach(c => {
+      ['all', 'surah', 'asma', 'dua', 'gallery', 'topic'].forEach(c => {
         const b = document.getElementById('gsCat-' + c);
         if (!b) return;
         b.className = c === cat
@@ -3306,6 +3451,9 @@
         if (input) input.value = idOrKey;
         switchTab('asma');
         renderAsmaGrid();
+    updateQuizBestScoreUI();
+    renderGalleryCategories();
+    renderVisualGallery();
       } else if (type === 'dua') {
         currentDuaCategory = 'সব';
         renderDuaCategories();
@@ -3316,6 +3464,13 @@
       } else if (type === 'topic') {
         switchTab('topics');
         showTopic(idOrKey);
+      } else if (type === 'gallery') {
+        currentGalleryCat = 'সব চার্ট';
+        renderGalleryCategories();
+        const input = document.getElementById('gallerySearchInput');
+        if (input) input.value = idOrKey;
+        switchTab('gallery');
+        renderVisualGallery();
       }
     }
 
@@ -3350,6 +3505,7 @@
       const asmaHits = [];
       const duaHits = [];
       const topicHits = [];
+      const galleryHits = [];
 
       // 1. Search 114 Surahs + Shane Nuzul + Personal Notes
       if (globalSearchCat === 'all' || globalSearchCat === 'surah') {
@@ -3408,7 +3564,17 @@
         });
       }
 
-      const total = surahHits.length + asmaHits.length + duaHits.length + topicHits.length;
+      if (globalSearchCat === 'all' || globalSearchCat === 'gallery') {
+        VISUAL_INFOGRAPHICS.forEach(ig => {
+          const hit =
+            ig.title.toLowerCase().includes(q) ||
+            ig.cat.toLowerCase().includes(q) ||
+            ig.summary.toLowerCase().includes(q) ||
+            ig.takeaway.toLowerCase().includes(q);
+          if (hit) galleryHits.push(ig);
+        });
+      }
+      const total = surahHits.length + asmaHits.length + duaHits.length + galleryHits.length + topicHits.length;
       if (total === 0) {
         wrap.innerHTML = `<div class="text-center py-10 text-sm text-slate-500"><strong>"${escapeHtmlSafe(rawQ)}"</strong> এর জন্য কোনো ফলাফল পাওয়া যায়নি। অন্য বানানে চেষ্টা করুন।</div>`;
         return;
@@ -3464,6 +3630,21 @@
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-300 shrink-0">${d.cat}</span>
               </div>
               <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">${d.bn}</p>
+            </div>`;
+        });
+      }
+
+      // Render Visual Infographics
+      if (galleryHits.length > 0) {
+        htmlOut += `<div class="text-xs font-bold text-purple-700 dark:text-purple-400 pt-2 px-1">🖼️ ভিজ্যুয়াল তাফসীর ও ইনফোগ্রাফিক (${toBanglaDigits(galleryHits.length)})</div>`;
+        galleryHits.slice(0, limit).forEach(ig => {
+          htmlOut += `
+            <div onclick="jumpToGlobalResult('gallery', '${escapeHtmlSafe(ig.title)}')" class="cursor-pointer p-3 rounded-2xl bg-purple-50/50 dark:bg-slate-800/80 border border-purple-200/70 dark:border-slate-700 hover:border-purple-500 space-y-1 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">${ig.title}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-300 shrink-0">${ig.cat}</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">${ig.summary}</p>
             </div>`;
         });
       }
@@ -3812,6 +3993,444 @@
           } catch (e) {}
         }
         downloadInsightsCard();
+      });
+    }
+
+    // =========================================================================
+    // Interactive Quran & Shane Nuzul Quiz Engine
+    // =========================================================================
+    const QUIZ_QUESTIONS = [{"cat": "shane_nuzul", "surahNum": 1, "q": "পূর্ণাঙ্গ সূরা হিসেবে পবিত্র কুরআনের কোন সূরাটি সর্বপ্রথম অবতীর্ণ হয়?", "options": ["সূরা আল-আলাক", "সূরা আল-ফাতিহা", "সূরা আল-মুদ্দাসসির", "সূরা আল-ইখলাস"], "ans": 1, "exp": "সূরা আল-আলাকের প্রথম ৫টি আয়াত সর্বপ্রথম নাযিল হলেও, পূর্ণাঙ্গ সূরা হিসেবে সর্বপ্রথম সূরা আল-ফাতিহা অবতীর্ণ হয় এবং এর মাধ্যমেই নামাযের বিধান শুরু হয়।", "ref": "আসবাবুন নুযুল — ইমাম আল-ওয়াহিদী, তাফসীরে ইবনে কাসীর"}, {"cat": "shane_nuzul", "surahNum": 93, "q": "সাময়িকভাবে ওহী আসা বন্ধ থাকলে কে বিদ্রূপ করে বলেছিলেন, 'হে মুহাম্মাদ! তোমার রব তোমাকে পরিত্যাগ করেছেন' — যার জবাবে সূরা আদ-দুহা নাযিল হয়?", "options": ["আবু জাহল", "উবাই ইবনে খালফ", "আবু লাহাবের স্ত্রী উম্মে জামীল", "আস ইবনে ওয়ায়েল"], "ans": 2, "exp": "নবীজী (সা.) অসুস্থতার কারণে দুই-তিন রাত তাহাজ্জুদ পড়তে না পারায় ওহী সাময়িক বন্ধ ছিল। তখন আবু লাহাবের স্ত্রী উম্মে জামীল কটূক্তি করলে আল্লাহ সান্ত্বনা দিয়ে সূরা আদ-দুহা নাযিল করেন।", "ref": "সহীহ বুখারী: ৪৯৫০, সহীহ মুসলিম: ১৭৯৭"}, {"cat": "shane_nuzul", "surahNum": 108, "q": "রাসূলুল্লাহ (সা.)-এর শিশুপুত্রের ইন্তেকালের পর কে তাঁকে 'আবতার' (বংশহীন/নির্বংশ) বলে বিদ্রূপ করেছিল, যার জবাবে সূরা আল-কাউসার নাযিল হয়?", "options": ["আস ইবনে ওয়ায়েল সাহমী", "উতবা ইবনে রাবীআ", "ওয়ালীদ ইবনে মুগীরা", "আবু সুফিয়ান"], "ans": 0, "exp": "নবীজীর শিশুপুত্র হযরত কাসিম (মতান্তরে আব্দুল্লাহ) ইন্তেকাল করলে আস ইবনে ওয়ায়েল তাঁকে নির্বংশ বলে উপহাস করে। এর জবাবে আল্লাহ সূরা আল-কাউসার নাযিল করেন।", "ref": "তাফসীরে ইবনে কাসীর (সূরা আল-কাউসার)"}, {"cat": "shane_nuzul", "surahNum": 18, "q": "মদীনার ইহুদি পণ্ডিতদের শেখানো তিনটি প্রশ্নের উত্তর দেওয়ার আগে রাসূলুল্লাহ (সা.) কোন শব্দটি বলতে ভুলে যাওয়ায় প্রায় ১৫ দিন ওহী আসা বন্ধ ছিল?", "options": ["আলহামদুলিল্লাহ", "ইনশাআল্লাহ", "সুবহানাল্লাহ", "মাশাআল্লাহ"], "ans": 1, "exp": "আসহাবে কাহাফ, যুলকারনাইন ও রূহ সম্পর্কে প্রশ্নের উত্তরে নবীজী 'আগামীকাল বলব' বলেছিলেন, কিন্তু 'ইনশাআল্লাহ' বলেননি। পরে সূরা আল-কাহাফে এ বিষয়ে নির্দেশনা ও উত্তর নাযিল হয়।", "ref": "সীরাতে ইবনে হিশাম, তাফসীরে ইবনে কাসীর (সূরা কাহাফ)"}, {"cat": "shane_nuzul", "surahNum": 36, "q": "কে একটি পুরনো পচা হাড় গুঁড়ো করে বাতাসে উড়িয়ে পুনরুত্থানকে অস্বীকার করেছিল, যার জবাবে সূরা ইয়াসিনের শেষ আয়াতগুলো নাযিল হয়?", "options": ["উবাই ইবনে খালফ", "আবু লাহাব", "নদর ইবনে হারিস", "উমাইয়া ইবনে খালফ"], "ans": 0, "exp": "মক্কার কাফের নেতা উবাই ইবনে খালফ পচা হাড় গুঁড়ো করে প্রশ্ন করেছিল—'এই হাড়কে কে আবার জীবিত করবে?' জবাবে সূরা ইয়াসিনের ৭৭–৮৩ আয়াত নাযিল হয়।", "ref": "মুস্তাদরাকে হাকিম: ৩৫৯০, তাফসীরে ইবনে কাসীর"}, {"cat": "shane_nuzul", "surahNum": 112, "q": "মক্কার মুশরিকরা রাসূলুল্লাহ (সা.)-কে 'আপনার রবের বংশপরিচয় কী?' জিজ্ঞাসা করলে কোন সূরাটি অবতীর্ণ হয়?", "options": ["সূরা আল-কাফিরূন", "সূরা আল-ইখলাস", "সূরা আল-ফালাক", "সূরা আল-হাশর"], "ans": 1, "exp": "আল্লাহর সত্তা ও বংশপরিচয় সম্পর্কে মুশরিকদের বিভ্রান্তিকর প্রশ্নের জবাবে তাওহীদের বিশুদ্ধ ঘোষণা হিসেবে সূরা আল-ইখলাস অবতীর্ণ হয়।", "ref": "সুনানে তিরমিযী: ৩৩৬৪, মুসনাদে আহমদ: ২১২১৮"}, {"cat": "shane_nuzul", "surahNum": 12, "q": "পবিত্র কুরআনের কোন সূরাটিকে আল্লাহ তাআলা 'আহসানুল কাসাস' বা সর্বশ্রেষ্ঠ কাহিনী বলে অভিহিত করেছেন?", "options": ["সূরা আল-কাসাস", "সূরা ইউসুফ", "সূরা মারইয়াম", "সূরা আল-আম্বিয়া"], "ans": 1, "exp": "সাহাবীদের অনুরোধ এবং ইহুদি পণ্ডিতদের পরীক্ষার প্রশ্নের প্রেক্ষাপটে সম্পূর্ণ সূরা ইউসুফ একসাথে অবতীর্ণ হয় এবং একে 'আহসানুল কাসাস' বলা হয়েছে।", "ref": "সূরা ইউসুফ • আয়াত ৩, তাফসীরে তাবারী"}, {"cat": "shane_nuzul", "surahNum": 2, "q": "মদীনায় হিজরতের পর কত মাস বায়তুল মাকদিসের দিকে ফিরে নামায পড়ার পর সূরা আল-বাকারার আয়াতের মাধ্যমে কিবলা কাবা শরীফে পরিবর্তিত হয়?", "options": ["৬–৭ মাস", "১৬–১৭ মাস", "২৪ মাস", "৩ বছর"], "ans": 1, "exp": "মদীনায় হিজরতের পর প্রায় ১৬ থেকে ১৭ মাস বায়তুল মাকদিসের দিকে ফিরে নামায পড়ার পর হিজরি ২য় বর্ষে সূরা বাকারার ১৪৪ নম্বর আয়াতের মাধ্যমে কিবলা পরিবর্তিত হয়।", "ref": "সহীহ বুখারী: ৩৯৯, ৪৪৮৬"}, {"cat": "shane_nuzul", "surahNum": 67, "q": "কোন সূরাটি প্রতি রাতে পাঠ করলে কবরের আজাব থেকে ঢাল হয়ে রক্ষা করে এবং পাঠকারীর ক্ষমা না হওয়া পর্যন্ত সুপারিশ করতে থাকে?", "options": ["সূরা আল-ওয়াকিয়াহ", "সূরা আল-মুলক", "সূরা আস-সাজদাহ", "সূরা আর-রাহমান"], "ans": 1, "exp": "ত্রিশ আয়াতবিশিষ্ট সূরা আল-মুলক তার পাঠকারীর জন্য সুপারিশ করতে থাকে যতক্ষণ না তাকে ক্ষমা করা হয়।", "ref": "সুনানে আবু দাউদ: ১৪০০, সুনানে তিরমিযী: ২৮৯১"}, {"cat": "shane_nuzul", "surahNum": 94, "q": "সূরা আল-ইনশিরাহ-তে 'কষ্টের সাথেই স্বস্তি রয়েছে' বাক্যটি পরপর দুবার আসার আরবি ব্যাকরণগত তাৎপর্য কী?", "options": ["দুটি কষ্টের বিপরীতে একটি স্বস্তি", "একটি কষ্টের বিপরীতে দুটি স্বস্তি", "কষ্ট ও স্বস্তি সমান", "স্বস্তি শুধু আখিরাতে"], "ans": 1, "exp": "আরবিতে 'আল-উসর' (কষ্ট) নির্দিষ্ট (একবচন) অর্থে একবার এসেছে, কিন্তু 'ইউসরা' (স্বস্তি) অনির্দিষ্ট অর্থে দুবার এসেছে—অর্থাৎ একটি কষ্ট কখনো দুটি স্বস্তির ওপর বিজয়ী হতে পারে না।", "ref": "তাফসীরে ইবনে কাসীর (সূরা আশ-শারহ: ৫-৬)"}, {"cat": "prophets", "surahNum": 5, "q": "হাবিলকে হত্যা করার পর মৃতদেহ কীভাবে দাফন করতে হয় তা কাবিল কোন প্রাণীর কাছ থেকে শিখেছিল?", "options": ["কবুতর", "কাক", "পিঁপড়া", "হুদহুদ পাখি"], "ans": 1, "exp": "সূরা আল-মায়িদাহ-এর ৩১ নম্বর আয়াত অনুযায়ী আল্লাহ একটি কাক পাঠিয়েছিলেন, যে মাটি খুঁড়ে দেখিয়েছিল কীভাবে মৃত ভাইয়ের লাশ গোপন করতে হয়।", "ref": "সূরা আল-মায়িদাহ • আয়াত ৩১"}, {"cat": "prophets", "surahNum": 7, "q": "মূসা (আ.)-এর লাঠি সাপে পরিণত হওয়ার ঘটনায় একাকী অবস্থায় 'হাইয়াতুন' এবং ফেরাউনের দরবারে 'সুবানুন' শব্দ ব্যবহৃত হয়েছে কেন?", "options": ["দুটির কোনো পার্থক্য নেই", "'হাইয়াতুন' মানে ছোট সাপ, আর 'সুবানুন' মানে বিশাল ভয়ংকর সাপ", "'হাইয়াতুন' মানে জলজ সাপ", "'সুবানুন' মানে বিষহীন সাপ"], "ans": 1, "exp": "নির্জনে মূসা (আ.)-কে শুধু নিদর্শন দেখাতে ছোট সাপ (হাইয়াতুন) যথেষ্ট ছিল, কিন্তু অহংকারী ফেরাউনের দরবারে ভয় ও চ্যালেঞ্জ প্রদর্শনের জন্য বিশালাকার ভয়ংকর সাপ (সুবানুন) ব্যবহৃত হয়েছে।", "ref": "সূরা ত্ব-হা: ২০ ও সূরা আল-আরাফ: ১০৭"}, {"cat": "prophets", "surahNum": 3, "q": "পবিত্র কুরআনে কোন দুইজন নবীর নাম মোট ২৫টি আয়াতে একসাথে বা সমান্তরালে তুলনা করে এসেছে?", "options": ["মূসা ও হারূন (আ.)", "আদম ও ঈসা (আ.)", "ইব্রাহীম ও ইসমাঈল (আ.)", "দাউদ ও সুলাইমান (আ.)"], "ans": 1, "exp": "সূরা আলে-ইমরানের ৫৯ নম্বর আয়াতে আল্লাহ বলেন—ঈসার দৃষ্টান্ত আদমের মতো; পিতা ছাড়া সৃষ্টির বিষয়ে উভয়ের দৃষ্টান্ত কুরআনের ২৫টি আয়াতে এসেছে।", "ref": "সূরা আলে-ইমরান • আয়াত ৫৯"}, {"cat": "prophets", "surahNum": 10, "q": "ফেরাউনের ডুবে যাওয়ার পর পরবর্তীদের জন্য নিদর্শন হিসেবে আল্লাহ কী সংরক্ষণ করে রেখেছেন?", "options": ["তার রাজমুকুট", "তার দেহ (মমি)", "তার সোনার রথ", "তার প্রাসাদ"], "ans": 1, "exp": "সূরা ইউনুসের ৯২ নম্বর আয়াতে আল্লাহ ঘোষণা করেন—'আজ আমি তোমার দেহকে রক্ষা করব যাতে তুমি তোমার পরবর্তীদের জন্য নিদর্শন হতে পারো।'", "ref": "সূরা ইউনুস • আয়াত ৯২"}, {"cat": "prophets", "surahNum": 6, "q": "ইব্রাহীম (আ.) নবুয়ত লাভের আগে শিরকের সাথে সম্পর্কচ্ছেদ করতে 'বারিউন' এবং নবুয়ত লাভের পর চূড়ান্ত সম্পর্কচ্ছেদে কোন শব্দ ব্যবহার করেছেন?", "options": ["বারাউম", "মুসলিমুন", "হানীফান", "সাদিকুন"], "ans": 0, "exp": "সূরা আনআমে (৬:৭৮) সাধারণ সম্পর্কচ্ছেদে 'বারিউন' এবং নবী হওয়ার পর সূরা যুখরুফে (৪৩:২৬) উচ্চমাত্রার চূড়ান্ত সম্পর্কচ্ছেদ বোঝাতে 'বারাউম' ব্যবহৃত হয়েছে।", "ref": "সূরা আল-আনআম: ৭৮ ও সূরা আয-যুখরুফ: ২৬"}, {"cat": "prophets", "surahNum": 7, "q": "বনী ইসরাঈলদের জন্য আসমান থেকে নাযিল হওয়া পবিত্র খাবার 'মান্না' ও 'সালওয়া' কী ছিল?", "options": ["খেজুর ও দুধ", "উদ্ভিদের ওপর নাযিল হওয়া মিষ্টি খাবার ও সহজে ধরা যায় এমন পাখি", "মধু ও রুটি", "আঙুর ও মাছ"], "ans": 1, "exp": "মান্না ছিল এক প্রকার পুষ্টিকর মিষ্টি খাবার যা গাছের পাতায় শিশিরের মতো জমত এবং সালওয়া ছিল সহজে শিকারযোগ্য উপকারী পাখি।", "ref": "সূরা আল-আরাফ • আয়াত ১৬০"}, {"cat": "prophets", "surahNum": 7, "q": "আদম (আ.)-কে সিজদা করতে অস্বীকার করার পর ইবলিশ সব দিক থেকে আক্রমণের কথা বললেও কোন দিকের কথা বলেনি?", "options": ["সামনের দিক", "পেছনের দিক", "উপরের দিক", "ডান দিক"], "ans": 2, "exp": "সূরা আরাফের ১৭ নম্বর আয়াতে ইবলিশ সামনে, পেছনে, ডান ও বাম—চার দিকের কথা বললেও উপরের দিকের কথা বলেনি, কারণ উপর দিক থেকে আল্লাহর রহমত ও সাহায্য নেমে আসে।", "ref": "সূরা আল-আরাফ • আয়াত ১৭"}, {"cat": "prophets", "surahNum": 4, "q": "সূরা আন-নিসার ১৫৭–১৫৮ আয়াত অনুযায়ী ঈসা (আ.)-কে শত্রুদের হাত থেকে আল্লাহ কীভাবে রক্ষা করেছিলেন?", "options": ["তিনি সমুদ্র পাড়ি দিয়েছিলেন", "আল্লাহ তাঁকে জীবিত অবস্থায় নিজের কাছে তুলে নিয়েছিলেন", "তিনি গুহায় লুকিয়েছিলেন", "তিনি যুদ্ধ জয় করেছিলেন"], "ans": 1, "exp": "ইহুদিরা ঈসা (আ.)-কে শূলে চড়াতে ব্যর্থ হয়; আল্লাহ তাঁকে জীবিত অবস্থায় আসমানে নিজের কাছে তুলে নেন এবং কিয়ামতের আগে তিনি আবার পৃথিবীতে আগমন করবেন।", "ref": "সূরা আন-নিসা • আয়াত ১৫৭-১৫৮"}, {"cat": "prophets", "surahNum": 5, "q": "নবীর আহ্বানে ঈমান আনার (৩:৫২) চেয়ে সরাসরি আল্লাহর ইলহামের মাধ্যমে ঈমান আনার ক্ষেত্রে (৫:১১১) হাওয়ারীগণ অতিরিক্ত কোন শব্দ ব্যবহার করেছিলেন?", "options": ["আলহামদুলিল্লাহ", "আমান্না বিল্লাহি ওয়া বিরাসূলিহী (অধিক নিশ্চয়তাসূচক)", "ইনশাআল্লাহ", "সুবহানাল্লাহ"], "ans": 1, "exp": "সূরা আল-মায়িদাহ ১১১ আয়াতে আল্লাহর ইলহামের অনুপ্রেরণায় হাওয়ারীগণ আল্লাহ ও তাঁর রাসূল উভয়ের প্রতি অধিক নিশ্চয়তাসহ ঈমানের ঘোষণা দেন।", "ref": "সূরা আল-মায়িদাহ • আয়াত ১১১"}, {"cat": "prophets", "surahNum": 7, "q": "ফেরাউনের জাতির ওপর পঙ্গপাল (Locusts) আযাবের বৈজ্ঞানিক বিস্ময় কী?", "options": ["এরা শুধু রাতে ওড়ে", "ভিড় বাড়লে সেরোটোনিন হরমোনের প্রভাবে নিরীহ ফড়িং থেকে আক্রমণাত্মক ঝাঁকে রূপ নেয়", "এরা পানিতে বাস করে", "এরা শুধু পাথর খায়"], "ans": 1, "exp": "ফেজ ট্রান্সফর্মেশন প্রক্রিয়ায় পঙ্গপাল একসাথে জড়ো হলে মস্তিষ্কে সেরোটোনিন বেড়ে যায় এবং কয়েক ঘণ্টার মধ্যে রঙ ও পেশী বদলে কোটি কোটি পঙ্গপালের ধ্বংসাত্মক ঝাঁকে পরিণত হয়।", "ref": "সূরা আল-আরাফ • আয়াত ১৩৩"}, {"cat": "miracles", "surahNum": 9, "q": "পবিত্র কুরআনে 'মাস' অর্থবোধক আরবি শব্দ 'শাহরুন' (شهر) মোট কতবার এসেছে?", "options": ["১০ বার", "১২ বার", "২৯ বার", "৩০ বার"], "ans": 1, "exp": "বছরে মাস মোট ১২টি, আর পবিত্র কুরআনে একবচন 'শাহরুন' শব্দটিও ঠিক ১২ বার এসেছে! (সূরা আত-তাওবা ৯:৩৬ সহ ১২টি স্থানে)।", "ref": "সূরা আত-তাওবা • আয়াত ৩৬"}, {"cat": "miracles", "surahNum": 10, "q": "পবিত্র কুরআনে 'চাঁদ' (কমার / قمر) শব্দটি মোট কতবার এসেছে, যা চাঁদের পৃথিবী প্রদক্ষিণের দিনের সাথে মিলে যায়?", "options": ["১২ বার", "২৭ বার", "২৯ বার", "৩০ বার"], "ans": 1, "exp": "কুরআনে 'কমার' শব্দটি মোট ২৭ বার এসেছে, আর চাঁদ নিজ কক্ষপথে পৃথিবীকে একবার প্রদক্ষিণ করতেও ২৭ দিন (২৭.৩ দিন) সময় নেয়।", "ref": "সূরা ইউনুস • আয়াত ৫, সূরা আল-আনআম"}, {"cat": "miracles", "surahNum": 6, "q": "কুরআনে 'সবুজ' রঙের উল্লেখ ৮ বার এবং 'কালো' রঙের উল্লেখ ৭ বার এসেছে—যা কিসের সংখ্যার সাথে নিখুঁতভাবে মিলে যায়?", "options": ["আসমান ও জমিনের স্তর", "জান্নাতের ৮টি দরজা ও জাহান্নামের ৭টি দরজা", "সপ্তাহের দিন ও রাত", "নবীদের সংখ্যা"], "ans": 1, "exp": "জান্নাতের দরজা ৮টি (সবুজ শব্দ ৮ বার) এবং জাহান্নামের দরজা ৭টি (কালো শব্দ ৭ বার)—মোট ১৫টি দরজা, আর কুরআনে 'দরজাসমূহ' শব্দটিও ১৫ বার এসেছে!", "ref": "সূরা আল-আনআম ও সূরা আল-আরাফ তাফসীর নোট"}, {"cat": "miracles", "surahNum": 9, "q": "কুরআনের ১১৪টি সূরার মধ্যে 'আয়াত সংখ্যা + সূরার ক্রম' যোগ করলে যোগফল জোড় হয় কয়টি সূরায় এবং বিজোড় হয় কয়টি সূরায়?", "options": ["৬০টি ও ৫৪টি", "৫৭টি ও ৫৭টি (সমান অর্ধেক)", "৫০টি ও ৬৪টি", "৭০টি ও ৪৪টি"], "ans": 1, "exp": "১১৪টি সূরার মধ্যে ঠিক ৫৭টি সূরার (আয়াত সংখ্যা + ক্রম) যোগফল জোড় এবং বাকি ঠিক ৫৭টি সূরার যোগফল বিজোড়!", "ref": "সূরা আত-তাওবা ও ইউনুস গাণিতিক বিশ্লেষণ নোট"}, {"cat": "miracles", "surahNum": 4, "q": "সূরা আন-নিসার ৫৬ নম্বর আয়াতে জাহান্নামিদের চামড়া পুড়ে গেলে নতুন চামড়া বদলে দেওয়ার কথা বলা হয়েছে কেন?", "options": ["সৌন্দর্য বৃদ্ধির জন্য", "থার্ড-ডিগ্রি বার্নে ত্বকের পেইন রিসেপটর ধ্বংস হয়ে ব্যথা অনুভূতি বন্ধ হয়ে যায় বলে", "আগুন নেভানোর জন্য", "ওজন বাড়ানোর জন্য"], "ans": 1, "exp": "আধুনিক চিকিৎসা বিজ্ঞান অনুযায়ী চামড়া পুরোপুরি পুড়ে গেলে স্নায়ুপ্রান্ত (Nerve endings) ধ্বংস হয়ে ব্যথা অনুভূত হয় না। তাই আযাব আস্বাদন অবিরাম রাখতে নতুন পেইন রিসেপটরযুক্ত চামড়া দেওয়া হবে।", "ref": "সূরা আন-নিসা • আয়াত ৫৬"}, {"cat": "miracles", "surahNum": 7, "q": "কুরআনে রহমত ও সুবাতাস বোঝাতে বহুবচন 'রিয়াহ' (الرياح), আর আযাব বা ধ্বংসাত্মক ঝড় বোঝাতে কোন শব্দ ব্যবহৃত হয়েছে?", "options": ["রীহ (الريح - একবচন)", "মাতার", "তুফান", "বারক"], "ans": 0, "exp": "বহুবচনের বাতাস 'রিয়াহ' হেলেদুলে নিয়ামত ও বৃষ্টি নিয়ে আসে, আর একবচনের বাতাস 'রীহ' জমাটবাঁধা ও ধ্বংসাত্মক আযাব হিসেবে আসে।", "ref": "সূরা আল-আরাফ • আয়াত ৫৭ ও সূরা আলে-ইমরান • আয়াত ১১৭"}, {"cat": "miracles", "surahNum": 3, "q": "আল্লাহকে ডাকার সময় 'ইয়া রব্বানা' না বলে দূরত্বসূচক 'ইয়া' (হে) শব্দটি বাদ দিয়ে সরাসরি 'রব্বানা' বলা হয় কেন?", "options": ["শব্দ ছোট করার জন্য", "আল্লাহ বান্দার অতি নিকটে ও পরম আপন বিধায় দূরত্বসূচক 'হে' বাদ দেওয়া হয়", "ব্যাকরণগত ভুল এড়াতে", "শুধু কবিতার ছন্দের জন্য"], "ans": 1, "exp": "আরবিতে দূরের কাউকে ডাকতে 'ইয়া' ব্যবহৃত হয়। আল্লাহ আমাদের শাহরগের চেয়েও নিকটে এবং পরম আপন বিধায় 'ইয়া' বিলুপ্ত করে সরাসরি 'রব্বি' বা 'রব্বানা' বলা হয়।", "ref": "সূরা আলে-ইমরান • আয়াত ৮, সূরা আল-মায়িদাহ • আয়াত ৮৩"}, {"cat": "miracles", "surahNum": 10, "q": "সূরা ইউনুসের ৫ নম্বর আয়াতে সূর্য ও চাঁদের আলোর পার্থক্য কীভাবে বর্ণনা করা হয়েছে?", "options": ["দুটোই নিজস্ব আলোর উৎস", "সূর্য নিজস্ব দীপ্তিমান আলো (দিয়া) এবং চাঁদ প্রতিফলিত আলো (নূর)", "চাঁদ সূর্যের চেয়ে বেশি উজ্জ্বল", "দুটোই প্রতিফলিত আলো"], "ans": 1, "exp": "কুরআন সূর্যকে 'দিয়া' (নিজস্ব আলোর উৎস) এবং চাঁদকে 'নূর' (সূর্য থেকে প্রতিফলিত আলো) বলেছে, যা আধুনিক জ্যোতির্বিজ্ঞানের সাথে শতভাগ সামঞ্জস্যপূর্ণ।", "ref": "সূরা ইউনুস • আয়াত ৫"}, {"cat": "miracles", "surahNum": 4, "q": "সূরা আলে-ইমরানের সর্বশেষ নির্দেশনা যে শব্দে শেষ হয়েছে, সূরা আন-নিসার প্রথম আয়াত ঠিক সেই শব্দেই শুরু হয়েছে—শব্দটি কী?", "options": ["আলহামদুলিল্লাহ", "ইত্তাকু (তাকওয়া অবলম্বন করো)", "বিসমিল্লাহ", "সুবহানাল্লাহ"], "ans": 1, "exp": "সূরা আলে-ইমরানের শেষ আয়াতে 'ওয়াত্তাকুল্লাহ' (তাকওয়া অবলম্বন করো) বলা হয়েছে, আর পরের সূরা আন-নিসার প্রথম আয়াতও শুরু হয়েছে 'ইত্তাকু রাব্বাকুম' দিয়ে।", "ref": "সূরা আলে-ইমরান: ২০০ ও সূরা আন-নিসা: ১"}, {"cat": "miracles", "surahNum": 1, "q": "সূরা আল-ফাতিহার প্রথম ৩টি আয়াত ক্রিয়া (Verb) নাকি বিশেষ্য (Noun) ভিত্তিক, যা আল্লাহর স্থায়িত্ব প্রকাশ করে?", "options": ["ক্রিয়া (Verb) ভিত্তিক", "বিশেষ্য (Noun) ভিত্তিক — যা স্থায়ী ও চিরন্তন গুণ বোঝায়", "সর্বনাম ভিত্তিক", "প্রশ্নবোধক"], "ans": 1, "exp": "আরবিতে বিশেষ্য (Noun) স্থায়ী ও চিরন্তন অবস্থা বোঝায় এবং ক্রিয়া (Verb) অস্থায়ী ও পরিবর্তনশীলতা বোঝায়। তাই আল্লাহর পরিচয়ে Noun এবং আমাদের প্রার্থনায় Verb ব্যবহৃত হয়েছে।", "ref": "সূরা আল-ফাতিহা ভাষাতাত্ত্বিক বিশ্লেষণ নোট"}];
+    const QUIZ_CAT_LABELS = {
+      all: 'সব বিষয়',
+      shane_nuzul: '📜 শানে নুযুল',
+      prophets: '🕌 নবীদের ঘটনা',
+      miracles: '💎 শব্দবিশ্লেষণ ও বিস্ময়'
+    };
+
+    let selectedQuizCat = 'all';
+    let activeQuizList = [];
+    let activeQuizIndex = 0;
+    let activeQuizScore = 0;
+    let activeQuizAnswered = false;
+
+    function updateQuizBestScoreUI() {
+      const best = parseInt(localStorage.getItem('quranAloQuizBestPct_v1') || '0', 10);
+      const el = document.getElementById('quizBestScoreDisplay');
+      if (el) el.textContent = `${toBanglaDigits(best)}%`;
+    }
+
+    function setQuizCategory(cat) {
+      selectedQuizCat = cat;
+      ['all', 'shane_nuzul', 'prophets', 'miracles'].forEach(c => {
+        const btn = document.getElementById('qCat-' + c);
+        if (!btn) return;
+        btn.className = c === cat
+          ? 'px-3.5 py-2 rounded-xl font-bold bg-emerald-700 text-white shadow transition'
+          : 'px-3.5 py-2 rounded-xl font-semibold bg-emerald-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-emerald-200 dark:border-slate-700 transition';
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuranQuiz(preferredSurahNum = null) {
+      let pool = selectedQuizCat === 'all'
+        ? [...QUIZ_QUESTIONS]
+        : QUIZ_QUESTIONS.filter(q => q.cat === selectedQuizCat);
+
+      const desiredLen = parseInt(document.getElementById('quizLengthSelect')?.value || '10', 10);
+
+      if (preferredSurahNum) {
+        const surahSpecific = QUIZ_QUESTIONS.filter(q => q.surahNum === preferredSurahNum);
+        const others = shuffleArray(QUIZ_QUESTIONS.filter(q => q.surahNum !== preferredSurahNum));
+        pool = [...shuffleArray(surahSpecific), ...others].slice(0, desiredLen);
+      } else {
+        pool = shuffleArray(pool).slice(0, desiredLen);
+      }
+
+      activeQuizList = pool;
+      activeQuizIndex = 0;
+      activeQuizScore = 0;
+      activeQuizAnswered = false;
+
+      document.getElementById('quizResultCard').classList.add('hidden');
+      document.getElementById('quizPlayCard').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function startQuizFromCurrentNote() {
+      const surahNum = modalPdfSurahNum;
+      closePdfReaderModal();
+      setQuizCategory('all');
+      switchTab('quiz');
+      startQuranQuiz(surahNum);
+    }
+
+    function resetQuizToStart() {
+      document.getElementById('quizPlayCard').classList.add('hidden');
+      document.getElementById('quizResultCard').classList.add('hidden');
+    }
+
+    function renderQuizQuestion() {
+      const item = activeQuizList[activeQuizIndex];
+      if (!item) return;
+      activeQuizAnswered = false;
+
+      document.getElementById('quizProgressBadge').textContent = `প্রশ্ন ${toBanglaDigits(activeQuizIndex + 1)} / ${toBanglaDigits(activeQuizList.length)}`;
+      document.getElementById('quizCategoryBadge').textContent = QUIZ_CAT_LABELS[item.cat] || 'কুরআন কুইজ';
+      document.getElementById('quizLiveScoreBadge').textContent = `স্কোর: ${toBanglaDigits(activeQuizScore)}`;
+      document.getElementById('quizQuestionText').textContent = item.q;
+
+      const expBox = document.getElementById('quizExplanationBox');
+      expBox.classList.add('hidden');
+      document.getElementById('quizNextBtn').classList.add('hidden');
+
+      const optLabels = ['ক', 'খ', 'গ', 'ঘ'];
+      const wrap = document.getElementById('quizOptionsWrap');
+      wrap.innerHTML = item.options.map((opt, idx) => `
+        <button type="button" id="quizOpt-${idx}" onclick="selectQuizOption(${idx})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl border border-emerald-200 dark:border-slate-700 bg-emerald-50/40 dark:bg-slate-800/70 hover:border-emerald-500 hover:bg-emerald-100/60 dark:hover:bg-slate-800 transition flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-emerald-800 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">${optLabels[idx]}</span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100">${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectQuizOption(chosenIdx) {
+      if (activeQuizAnswered) return;
+      activeQuizAnswered = true;
+
+      const item = activeQuizList[activeQuizIndex];
+      const isCorrect = chosenIdx === item.ans;
+      if (isCorrect) activeQuizScore++;
+
+      document.getElementById('quizLiveScoreBadge').textContent = `স্কোর: ${toBanglaDigits(activeQuizScore)}`;
+
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById('quizOpt-' + idx);
+        if (!btn) return;
+        btn.disabled = true;
+        if (idx === item.ans) {
+          btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-100 dark:bg-emerald-950/80 transition flex items-center gap-3';
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-red-500 bg-red-50 dark:bg-red-950/60 transition flex items-center gap-3';
+        } else {
+          btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 opacity-60 flex items-center gap-3';
+        }
+      });
+
+      const expBox = document.getElementById('quizExplanationBox');
+      const verdict = document.getElementById('quizAnswerVerdict');
+      expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'dark:bg-emerald-950/40', 'bg-amber-50', 'border-amber-300', 'dark:bg-amber-950/30');
+
+      if (isCorrect) {
+        expBox.classList.add('bg-emerald-50', 'border-emerald-300', 'dark:bg-emerald-950/40');
+        verdict.className = 'font-bold text-sm sm:text-base text-emerald-800 dark:text-emerald-300';
+        verdict.textContent = '✅ মাশাআল্লাহ! সঠিক উত্তর';
+      } else {
+        expBox.classList.add('bg-amber-50', 'border-amber-300', 'dark:bg-amber-950/30');
+        verdict.className = 'font-bold text-sm sm:text-base text-amber-800 dark:text-amber-300';
+        verdict.textContent = `💡 সঠিক উত্তর: ${item.options[item.ans]}`;
+      }
+
+      document.getElementById('quizExplanationText').textContent = item.exp;
+      document.getElementById('quizReferenceText').textContent = `📚 রেফারেন্স: ${item.ref}`;
+      document.getElementById('quizOpenNoteBtn').onclick = () => openPdfReaderModal(item.surahNum);
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = activeQuizIndex + 1 < activeQuizList.length ? 'পরবর্তী প্রশ্ন ➡' : '🏆 ফলাফল দেখুন';
+    }
+
+    function nextQuizQuestion() {
+      if (activeQuizIndex + 1 < activeQuizList.length) {
+        activeQuizIndex++;
+        renderQuizQuestion();
+      } else {
+        finishQuranQuiz();
+      }
+    }
+
+    function finishQuranQuiz() {
+      document.getElementById('quizPlayCard').classList.add('hidden');
+      const resCard = document.getElementById('quizResultCard');
+      resCard.classList.remove('hidden');
+
+      const total = activeQuizList.length;
+      const pct = Math.round((activeQuizScore / Math.max(1, total)) * 100);
+      const prevBest = parseInt(localStorage.getItem('quranAloQuizBestPct_v1') || '0', 10);
+      if (pct > prevBest) {
+        localStorage.setItem('quranAloQuizBestPct_v1', String(pct));
+        updateQuizBestScoreUI();
+      }
+
+      document.getElementById('quizResultEmoji').textContent = pct >= 80 ? '🏆' : (pct >= 50 ? '🌟' : '📖');
+      document.getElementById('quizResultHeadline').textContent = pct >= 80
+        ? 'মাশাআল্লাহ! অসাধারণ জ্ঞান'
+        : (pct >= 50 ? 'চমৎকার চেষ্টা! আরও এগিয়ে যান' : 'দারুণ শুরু! নোট পড়ে আবার চেষ্টা করুন');
+      document.getElementById('quizResultScoreText').textContent =
+        `আপনি ${toBanglaDigits(total)}টি প্রশ্নের মধ্যে ${toBanglaDigits(activeQuizScore)}টির সঠিক উত্তর দিয়েছেন (${toBanglaDigits(pct)}%)`;
+    }
+
+    function shareQuizScore() {
+      const total = activeQuizList.length;
+      const pct = Math.round((activeQuizScore / Math.max(1, total)) * 100);
+      const txt = `🧠 Quran Alo কুরআন ও শানে নুযুল কুইজে আমি ${toBanglaDigits(total)}টির মধ্যে ${toBanglaDigits(activeQuizScore)}টি সঠিক উত্তর দিয়েছি (${toBanglaDigits(pct)}%)! আপনিও যাচাই করুন: ${window.location.origin}${window.location.pathname}`;
+      if (navigator.share) {
+        navigator.share({ title: 'Quran Alo কুইজ স্কোর', text: txt }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(txt);
+        showAppToast('📋 কুইজ স্কোর কপি হয়েছে!');
+      }
+    }
+
+    // =========================================================================
+    // Visual Tafsir & Infographic Gallery + 1080x1080 Canvas Share Generator
+    // =========================================================================
+    const VISUAL_INFOGRAPHICS = [{"id": "months-12", "cat": "সংখ্যা ও গণিত", "surahNum": 9, "surahName": "সূরা আত-তাওবা (৯:৩৬) ও মায়িদাহ", "badge": "📅 কুরআনিক সংখ্যাতত্ত্ব", "title": "কুরআনে ১২ মাস: 'শাহরুন' শব্দের ১২ বার উল্লেখ", "ar": "إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ اثْنَا عَشَرَ شَهْرًا", "summary": "প্রাচীন রোমান ক্যালেন্ডারে ১০ মাস থাকলেও কুরআনে আল্লাহ বছরে ১২ মাসের ঘোষণা দিয়েছেন। বিস্ময়করভাবে কুরআনে একবচন 'শাহরুন' (মাস) শব্দটিও ঠিক ১২ বার এসেছে!", "items": [{"label": "বছরে মোট মাস", "val": "১২টি মাস (৪টি সম্মানিত মাস)"}, {"label": "কুরআনে 'শাহরুন' শব্দ", "val": "মোট ১২ বার (২:১৮৫, ৫:২, ৯:৩৬, ৩৪:১২, ৪৬:১৫, ৯৭:৩ সহ)"}, {"label": "আয়াত রেফারেন্স", "val": "সূরা আত-তাওবা • আয়াত ৩৬"}], "takeaway": "আল্লাহর হিসাব ও প্রাকৃতিক নিয়মের সাথে কুরআনের শব্দসংখ্যা নিখুঁতভাবে সামঞ্জস্যপূর্ণ।"}, {"id": "moon-27", "cat": "বিজ্ঞান ও নিদর্শন", "surahNum": 10, "surahName": "সূরা ইউনুস (১০:৫) ও আল-আনআম", "badge": "🌙 জ্যোতির্বিজ্ঞান", "title": "চাঁদের ২৭ বার উল্লেখ ও ২৯ দিনে চন্দ্র মাস কেন হয়?", "ar": "وَالْقَمَرَ قَدَّرْنَاهُ مَنَازِلَ", "summary": "কুরআনে 'কমার' (চাঁদ) শব্দটি মোট ২৭ বার এসেছে। চাঁদ পৃথিবীকে একবার ঘুরতে ২৭.৩ দিন নেয়, তবে এর মধ্যে পৃথিবী সূর্যকে কেন্দ্র করে ২ দিন এগিয়ে যাওয়ায় চান্দ্র মাস ২৯.৫ দিনে পূর্ণ হয়।", "items": [{"label": "১. নাক্ষত্রিক মাস (Sidereal)", "val": "২৭.৩ দিন (কুরআনে 'কমার' এসেছে ২৭ বার)"}, {"label": "২. পৃথিবীর কক্ষপথ অগ্রগতি", "val": "+২.২ দিন সূর্যের চারদিকে এগিয়ে যায়"}, {"label": "৩. মোট চান্দ্র মাস (Synodic)", "val": "২৭.৩ + ২.২ = ২৯.৫ দিন (২৯ বা ৩০ দিনে মাস)"}], "takeaway": "চাঁদ নিজস্ব আলোর উৎস নয়, বরং সূর্যের প্রতিফলিত আলোয় (নূর) পৃথিবীকে আলোকিত করে।"}, {"id": "doors-15", "cat": "সংখ্যা ও গণিত", "surahNum": 6, "surahName": "সূরা আল-আনআম ও আল-আরাফ", "badge": "🚪 জান্নাত ও জাহান্নাম", "title": "সবুজ ৮, কালো ৭ এবং দরজাসমূহ ১৫ বার!", "ar": "حَتَّىٰ إِذَا جَاءُوهَا وَفُتِحَتْ أَبْوَابُهَا", "summary": "জান্নাতের দরজা ৮টি এবং জাহান্নামের দরজা ৭টি—মোট ১৫টি দরজা। কুরআনে জান্নাতের রঙ সবুজ ৮ বার, জাহান্নামের রঙ কালো ৭ বার এবং বহুবচন 'দরজাসমূহ' ঠিক ১৫ বার এসেছে!", "items": [{"label": "🌿 সবুজ শব্দ (জান্নাতের প্রতীক)", "val": "কুরআনে ৮ বার — জান্নাতের দরজাও ৮টি"}, {"label": "🔥 কালো শব্দ (জাহান্নামের প্রতীক)", "val": "কুরআনে ৭ বার — জাহান্নামের দরজাও ৭টি"}, {"label": "🚪 'দরজাসমূহ' (আবওয়াব) শব্দ", "val": "মোট ১৫ বার (৭ম বার জাহান্নাম ও ৮ম বার জান্নাতের দরজা!)"}], "takeaway": "কুরআনের প্রতিটি শব্দের পুনরাবৃত্তির পেছনেও গভীর গাণিতিক ও অর্থগত শৃঙ্খলা রয়েছে।"}, {"id": "beloved-8", "cat": "জীবন ও আমল", "surahNum": 9, "surahName": "সূরা আলে-ইমরান, মায়িদাহ ও তাওবা", "badge": "💎 মুমিনের চরিত্র", "title": "আল্লাহর প্রিয়পাত্র হওয়ার ৮টি গুণাবলী", "ar": "إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ", "summary": "পবিত্র কুরআনের বিভিন্ন আয়াতে আল্লাহ তাআলা স্পষ্টভাবে জানিয়ে দিয়েছেন তিনি কোন ৮ শ্রেণির মানুষদের ভালোবাসেন:", "items": [{"label": "১–৪ নং গুণ", "val": "১. সৎকর্মশীল (২:১৯৫) • ২. তওবাকারী (২:২২২) • ৩. পবিত্রতা অর্জনকারী (৯:১০৮) • ৪. মুত্তাকী (৩:৭৬)"}, {"label": "৫–৮ নং গুণ", "val": "৫. ধৈর্যশীল (৩:১৪৬) • ৬. তাওয়াক্কুলকারী (৩:১৫৯) • ৭. ন্যায়বিচারক (৫:৪২) • ৮. সুশৃঙ্খল লড়াকু (৬১:৪)"}, {"label": "মূল শিক্ষা", "val": "প্রতিদিনের জীবনে এই ৮টি গুণ চর্চা করাই আল্লাহর ভালোবাসা অর্জনের পথ।"}], "takeaway": "আল্লাহর ভালোবাসা পেতে হলে শুধু মৌখিক দাবি নয়, এই ৮টি মৌলিক গুণ চরিত্রে ধারণ করতে হবে।"}, {"id": "math-114", "cat": "সংখ্যা ও গণিত", "surahNum": 9, "surahName": "সূরা আত-তাওবা ও ইউনুস নোট", "badge": "🔢 গাণিতিক ভারসাম্য", "title": "১১৪ সূরার সমজাতীয় ও অসমজাতীয় (৫৭ + ৫৭) রহস্য", "ar": "كِتَابٌ أُحْكِمَتْ آيَاتُهُ ثُمَّ فُصِّلَتْ", "summary": "কুরআনের ১১৪টি সূরার ক্রম ও আয়াত সংখ্যার মধ্যে এক বিস্ময়কর জোড়-বিজোড় ভারসাম্য রয়েছে:", "items": [{"label": "আয়াত সংখ্যা জোড় (৫৪টি সূরা)", "val": "ক্রম জোড় ১৭টি + ক্রম বিজোড় ১৭টি"}, {"label": "আয়াত সংখ্যা বিজোড় (৬০টি সূরা)", "val": "ক্রম জোড় ৩০টি + ক্রম বিজোড় ৩০টি"}, {"label": "সমজাতীয় বনাম অসমজাতীয়", "val": "সমজাতীয় ৫৭টি ও অসমজাতীয় ৫৭টি (আয়াত+ক্রম জোড় ৫৭টি, বিজোড় ৫৭টি!)"}], "takeaway": "১১৪টি সূরার বিন্যাস কোনো মানবীয় কাকতালীয় ঘটনা নয়, বরং সুনিপুণ ঐশী পরিকল্পনা।"}, {"id": "sun-moon-light", "cat": "বিজ্ঞান ও নিদর্শন", "surahNum": 10, "surahName": "সূরা ইউনুস (১০:৫)", "badge": "☀️ আলোর উৎস", "title": "সূর্য বনাম চাঁদের আলো: কুরআনের নির্ভুল পরিভাষা", "ar": "هُوَ الَّذِي جَعَلَ الشَّمْسَ ضِيَاءً وَالْقَمَرَ نُورًا", "summary": "চৌদ্দশ বছর আগে মানুষ সূর্য ও চাঁদ উভয়কেই আলোর উৎস ভাবত। কিন্তু কুরআন সূর্য ও চাঁদের জন্য দুটি সম্পূর্ণ ভিন্ন আরবি শব্দ ব্যবহার করেছে:", "items": [{"label": "☀️ সূর্য — 'দিয়া' (ضِيَاء)", "val": "নিজস্ব তাপ ও আলোর উৎস (Source of Light)"}, {"label": "🌙 চাঁদ — 'নূর' (نُور)", "val": "ধার করা বা প্রতিফলিত আলো (Reflected Light)"}, {"label": "বৈজ্ঞানিক সত্যতা", "val": "চাঁদের নিজস্ব আলো নেই; সূর্যের আলো প্রতিফলিত করেই সে আলোকিত হয়।"}], "takeaway": "কুরআনের প্রতিটি আরবি শব্দ নির্বাচন আধুনিক বিজ্ঞানের সাথে শতভাগ নির্ভুল।"}, {"id": "wind-riyah-rih", "cat": "আরবি শব্দরহস্য", "surahNum": 7, "surahName": "সূরা আল-আরাফ (৭:৫৭) ও আলে-ইমরান (৩:১১৭)", "badge": "🌬️ আরবি শব্দবিশ্লেষণ", "title": "বাতাসের ২ রূপ: 'রিয়াহ' (রহমত) বনাম 'রীহ' (আযাব)", "ar": "وَهُوَ الَّذِي يُرْسِلُ الرِّيَاحَ بُشْرًا بَيْنَ يَدَيْ رَحْمَتِهِ", "summary": "কুরআনে বাতাস বোঝাতে বহুবচন 'রিয়াহ' এবং একবচন 'রীহ' দুটি ভিন্ন প্রেক্ষাপটে ব্যবহৃত হয়েছে:", "items": [{"label": "🌿 রিয়াহ (الرياح - বহুবচন)", "val": "হেলেদুলে বয়ে চলা সুবাতাস — রহমত ও বৃষ্টির সুসংবাদ নিয়ে আসে (৭:৫৭, ৩০:৪৬)"}, {"label": "🌪️ রীহ (الريح - একবচন)", "val": "বজ্রকঠিন ও ঘনীভূত ঝড় — অবাধ্য জাতির ওপর আযাব হিসেবে আসে (৩:১১৭, ১৪:১৮)"}, {"label": "ভাষাগত সূক্ষ্মতা", "val": "রহমত ছড়িয়ে পড়ে তাই বহুবচন, আর আযাব একাগ্র আঘাত হানে তাই একবচন।"}], "takeaway": "বাংলা অনুবাদে দুটোই 'বাতাস' লেখা হলেও মূল আরবিতে রহমত ও আযাবের পার্থক্য স্পষ্ট।"}, {"id": "snake-words", "cat": "আরবি শব্দরহস্য", "surahNum": 7, "surahName": "সূরা আল-আরাফ (৭:১০৭) ও ত্ব-হা (২০:২০)", "badge": "🐍 মুজিযার সূক্ষ্মতা", "title": "মূসা (আ.)-এর লাঠি: 'হাইয়াতুন' বনাম 'সুবানুন'", "ar": "فَأَلْقَىٰ عَصَاهُ فَإِذَا هِيَ ثُعْبَانٌ مُّبِينٌ", "summary": "মূসা (আ.)-এর লাঠি সাপ হয়ে যাওয়ার ঘটনায় আল্লাহ পরিস্থিতি অনুযায়ী দুটি ভিন্ন আরবি শব্দ ব্যবহার করেছেন:", "items": [{"label": "হাইয়াতুন (حية - সূরা ত্ব-হা ২০:২০)", "val": "ছোট ও দ্রুতগতির সাপ — নির্জনে মূসা (আ.)-কে শুধু নিদর্শন দেখানোর জন্য"}, {"label": "সুবানুন (ثعبان - সূরা আরাফ ৭:১০৭)", "val": "বিশালাকার ভয়ংকর অজগর — অহংকারী ফেরাউনের দরবারে শক্তি প্রদর্শনের জন্য"}, {"label": "শিক্ষা", "val": "প্রয়োজন ও পরিস্থিতি অনুযায়ী আল্লাহর নিদর্শনের মাত্রা নির্ধারিত হয়।"}], "takeaway": "মূল আরবি শব্দ জানলে কুরআনের প্রতিটি দৃশ্যের জীবন্ত চিত্র চোখের সামনে ভেসে ওঠে।"}, {"id": "fatiha-4qul", "cat": "জীবন ও আমল", "surahNum": 1, "surahName": "সূরা আল-ফাতিহা ও শেষ ৩ সূরা (১১২–১১৪)", "badge": "🛡️ কুরআনের শুরু ও শেষ", "title": "সূরা ফাতিহা ও ৪ কুল সূরার অপূর্ব যোগসূত্র", "ar": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "summary": "কুরআনের শুরুতে সূরা ফাতিহায় আমরা 'মাগদূব' (অভিশপ্ত) ও 'দল্লীন' (পথভ্রষ্ট)-দের পথ থেকে বেঁচে সরল পথ চাই, আর শেষে ৪টি 'কুল' সূরা সেই সুরক্ষা দেয়:", "items": [{"label": "সূরা ইখলাস ও কাফিরূন", "val": "ভুল বিশ্বাস ও শিরক থেকে ঈমানের সুরক্ষা দেয়"}, {"label": "সূরা ফালাক ও আন-নাস", "val": "বাহ্যিক শত্রু ও শয়তানের অভ্যন্তরীণ কুমন্ত্রণা থেকে সুরক্ষা দেয়"}, {"label": "শুরু ও শেষের মিল", "val": "ফাতিহা শুরু 'আল্লাহ' দিয়ে, আর সূরা নাস শেষ 'মানুষ' দিয়ে!"}], "takeaway": "কুরআনের শুরুতে যে হেদায়াতের প্রার্থনা করা হয়েছে, শেষ সূরাগুলোতে তা ধরে রাখার ঢাল দেওয়া হয়েছে।"}, {"id": "laallakum-8", "cat": "জীবন ও আমল", "surahNum": 6, "surahName": "সূরা আল-আনআম ও আল-বাকারা", "badge": "🎯 কুরআনের লক্ষ্য", "title": "কুরআনে আমাদের ৮টি লক্ষ্য: 'যেন তোমরা হতে পারো'", "ar": "لَعَلَّكُمْ تَتَّقُونَ • لَعَلَّكُمْ تَعْقِلُونَ", "summary": "আল্লাহ তাআলা কুরআনে বারবার 'লাআল্লাকুম' (যেন তোমরা হতে পারো) বলে মানবজীবনের ৮টি কাঙ্ক্ষিত লক্ষ্য নির্ধারণ করে দিয়েছেন:", "items": [{"label": "১–৪ নং লক্ষ্য", "val": "১. মুত্তাকী (২:২১) • ২. কৃতজ্ঞ (২:৫২) • ৩. সঠিক পথপ্রাপ্ত (২:৫৩) • ৪. চিন্তাশীল (২:২১৯)"}, {"label": "৫–৮ নং লক্ষ্য", "val": "৫. বিচক্ষণ (১২:২) • ৬. সফল (৩:১৩০) • ৭. উপদেশ গ্রহণকারী (১৬:৯০) • ৮. রহমতপ্রাপ্ত (৬:১৫৫)"}, {"label": "আত্মসমর্পণ (৬:১৬২)", "val": "আমার নামায, ইবাদত, জীবন ও মৃত্যু সবই বিশ্বজগতের রব আল্লাহর জন্য।"}], "takeaway": "কুরআন তিলাওয়াতের মূল উদ্দেশ্য হলো নিজেদের মধ্যে এই ৮টি গুণ অর্জন করা।"}, {"id": "skin-pain-56", "cat": "বিজ্ঞান ও নিদর্শন", "surahNum": 4, "surahName": "সূরা আন-নিসা (৪:৫৬)", "badge": "🧬 চিকিৎসা বিজ্ঞান", "title": "চামড়ার পেইন রিসেপটর ও নতুন চামড়া বদলে দেওয়ার অলৌকিকতা", "ar": "كُلَّمَا نَضِجَتْ جُلُودُهُم بَدَّلْنَاهُمْ جُلُودًا غَيْرَهَا لِيَذُوقُوا الْعَذَابَ", "summary": "জাহান্নামের আগুনে চামড়া পুড়ে গেলে আল্লাহ কেন নতুন চামড়া বদলে দেবেন—তার বৈজ্ঞানিক কারণ লুকিয়ে আছে ত্বকের স্নায়ুপ্রান্তে:", "items": [{"label": "ফার্স্ট ও সেকেন্ড ডিগ্রি বার্ন", "val": "ত্বকের উপরের স্তর আংশিক পুড়লে পেইন রিসেপটর উত্তেজিত হয়ে তীব্র ব্যথা দেয়"}, {"label": "থার্ড-ডিগ্রি বার্ন (সম্পূর্ণ পোড়া)", "val": "গভীর স্তর (Dermis) পুড়ে গেলে সব পেইন রিসেপটর ধ্বংস হয়ে ব্যথা অনুভূতি বন্ধ হয়ে যায়"}, {"label": "কুরআনের বাণী (৪:৫৬)", "val": "'যাতে তারা শাস্তি আস্বাদন করতে পারে' — তাই নতুন পেইন রিসেপটরযুক্ত চামড়া দেওয়া হবে।"}], "takeaway": "চর্মবিজ্ঞানের এই সূক্ষ্ম তথ্য ১৪০০ বছর আগেই পবিত্র কুরআনে স্পষ্টভাবে বর্ণিত হয়েছে।"}, {"id": "rabbana-closeness", "cat": "আরবি শব্দরহস্য", "surahNum": 3, "surahName": "সূরা আলে-ইমরান (৩:৮) ও মায়িদাহ (৫:৮৩)", "badge": "🤲 দোয়ার সৌন্দর্য", "title": "রব্বানা: আল্লাহর সাথে বান্দার পরম নৈকট্যের প্রকাশ", "ar": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا", "summary": "কুরআনের প্রতিটি দোয়ায় 'ইয়া রব্বানা' (হে আমাদের রব)-এর পরিবর্তে 'ইয়া' শব্দটি বাদ দিয়ে সরাসরি 'রব্বানা' বলা হয়েছে কেন?", "items": [{"label": "আরবি ব্যাকরণের নিয়ম", "val": "সাধারণত দূরের কাউকে ডাকতে সম্বোধনসূচক 'ইয়া' (হে) ব্যবহার করা হয়"}, {"label": "'ইয়া' বিলুপ্তির রহস্য", "val": "আল্লাহ আমাদের অতি নিকটে ও পরম আপন বিধায় দূরত্বসূচক 'ইয়া' বাদ দেওয়া হয়েছে"}, {"label": "দোয়ার শিক্ষা (৩:৮)", "val": "হে আমাদের রব! সরল পথ দেখানোর পর আমাদের অন্তরকে আর বক্র করে দিও না।"}], "takeaway": "আল্লাহকে ডাকতে কোনো মাধ্যম বা দূরত্বের প্রয়োজন নেই—তিনি বান্দার হৃদয়ের সবচেয়ে কাছে।"}];
+    let currentGalleryCat = 'সব চার্ট';
+    let activeInfographicObj = null;
+    let infographicCardTheme = 'emerald';
+
+    function renderGalleryCategories() {
+      const bar = document.getElementById('galleryCategoryBar');
+      if (!bar) return;
+      const cats = ['সব চার্ট', ...Array.from(new Set(VISUAL_INFOGRAPHICS.map(x => x.cat)))];
+      bar.innerHTML = cats.map(c => `
+        <button onclick="setGalleryCategory('${c}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${currentGalleryCat === c ? 'bg-emerald-700 text-white shadow' : 'bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500'}">${c}</button>
+      `).join('');
+    }
+
+    function setGalleryCategory(cat) {
+      currentGalleryCat = cat;
+      renderGalleryCategories();
+      renderVisualGallery();
+    }
+
+    function renderVisualGallery() {
+      const grid = document.getElementById('visualGalleryGrid');
+      if (!grid) return;
+      const q = (document.getElementById('gallerySearchInput')?.value || '').trim().toLowerCase();
+      grid.innerHTML = '';
+
+      const items = VISUAL_INFOGRAPHICS.filter(ig => {
+        const matchCat = currentGalleryCat === 'সব চার্ট' || ig.cat === currentGalleryCat;
+        const matchQ = !q ||
+          ig.title.toLowerCase().includes(q) ||
+          ig.cat.toLowerCase().includes(q) ||
+          ig.summary.toLowerCase().includes(q) ||
+          ig.takeaway.toLowerCase().includes(q) ||
+          ig.surahName.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-sm text-slate-500">কোনো ইনফোগ্রাফিক পাওয়া যায়নি।</div>';
+        return;
+      }
+
+      items.forEach(ig => {
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-3xl border border-emerald-100 dark:border-slate-800 shadow-sm hover:border-emerald-500 transition flex flex-col justify-between overflow-hidden';
+        card.innerHTML = `
+          <div>
+            <!-- Card Top Visual Header -->
+            <div class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white p-4 sm:p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300">${ig.badge}</span>
+                <span class="text-[11px] text-emerald-200">${ig.cat}</span>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg leading-snug">${ig.title}</h3>
+              <p class="arabic-text text-xl text-amber-200 text-right pt-1">${ig.ar}</p>
+            </div>
+
+            <!-- Structured Diagram Items -->
+            <div class="p-4 sm:p-5 space-y-3">
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${ig.summary}</p>
+              <div class="space-y-2">
+                ${ig.items.map(row => `
+                  <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-slate-800/80 border border-emerald-100 dark:border-slate-700">
+                    <div class="text-[11px] font-bold text-emerald-800 dark:text-emerald-400">${row.label}</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 mt-0.5">${row.val}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="text-xs bg-amber-50/80 dark:bg-amber-900/20 text-amber-900 dark:text-amber-300 p-3 rounded-xl border-l-4 border-amber-500">
+                <strong>মূল শিক্ষা:</strong> ${ig.takeaway}
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-950/60 border-t border-emerald-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">${ig.surahName}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openPdfReaderModal(${ig.surahNum})" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">📖 PDF নোট</button>
+              <button onclick="openInfographicShareModal('${ig.id}')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-sm transition">🎨 শেয়ার কার্ড</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openInfographicShareModal(igId) {
+      const obj = VISUAL_INFOGRAPHICS.find(x => x.id === igId);
+      if (!obj) return;
+      activeInfographicObj = obj;
+      document.getElementById('igModalTitle').textContent = obj.title;
+      document.getElementById('infographicShareModal').classList.remove('hidden');
+      drawInfographicCanvasCard();
+    }
+
+    function closeInfographicModal() {
+      document.getElementById('infographicShareModal').classList.add('hidden');
+    }
+
+    function setInfographicCardTheme(theme) {
+      infographicCardTheme = theme;
+      drawInfographicCanvasCard();
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const words = String(text || '').split(' ');
+      const lines = [];
+      let line = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + ' ';
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          lines.push(line.trim());
+          line = words[i] + ' ';
+        } else {
+          line = test;
+        }
+      }
+      if (line.trim()) lines.push(line.trim());
+      return lines;
+    }
+
+    function drawInfographicCanvasCard() {
+      const canvas = document.getElementById('infographicCanvas');
+      const ig = activeInfographicObj;
+      if (!canvas || !ig) return;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+      if (infographicCardTheme === 'midnight') {
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(1, '#020617');
+      } else if (infographicCardTheme === 'teal') {
+        grad.addColorStop(0, '#115e59');
+        grad.addColorStop(1, '#042f2e');
+      } else {
+        grad.addColorStop(0, '#065f46');
+        grad.addColorStop(1, '#022c22');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      // Gold Frame
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(40, 40, 1000, 1000);
+
+      // Top Badge & Title
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fcd34d';
+      ctx.font = 'bold 26px "Noto Sans Bengali", sans-serif';
+      ctx.fillText(`${ig.badge} • ${ig.surahName}`, 540, 105);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 38px "Noto Sans Bengali", sans-serif';
+      const titleLines = wrapCanvasLines(ctx, ig.title, 920);
+      let curY = 160;
+      titleLines.slice(0, 2).forEach(tl => {
+        ctx.fillText(tl, 540, curY);
+        curY += 48;
+      });
+
+      // Arabic Ayah
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = 'bold 34px Amiri, serif';
+      ctx.fillText(ig.ar, 540, curY + 18, 920);
+      curY += 65;
+
+      // 3 Diagram Rows
+      ig.items.forEach(row => {
+        const boxX = 85;
+        const boxW = 910;
+        const boxH = 152;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+        drawRoundedRect(ctx, boxX, curY, boxW, boxH, 20);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fcd34d';
+        ctx.font = 'bold 24px "Noto Sans Bengali", sans-serif';
+        ctx.fillText(row.label, boxX + 26, curY + 44, boxW - 52);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '25px "Noto Sans Bengali", sans-serif';
+        const valLines = wrapCanvasLines(ctx, row.val, boxW - 52);
+        let vy = curY + 86;
+        valLines.slice(0, 2).forEach(vl => {
+          ctx.fillText(vl, boxX + 26, vy);
+          vy += 36;
+        });
+
+        curY += boxH + 22;
+      });
+
+      // Takeaway Footer
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#a7f3d0';
+      ctx.font = '23px "Noto Sans Bengali", sans-serif';
+      const tkLines = wrapCanvasLines(ctx, `মূল শিক্ষা: ${ig.takeaway}`, 900);
+      let ty = Math.max(curY + 25, 895);
+      tkLines.slice(0, 2).forEach(tkl => {
+        ctx.fillText(tkl, 540, ty);
+        ty += 34;
+      });
+
+      ctx.fillStyle = '#d4af37';
+      ctx.font = 'bold 24px "Noto Sans Bengali", sans-serif';
+      ctx.fillText('Quran Alo • কুরআন আলো (nahiddigitalai.github.io/Quran-Alo)', 540, 995);
+    }
+
+    function downloadInfographicCard() {
+      const canvas = document.getElementById('infographicCanvas');
+      if (!canvas || !activeInfographicObj) return;
+      const link = document.createElement('a');
+      link.download = `quran-alo-${activeInfographicObj.id}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showAppToast('⬇ ইনফোগ্রাফিক কার্ড ডাউনলোড হয়েছে!');
+    }
+
+    function shareInfographicCard() {
+      const canvas = document.getElementById('infographicCanvas');
+      if (!canvas || !activeInfographicObj) return;
+      canvas.toBlob(async (blob) => {
+        const file = new File([blob], `quran-alo-${activeInfographicObj.id}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: activeInfographicObj.title,
+              text: `${activeInfographicObj.title} — Quran Alo ভিজ্যুয়াল তাফসীর`
+            });
+            return;
+          } catch (e) {}
+        }
+        downloadInfographicCard();
       });
     }
 
