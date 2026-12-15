@@ -114,6 +114,10 @@
         <button onclick="switchTab('asma')" id="nav-asma" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">আসমাউল হুসনা</button>
         <button onclick="switchTab('quiz')" id="nav-quiz" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">কুরআন কুইজ</button>
         <button onclick="switchTab('gallery')" id="nav-gallery" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">ইনফোগ্রাফিক গ্যালারি</button>
+        <button onclick="switchTab('mood')" id="nav-mood" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">মুড সান্ত্বনা</button>
+        <button onclick="switchTab('prophets')" id="nav-prophets" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">২৫ নবী</button>
+        <button onclick="switchTab('connections')" id="nav-connections" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">সূরার যোগসূত্র</button>
+        <button onclick="switchTab('notebook')" id="nav-notebook" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">আমার নোটবুক</button>
         <button onclick="switchTab('card')" id="nav-card" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">আয়াত কার্ড স্টুডিও</button>
       </div>
     </nav>
@@ -276,6 +280,31 @@
           <div class="text-2xl mb-2">🖼️</div>
           <h3 class="font-bold text-base">ভিজ্যুয়াল তাফসীর গ্যালারি</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">সেরা চার্ট, গাণিতিক বিস্ময় ও শেয়ার কার্ড</p>
+        </div>
+        <div onclick="switchTab('mood')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">💬</div>
+          <h3 class="font-bold text-base">মুড অনুযায়ী কুরআনের সান্ত্বনা</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">দুশ্চিন্তা, একাকীত্ব, রাগ বা হতাশায় আয়াত ও দোয়া</p>
+        </div>
+        <div onclick="switchTab('prophets')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">🕌</div>
+          <h3 class="font-bold text-base">২৫ জন নবীর জীবনী ও ঘটনা</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">আদম (আ.) থেকে মুহাম্মাদ (সা.) পর্যন্ত সংকলন</p>
+        </div>
+        <div onclick="switchTab('connections')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">🔗</div>
+          <h3 class="font-bold text-base">সূরা ও বিষয়ের যোগসূত্র</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">এক সূরার সাথে আরেক সূরার গভীর সম্পর্ক</p>
+        </div>
+        <div onclick="switchTab('notebook')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">📝</div>
+          <h3 class="font-bold text-base">আয়াত নোটবুক ও ট্যাগ</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">সব সূরার ব্যক্তিগত নোট ও #ট্যাগ ড্যাশবোর্ড</p>
+        </div>
+        <div onclick="switchTab('prayer')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">🕋</div>
+          <h3 class="font-bold text-base">নামায ও মাসআলা গাইড</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ওযু, গোসল, রাকাত, সিজদা সাহু ও কসর নিয়ম</p>
         </div>
         <div onclick="switchTab('card')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
           <div class="text-2xl mb-2">🎨</div>
@@ -452,6 +481,19 @@
         </div>
         <div id="prayerGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
       </div>
+
+      <!-- Practical Salah, Wudu, Ghusl, Sijdah Sahu & Qasr Guide -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 dark:border-slate-800 pb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-1">📘 প্র্যাকটিক্যাল ইবাদত গাইড</span>
+            <h3 class="text-lg sm:text-xl font-bold text-emerald-900 dark:text-emerald-300">নামাযের সহজ গাইড ও প্র্যাকটিক্যাল মাসআলা</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ওযু-গোসলের ফরয, ৫ ওয়াক্তের রাকাত সংখ্যা, সিজদা সাহু, কসর নামায ও নামাযের তাসবীহসমূহ</p>
+          </div>
+          <div id="salahGuideCatBar" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+        <div id="salahGuideGrid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
     </section>
 
     <!-- TASBIH SECTION -->
@@ -607,6 +649,76 @@
 
       <!-- Infographic Cards Grid -->
       <div id="visualGalleryGrid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- MOOD-BASED QURAN COMFORT SECTION -->
+    <section id="tab-mood" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-emerald-950 text-white rounded-3xl p-5 sm:p-6 shadow">
+        <span class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">💬 হৃদয়ের প্রশান্তি</span>
+        <h2 class="text-xl sm:text-2xl font-bold">মুড বা অনুভূতি অনুযায়ী কুরআনের সান্ত্বনা</h2>
+        <p class="text-xs sm:text-sm text-emerald-200 mt-1">আপনার বর্তমান মানসিক অবস্থা নির্বাচন করুন — কুরআনের আয়াত, গভীর সান্ত্বনা ও দোয়া দেখুন</p>
+      </div>
+
+      <!-- Mood Selector Pills -->
+      <div id="moodSelectorGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+
+      <!-- Active Mood Comfort Display -->
+      <div id="moodComfortContent" class="space-y-4"></div>
+    </section>
+
+    <!-- 25 PROPHETS IN THE QURAN SECTION -->
+    <section id="tab-prophets" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white rounded-3xl p-5 sm:p-6 shadow flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">🕌 আম্বিয়ায়ে কিরাম (আ.)</span>
+          <h2 class="text-xl sm:text-2xl font-bold">কুরআনে উল্লিখিত ২৫ জন নবীর জীবনী ও ঘটনা</h2>
+          <p class="text-xs sm:text-sm text-emerald-200 mt-1">সংক্ষিপ্ত পরিচিতি, মূল পরীক্ষা, শিক্ষা এবং সংশ্লিষ্ট সূরার PDF নোটের সরাসরি লিংক</p>
+        </div>
+        <input type="text" id="prophetSearchInput" oninput="renderProphetsGrid()" placeholder="নবীর নাম বা ঘটনা খুঁজুন (যেমন: ইউসুফ, মূসা)..." class="w-full sm:w-64 px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+      </div>
+
+      <div id="prophetsGrid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- SURAH CONNECTION EXPLORER SECTION -->
+    <section id="tab-connections" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-teal-900 via-emerald-900 to-emerald-950 text-white rounded-3xl p-5 sm:p-6 shadow flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">🔗 মুনাসাবাতুল কুরআন</span>
+          <h2 class="text-xl sm:text-2xl font-bold">সূরা ও বিষয়ের পারস্পরিক যোগসূত্র</h2>
+          <p class="text-xs sm:text-sm text-emerald-200 mt-1">এক সূরার সাথে আরেক সূরার অবিচ্ছেদ্য সম্পর্ক, শুরু-শেষের মিল ও বিষয়ভিত্তিক সংযোগ</p>
+        </div>
+        <div id="connectionCatBar" class="flex flex-wrap gap-1.5 text-xs"></div>
+      </div>
+
+      <div id="connectionsGrid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- PERSONAL NOTEBOOK & TAG ORGANIZER SECTION -->
+    <section id="tab-notebook" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white rounded-3xl p-5 sm:p-6 shadow flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">📝 ব্যক্তিগত তাদাব্বুর ও নোটবুক</span>
+          <h2 class="text-xl sm:text-2xl font-bold">আয়াত নোটবুক ও ট্যাগ অর্গানাইজার</h2>
+          <p class="text-xs sm:text-sm text-emerald-200 mt-1">সব সূরায় লেখা আপনার ব্যক্তিগত নোট এক জায়গায় দেখুন এবং #ট্যাগ দিয়ে সাজিয়ে রাখুন</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openNewNotebookEntryModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">+ নতুন নোট লিখুন</button>
+          <button onclick="openBackupModal()" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl backdrop-blur transition">💾 ব্যাকআপ</button>
+        </div>
+      </div>
+
+      <!-- Search & Tag Filter Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-100 dark:border-slate-800 space-y-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <input type="text" id="notebookSearchInput" oninput="renderNotebookDashboard()" placeholder="নোট, সূরার নাম বা #ট্যাগ খুঁজুন..." class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-emerald-200 dark:border-slate-700 bg-emerald-50/40 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <span id="notebookCountBadge" class="text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/50 px-3 py-2 rounded-xl">মোট ০টি নোট</span>
+        </div>
+        <div id="notebookTagBar" class="flex flex-wrap gap-1.5 text-xs"></div>
+      </div>
+
+      <!-- All Notes Grid -->
+      <div id="notebookCardsGrid" class="grid md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- AYAH CARD STUDIO -->
@@ -787,15 +899,24 @@
     <!-- Personal Reflection Notepad Drawer -->
     <div id="personalNoteDrawer" class="hidden bg-amber-50/95 dark:bg-slate-900 border-b border-amber-200 dark:border-slate-700 px-3 sm:px-6 py-3 shrink-0 shadow-inner">
       <div class="max-w-4xl mx-auto space-y-2">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs sm:text-sm font-bold text-emerald-900 dark:text-amber-300">✍️ ব্যক্তিগত উপলব্ধি ও নোট (অটো-সেভ)</span>
           <div class="flex items-center gap-2">
             <span id="personalNoteSaveStatus" class="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium"></span>
+            <button onclick="closePdfReaderModal(); switchTab('notebook');" class="px-2.5 py-1 rounded-lg bg-amber-200/80 dark:bg-amber-900/50 text-amber-950 dark:text-amber-200 text-xs font-bold transition">📝 সব নোট</button>
             <button onclick="savePersonalNoteNow()" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">💾 সেভ</button>
             <button onclick="togglePersonalNoteDrawer(false)" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">✕</button>
           </div>
         </div>
-        <textarea id="personalNoteInput" rows="3" oninput="schedulePersonalNoteSave()" placeholder="এই সূরা পড়ে আপনার গুরুত্বপূর্ণ শিক্ষা, দোয়া বা ব্যক্তিগত উপলব্ধি এখানে লিখে রাখুন..." class="w-full p-3 rounded-xl border border-amber-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+        <textarea id="personalNoteInput" rows="3" oninput="schedulePersonalNoteSave()" placeholder="এই সূরা পড়ে আপনার গুরুত্বপূর্ণ শিক্ষা বা উপলব্ধি লিখুন... (যেমন: #সবর #রিযিক #দোয়া)" class="w-full p-3 rounded-xl border border-amber-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="text-slate-500 dark:text-slate-400 font-semibold">কুইক ট্যাগ যোগ করুন:</span>
+          <button type="button" onclick="appendTagToDrawer('#সবর')" class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-semibold hover:bg-emerald-200">+ #সবর</button>
+          <button type="button" onclick="appendTagToDrawer('#রিযিক')" class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-semibold hover:bg-emerald-200">+ #রিযিক</button>
+          <button type="button" onclick="appendTagToDrawer('#দোয়া')" class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-semibold hover:bg-emerald-200">+ #দোয়া</button>
+          <button type="button" onclick="appendTagToDrawer('#তাওবা')" class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-semibold hover:bg-emerald-200">+ #তাওবা</button>
+          <button type="button" onclick="appendTagToDrawer('#আখিরাত')" class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-semibold hover:bg-emerald-200">+ #আখিরাত</button>
+        </div>
       </div>
     </div>
 
@@ -842,6 +963,45 @@
     </div>
   </div>
 
+  <!-- Notebook Entry Editor Modal -->
+  <div id="notebookEditorModal" onclick="if(event.target===this) closeNotebookEditorModal()" class="hidden fixed inset-0 z-[84] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-emerald-200 dark:border-slate-700 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-bold text-lg text-emerald-900 dark:text-emerald-300">📝 সূরা ভিত্তিক নোট লিখুন / সম্পাদনা</h3>
+        <button onclick="closeNotebookEditorModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-lg font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">সূরা নির্বাচন করুন</label>
+          <select id="nbEditorSurahSelect" onchange="onNotebookEditorSurahChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 dark:border-slate-700 bg-emerald-50/40 dark:bg-slate-800 text-sm font-semibold"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">আপনার উপলব্ধি ও নোট (ট্যাগ লিখতে # ব্যবহার করুন)</label>
+          <textarea id="nbEditorTextInput" rows="5" placeholder="উদাহরণ: সূরা বাকারার ২৮৬নং আয়াতে আল্লাহ সাধ্যের বাইরে বোঝা দেন না বলে আশ্বস্ত করেছেন। #সবর #দোয়া" class="w-full p-3.5 rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-slate-500 font-semibold">ট্যাগ:</span>
+          <button type="button" onclick="appendTagToNbEditor('#সবর')" class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-semibold">+ #সবর</button>
+          <button type="button" onclick="appendTagToNbEditor('#রিযিক')" class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-semibold">+ #রিযিক</button>
+          <button type="button" onclick="appendTagToNbEditor('#দোয়া')" class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-semibold">+ #দোয়া</button>
+          <button type="button" onclick="appendTagToNbEditor('#তাওবা')" class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-semibold">+ #তাওবা</button>
+          <button type="button" onclick="appendTagToNbEditor('#আখিরাত')" class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-semibold">+ #আখিরাত</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-emerald-100 dark:border-slate-800">
+        <button onclick="deleteNotebookEntryFromEditor()" class="px-3.5 py-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 text-xs font-bold hover:bg-red-100">🗑️ মুছে ফেলুন</button>
+        <div class="flex gap-2">
+          <button onclick="closeNotebookEditorModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">বাতিল</button>
+          <button onclick="saveNotebookEntryFromEditor()" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow">💾 সংরক্ষণ করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Global Quick Search Modal -->
   <div id="globalSearchModal" onclick="if(event.target===this) closeGlobalSearch()" class="hidden fixed inset-0 z-[85] bg-slate-950/75 backdrop-blur-sm flex items-start justify-center pt-6 sm:pt-14 px-3 sm:px-4">
     <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-emerald-200 dark:border-slate-700 overflow-hidden flex flex-col max-h-[84vh]">
@@ -860,6 +1020,7 @@
         <button onclick="setGlobalSearchCat('asma')" id="gsCat-asma" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">✨ আসমাউল হুসনা</button>
         <button onclick="setGlobalSearchCat('dua')" id="gsCat-dua" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">🤲 আযকার ও দোয়া</button>
         <button onclick="setGlobalSearchCat('gallery')" id="gsCat-gallery" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">🖼️ ইনফোগ্রাফিক</button>
+        <button onclick="setGlobalSearchCat('prophet')" id="gsCat-prophet" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">🕌 ২৫ নবী</button>
         <button onclick="setGlobalSearchCat('topic')" id="gsCat-topic" class="px-3 py-1.5 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-200 dark:border-slate-700 whitespace-nowrap transition">🌿 বিষয়ভিত্তিক আয়াত</button>
       </div>
 
@@ -1104,7 +1265,7 @@
 
     // Navigation
     function switchTab(tab) {
-      ['home','surahs','topics','prayer','tasbih','duas','asma','quiz','gallery','card'].forEach(t => {
+      ['home','surahs','topics','prayer','tasbih','duas','asma','quiz','gallery','mood','prophets','connections','notebook','card'].forEach(t => {
         const sec = document.getElementById('tab-' + t);
         const nav = document.getElementById('nav-' + t);
         const mob = document.getElementById('mob-' + t);
@@ -1712,7 +1873,7 @@
 
     // Handle App Shortcut URL (?tab=surahs / prayer / tasbih)
     const urlTab = new URLSearchParams(window.location.search).get('tab');
-    if (urlTab && ['home','surahs','topics','prayer','tasbih','duas','asma','quiz','gallery','card'].includes(urlTab)) {
+    if (urlTab && ['home','surahs','topics','prayer','tasbih','duas','asma','quiz','gallery','mood','prophets','connections','notebook','card'].includes(urlTab)) {
       switchTab(urlTab);
     }
 
@@ -2396,6 +2557,7 @@
       if (status) status.textContent = val.trim() ? '✅ সেভ হয়েছে' : 'মুছে ফেলা হয়েছে';
       loadPersonalNoteForCurrentSurah();
       renderHomePdfGrid();
+      if (typeof renderNotebookDashboard === 'function') renderNotebookDashboard();
       if (!silent) showAppToast('✍️ আপনার ব্যক্তিগত নোট সেভ হয়েছে');
     }
 
@@ -3420,7 +3582,7 @@
 
     function setGlobalSearchCat(cat) {
       globalSearchCat = cat;
-      ['all', 'surah', 'asma', 'dua', 'gallery', 'topic'].forEach(c => {
+      ['all', 'surah', 'asma', 'dua', 'gallery', 'prophet', 'topic'].forEach(c => {
         const b = document.getElementById('gsCat-' + c);
         if (!b) return;
         b.className = c === cat
@@ -3454,6 +3616,14 @@
     updateQuizBestScoreUI();
     renderGalleryCategories();
     renderVisualGallery();
+    renderSalahGuideCategories();
+    renderSalahGuideGrid();
+    renderMoodSelector();
+    renderMoodComfortContent();
+    renderProphetsGrid();
+    renderConnectionCategories();
+    renderConnectionsGrid();
+    renderNotebookDashboard();
       } else if (type === 'dua') {
         currentDuaCategory = 'সব';
         renderDuaCategories();
@@ -3471,6 +3641,11 @@
         if (input) input.value = idOrKey;
         switchTab('gallery');
         renderVisualGallery();
+      } else if (type === 'prophet') {
+        const input = document.getElementById('prophetSearchInput');
+        if (input) input.value = idOrKey;
+        switchTab('prophets');
+        renderProphetsGrid();
       }
     }
 
@@ -3506,6 +3681,7 @@
       const duaHits = [];
       const topicHits = [];
       const galleryHits = [];
+      const prophetHits = [];
 
       // 1. Search 114 Surahs + Shane Nuzul + Personal Notes
       if (globalSearchCat === 'all' || globalSearchCat === 'surah') {
@@ -3574,7 +3750,17 @@
           if (hit) galleryHits.push(ig);
         });
       }
-      const total = surahHits.length + asmaHits.length + duaHits.length + galleryHits.length + topicHits.length;
+      if (globalSearchCat === 'all' || globalSearchCat === 'prophet') {
+        PROPHETS_25.forEach(p => {
+          const hit =
+            p.name.toLowerCase().includes(q) ||
+            p.title.toLowerCase().includes(q) ||
+            p.trial.toLowerCase().includes(q) ||
+            p.lesson.toLowerCase().includes(q);
+          if (hit) prophetHits.push(p);
+        });
+      }
+      const total = surahHits.length + asmaHits.length + duaHits.length + galleryHits.length + prophetHits.length + topicHits.length;
       if (total === 0) {
         wrap.innerHTML = `<div class="text-center py-10 text-sm text-slate-500"><strong>"${escapeHtmlSafe(rawQ)}"</strong> এর জন্য কোনো ফলাফল পাওয়া যায়নি। অন্য বানানে চেষ্টা করুন।</div>`;
         return;
@@ -3645,6 +3831,21 @@
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-300 shrink-0">${ig.cat}</span>
               </div>
               <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">${ig.summary}</p>
+            </div>`;
+        });
+      }
+
+      // Render 25 Prophets
+      if (prophetHits.length > 0) {
+        htmlOut += `<div class="text-xs font-bold text-indigo-700 dark:text-indigo-400 pt-2 px-1">🕌 কুরআনের ২৫ জন নবী (${toBanglaDigits(prophetHits.length)})</div>`;
+        prophetHits.slice(0, limit).forEach(p => {
+          htmlOut += `
+            <div onclick="jumpToGlobalResult('prophet', '${escapeHtmlSafe(p.name)}')" class="cursor-pointer p-3 rounded-2xl bg-indigo-50/50 dark:bg-slate-800/80 border border-indigo-200/70 dark:border-slate-700 hover:border-indigo-500 space-y-1 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">${toBanglaDigits(p.num)}. ${p.name}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-300 shrink-0">${p.title}</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">${p.trial}</p>
             </div>`;
         });
       }
@@ -4432,6 +4633,387 @@
         }
         downloadInfographicCard();
       });
+    }
+
+    // =========================================================================
+    // 1. Practical Salah, Wudu, Ghusl, Sijdah Sahu & Qasr Guide
+    // =========================================================================
+    const SALAH_GUIDE_DATA = [{"cat": "ওযু ও গোসল", "badge": "💧 পবিত্রতা অর্জন", "title": "ওযুর ৪টি ফরয ও গুরুত্বপূর্ণ সুন্নাহসমূহ", "summary": "পবিত্রতা ছাড়া নামায কবুল হয় না। সূরা আল-মায়িদাহ (৫:৬) অনুযায়ী ওযুর ৪টি ফরয অবশ্যই পূর্ণ করতে হবে:", "points": ["১. সমস্ত মুখমণ্ডল একবার ধোয়া (কপালের চুলের গোড়া থেকে থুতনির নিচ পর্যন্ত এবং এক কানের লতি থেকে অপর কানের লতি পর্যন্ত)।", "২. উভয় হাত কনুইসহ একবার ধোয়া।", "৩. মাথার এক-চতুর্থাংশ মাসেহ করা (সুন্নাহ হলো সম্পূর্ণ মাথা ও কান মাসেহ করা)।", "৪. উভয় পা টাখনুসহ একবার ধোয়া।", "প্রধান সুন্নাহ: বিসমিল্লাহ বলা, শুরুতে কব্জি পর্যন্ত হাত ধোয়া, মিসওয়াক করা, কুলি করা ও নাকে পানি দেওয়া, এবং অঙ্গগুলো ৩ বার করে ধোয়া।"]}, {"cat": "ওযু ও গোসল", "badge": "🚿 ফরয গোসল", "title": "গোসলের ৩টি ফরয ও সুন্নাহ পদ্ধতি", "summary": "গোসল ফরয হলে নিচের ৩টি কাজ অবশ্যই আদায় করতে হবে—একটিও বাদ পড়লে গোসল শুদ্ধ হবে না:", "points": ["১. গড়গড়াসহ ভালোভাবে কুলি করা (রোযা অবস্থায় গড়গড়া করবে না)।", "২. নাকের নরম হাড় পর্যন্ত পানি পৌঁছানো।", "৩. সমস্ত শরীর এমনভাবে ধোয়া যেন একটি পশম পরিমাণ জায়গাও শুকনো না থাকে (নাভী ও কানের ছিদ্রে পানি পৌঁছানো)।", "সুন্নাহ ক্রম: প্রথমে দুই হাত ধোয়া → ইস্তিঞ্জা ও নাপাক জায়গা ধোয়া → পূর্ণ ওযু করা → মাথায় ৩ বার পানি ঢেলে ডান ও বাম কাঁধসহ সারা শরীর ধোয়া।"]}, {"cat": "৫ ওয়াক্ত রাকাত", "badge": "🕌 দৈনিক নামাযের চার্ট", "title": "৫ ওয়াক্ত নামায ও জুমার রাকাত সংখ্যা", "summary": "প্রতিদিনের ফরয, ওয়াজিব ও সুন্নাতে মুয়াক্কাদাহ নামাযের সংক্ষিপ্ত তালিকা:", "points": ["ফজর (মোট ৪ রাকাত): ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত ফরয।", "যোহর (মোট ১২ রাকাত): ৪ রাকাত সুন্নাতে মুয়াক্কাদাহ + ৪ রাকাত ফরয + ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত নফল।", "আসর (মোট ৮ রাকাত): ৪ রাকাত সুন্নাতে গাইরে মুয়াক্কাদাহ + ৪ রাকাত ফরয।", "মাগরিব (মোট ৭ রাকাত): ৩ রাকাত ফরয + ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত নফল।", "এশা (মোট ১৫/১৭ রাকাত): ৪ রাকাত সুন্নাহ + ৪ রাকাত ফরয + ২ রাকাত সুন্নাতে মুয়াক্কাদাহ + ২ রাকাত নফল + ৩ রাকাত বিতর (ওয়াজিব) + ২ রাকাত নফল।", "জুমা (শুক্রবার): ৪ রাকাত কাবলাল জুমা + ২ রাকাত ফরয + ৪ রাকাত বা'দাল জুমা + ২ রাকাত সুন্নাহ।"]}, {"cat": "সিজদা সাহু ও কসর", "badge": "⚖️ জরুরি মাসআলা", "title": "সিজদা সাহু (ভুল সংশোধনের সিজদা) আদায়ের নিয়ম", "summary": "নামাযের কোনো ওয়াজিব ভুলবশত ছুটে গেলে বা আগে-পরে হলে সিজদা সাহু ওয়াজিব হয় (যেমন: প্রথম বৈঠক ভুলে দাঁড়িয়ে যাওয়া, সূরা ফাতিহা দুবার পড়া, বা ৩/৪ রাকাত নিয়ে সন্দেহ হওয়া):", "points": ["১. শেষ বৈঠকে তাশাহহুদ (আত্তাহিয়্যাতু) পড়ার পর শুধু ডান দিকে এক সালাম ফেরাবেন।", "২. এরপর 'আল্লাহু আকবার' বলে পরপর দুটি সিজদা করবেন (সাধারণ সিজদার মতো তাসবীহ পড়বেন)।", "৩. পুনরায় বসে তাশাহহুদ, দরূদ শরীফ ও দোয়া মাসূরা পড়ে উভয় দিকে সালাম ফিরিয়ে নামায শেষ করবেন।", "দ্রষ্টব্য: ফরয কাজ (যেমন রুকু বা সিজদা) বাদ পড়লে সিজদা সাহুতে হবে না—ওই রাকাত পুনরায় আদায় করতে হবে।"]}, {"cat": "সিজদা সাহু ও কসর", "badge": "✈️ সফর ও কসর", "title": "মুসাফিরের কসর নামাযের সংক্ষিপ্ত নিয়ম", "summary": "নিজ এলাকা থেকে প্রায় ৪৮ মাইল (প্রায় ৭৮ কি.মি.) বা তার বেশি দূরে সফরের নিয়তে বের হলে এবং সেখানে ১৫ দিনের কম থাকার নিয়ত থাকলে তিনি শরয়ী মুসাফির:", "points": ["১. যোহর, আসর ও এশার ৪ রাকাত ফরয নামায কমিয়ে ২ রাকাত করে (কসর) পড়া ওয়াজিব।", "২. ফজর (২ রাকাত), মাগরিব (৩ রাকাত) এবং বিতর (৩ রাকাত) পূর্ণ আদায় করতে হবে—এগুলোতে কসর নেই।", "৩. মুকীম ইমামের পেছনে জামাতে নামায পড়লে ইমামের অনুসরণে পূর্ণ ৪ রাকাতই পড়তে হবে।", "৪. সফরে ব্যস্ততা থাকলে সুন্নাতে মুয়াক্কাদাহ ছাড়া যাবে, তবে ফজরের ২ রাকাত সুন্নাহ গুরুত্বের সাথে পড়া উত্তম।"]}, {"cat": "নামাযের দোয়া ও তাসবীহ", "badge": "🤲 নামাযের ভেতরের পাঠ", "title": "সানা, রুকু-সিজদার তাসবীহ ও তাশাহহুদ", "summary": "নামাযের প্রতিটি রুকনের গুরুত্বপূর্ণ তাসবীহ ও দোয়াসমূহ:", "points": ["সানা (তাকবীরে তাহরীমার পর): سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ (সুবহানাকাল্লাহুম্মা ওয়া বিহামদিকা ওয়া তাবারাকাসমুকা ওয়া তাআলা জাদ্দুকা ওয়া লা ইলাহা গাইরুক)।", "রুকুর তাসবীহ (৩/৫/৭ বার): سُبْحَانَ رَبِّيَ الْعَظِيمِ (সুবহানা রাব্বিয়াল আযীম — আমার মহান রবের পবিত্রতা ঘোষণা করছি)।", "সিজদার তাসবীহ (৩/৫/৭ বার): سُبْحَانَ رَبِّيَ الْأَعْلَى (সুবহানা রাব্বিয়াল আ'লা — আমার সর্বোচ্চ মহান রবের পবিত্রতা ঘোষণা করছি)।", "দুই সিজদার মাঝে: رَبِّ اغْفِرْ لِي وَارْحَمْنِي (রাব্বিগফিরলী ওয়ারহামনী — হে আমার রব! আমাকে ক্ষমা করুন ও দয়া করুন)।", "তাশাহহুদ (আত্তাহিয়্যাতু): التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ।"]}];
+    let currentSalahGuideCat = 'সব';
+
+    function renderSalahGuideCategories() {
+      const bar = document.getElementById('salahGuideCatBar');
+      if (!bar) return;
+      const cats = ['সব', ...Array.from(new Set(SALAH_GUIDE_DATA.map(x => x.cat)))];
+      bar.innerHTML = cats.map(c => `
+        <button onclick="setSalahGuideCat('${c}')" class="px-3 py-1.5 rounded-xl font-semibold transition ${currentSalahGuideCat === c ? 'bg-emerald-700 text-white shadow' : 'bg-emerald-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-emerald-200 dark:border-slate-700'}">${c}</button>
+      `).join('');
+    }
+
+    function setSalahGuideCat(cat) {
+      currentSalahGuideCat = cat;
+      renderSalahGuideCategories();
+      renderSalahGuideGrid();
+    }
+
+    function renderSalahGuideGrid() {
+      const grid = document.getElementById('salahGuideGrid');
+      if (!grid) return;
+      const items = SALAH_GUIDE_DATA.filter(x => currentSalahGuideCat === 'সব' || x.cat === currentSalahGuideCat);
+      grid.innerHTML = items.map(item => `
+        <div class="bg-emerald-50/50 dark:bg-slate-800/70 rounded-2xl p-4 sm:p-5 border border-emerald-100 dark:border-slate-700 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300">${item.badge}</span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">${item.cat}</span>
+          </div>
+          <h4 class="font-bold text-base text-emerald-950 dark:text-emerald-200">${item.title}</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${item.summary}</p>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 pt-1">
+            ${item.points.map(pt => `<li class="bg-white/80 dark:bg-slate-900/70 p-2.5 rounded-xl border border-emerald-100/80 dark:border-slate-700/80 leading-relaxed">${pt}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 2. Mood-Based Quran Comfort
+    // =========================================================================
+    const MOOD_COMFORT_DATA = [{"id": "anxiety", "icon": "😟", "label": "দুশ্চিন্তা ও অস্থিরতা", "tagline": "হৃদয় যখন ভবিষ্যতের ভয়ে অস্থির হয়ে ওঠে", "ayahs": [{"ar": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", "bn": "জেনে রেখো, কেবল আল্লাহর জিকিরেই অন্তরসমূহ প্রকৃত প্রশান্তি লাভ করে।", "ref": "সূরা আর-রাদ • আয়াত ২৮", "surahNum": 13, "reflection": "দুনিয়ার কোনো সম্পদ বা পরিকল্পনা স্থায়ী প্রশান্তি দিতে পারে না; যখনই মন অস্থির হবে, আল্লাহর স্মরণে ফিরে আসলেই হৃদয়ে শীতলতা নেমে আসে।"}, {"ar": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا", "bn": "নিশ্চয়ই কষ্টের সাথেই স্বস্তি রয়েছে। নিশ্চয়ই কষ্টের সাথেই স্বস্তি রয়েছে।", "ref": "সূরা আল-ইনশিরাহ • আয়াত ৫–৬", "surahNum": 94, "reflection": "আল্লাহ 'কষ্টের পরে' বলেননি, বরং বলেছেন 'কষ্টের সাথেই' স্বস্তি আছে—অর্থাৎ আপনার বর্তমান পরীক্ষার ভেতরেই মুক্তির পথ লুকিয়ে আছে।"}], "dua": {"ar": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", "pron": "হাসবুনাল্লাহু ওয়া নি'মাল ওয়াকীল", "bn": "আমাদের জন্য আল্লাহই যথেষ্ট এবং তিনি কতই না উত্তম কর্মবিধায়ক! (সূরা আলে-ইমরান: ১৭৩)"}}, {"id": "loneliness", "icon": "🥀", "label": "একাকীত্ব ও অবহেলা", "tagline": "যখন মনে হয় পৃথিবীতে কেউ আপনাকে বুঝছে না", "ayahs": [{"ar": "وَلَقَدْ خَلَقْنَا الْإِنسَانَ وَنَعْلَمُ مَا تُوَسْوِسُ بِهِ نَفْسُهُ ۖ وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ", "bn": "অবশ্যই আমি মানুষকে সৃষ্টি করেছি এবং তার মন তাকে যে কুমন্ত্রণা দেয় তাও আমি জানি। আর আমি তার গলার শাহরগের চেয়েও অধিক নিকটে।", "ref": "সূরা ক্বাফ • আয়াত ১৬", "surahNum": 50, "reflection": "মানুষ আপনার না-বলা কথা না বুঝলেও যিনি আপনাকে সৃষ্টি করেছেন তিনি আপনার হৃদয়ের প্রতিটি স্পন্দন ও নীরব কান্না সম্পর্কে সম্পূর্ণ অবগত।"}, {"ar": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ", "bn": "তোমার রব তোমাকে পরিত্যাগ করেননি এবং তোমার প্রতি অসন্তুষ্টও হননি।", "ref": "সূরা আদ-দুহা • আয়াত ৩", "surahNum": 93, "reflection": "কঠিন নীরবতা মানেই আল্লাহর পরিত্যাগ নয়; বরং তিনি আপনাকে আরও বড় অনুগ্রহ ও মর্যাদার জন্য প্রস্তুত করছেন।"}], "dua": {"ar": "رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنتَ خَيْرُ الْوَارِثِينَ", "pron": "রাব্বি লা তাযারনী ফারদাওঁ ওয়া আনতা খাইরুল ওয়ারিসীন", "bn": "হে আমার রব! আমাকে একা ছেড়ে দিও না, আর তুমিই তো সর্বোত্তম উত্তরাধিকারী। (সূরা আল-আম্বিয়া: ৮৯)"}}, {"id": "despair", "icon": "😔", "label": "হতাশা ও গুনাহের গ্লানি", "tagline": "যখন অতীতের ভুল বা ব্যর্থতায় মন ভেঙে যায়", "ayahs": [{"ar": "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا", "bn": "বলুন, হে আমার বান্দারা যারা নিজেদের ওপর জুলুম করেছ! তোমরা আল্লাহর রহমত থেকে নিরাশ হয়ো না। নিশ্চয়ই আল্লাহ সমস্ত গুনাহ ক্ষমা করে দেবেন।", "ref": "সূরা আয-যুমার • আয়াত ৫৩", "surahNum": 39, "reflection": "গুনাহ যত বড়ই হোক, আল্লাহর রহমতের চেয়ে বড় নয়। আন্তরিক তাওবা করলে তিনি শুধু ক্ষমাই করেন না, অতীত গুনাহকে নেকীতে বদলে দেন।"}, {"ar": "وَلَا تَيْأَسُوا مِن رَّوْحِ اللَّهِ ۖ إِنَّهُ لَا يَيْأَسُ مِن رَّوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ", "bn": "আর তোমরা আল্লাহর রহমত থেকে কখনো নিরাশ হয়ো না; নিশ্চয়ই কাফির সম্প্রদায় ছাড়া আর কেউ আল্লাহর রহমত থেকে নিরাশ হয় না।", "ref": "সূরা ইউসুফ • আয়াত ৮৭", "surahNum": 12, "reflection": "বহু বছর পর ইয়াকুব (আ.)-কে তাঁর হারানো দুই পুত্র ফিরিয়ে দিয়ে আল্লাহ দেখিয়েছেন—আশা হারানো মুমিনের কাজ নয়।"}], "dua": {"ar": "لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ", "pron": "লা ইলাহা ইল্লা আনতা সুবহানাকা ইন্নী কুনতু মিনায যালিমীন", "bn": "তুমি ছাড়া কোনো সত্য উপাস্য নেই, তুমি মহাপবিত্র! নিশ্চয়ই আমি নিজের প্রতি জুলুমকারীদের অন্তর্ভুক্ত ছিলাম। (সূরা আল-আম্বিয়া: ৮৭)"}}, {"id": "anger", "icon": "😤", "label": "রাগ, কষ্ট ও অবিচার", "tagline": "যখন কারো আচরণে মনে তীব্র ক্ষোভ বা অভিমান জমে", "ayahs": [{"ar": "وَالْكَاظِمِينَ الْغَيْظَ وَالْعَافِينَ عَنِ النَّاسِ ۗ وَاللَّهُ يُحِبُّ الْمُحْسِنِينَ", "bn": "যারা নিজেদের ক্রোধ সংবরণ করে এবং মানুষকে ক্ষমা করে দেয়—আর আল্লাহ সৎকর্মশীলদের ভালোবাসেন।", "ref": "সূরা আলে-ইমরান • আয়াত ১৩৪", "surahNum": 3, "reflection": "ক্ষমতা থাকা সত্ত্বেও রাগ হজম করা দুর্বলতা নয়, বরং এটিই প্রকৃত বীরত্ব যা বান্দাকে সরাসরি আল্লাহর ভালোবাসার পাত্র বানিয়ে দেয়।"}, {"ar": "ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ", "bn": "মন্দকে প্রতিহত করো যা উৎকৃষ্ট তা দ্বারা; ফলে তোমার ও যার মধ্যে শত্রুতা রয়েছে, সে যেন তোমার অন্তরঙ্গ বন্ধু হয়ে যাবে।", "ref": "সূরা হা-মীম আস-সাজদাহ • আয়াত ৩৪", "surahNum": 41, "reflection": "কটু কথার জবাবে ধৈর্য ও উত্তম আচরণ শত্রুর হৃদয়কেও নরম করে দেয় এবং আপনার অন্তরকে বিষাক্ত হওয়া থেকে বাঁচায়।"}], "dua": {"ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ • رَبِّ اغْفِرْ لِي وَلِأَخِي", "pron": "আউযু বিল্লাহি মিনাশ শাইতানির রাজীম", "bn": "বিতাড়িত শয়তানের কুমন্ত্রণা থেকে আল্লাহর আশ্রয় প্রার্থনা করছি। (সহীহ বুখারী: ৬১১৫)"}}, {"id": "fear", "icon": "🛡️", "label": "ভয়, বিপদ ও দুর্বলতা", "tagline": "যখন চারপাশের প্রতিকূলতায় নিজেকে অসহায় মনে হয়", "ayahs": [{"ar": "لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا", "bn": "দুশ্চিন্তা করো না, নিশ্চয়ই আল্লাহ আমাদের সাথে আছেন।", "ref": "সূরা আত-তাওবা • আয়াত ৪০", "surahNum": 9, "reflection": "সাওর গুহার মুখে শত্রুরা যখন একদম কাছে চলে এসেছিল, তখন এই একটি বাক্যই সব ভয় দূর করে দিয়েছিল। আল্লাহ সাথে থাকলে কোনো শক্তিই ক্ষতি করতে পারে না।"}, {"ar": "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", "bn": "আর যে ব্যক্তি আল্লাহর ওপর ভরসা করে, তার জন্য তিনিই যথেষ্ট।", "ref": "সূরা আত-তালাক • আয়াত ৩", "surahNum": 65, "reflection": "আপনার সাধ্যের সবটুকু চেষ্টা করে ফলাফল আল্লাহর হাতে ছেড়ে দিন—তিনি কখনো তাওয়াক্কুলকারীকে পরাজিত হতে দেন না।"}], "dua": {"ar": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ", "pron": "ইয়া হাইয়্যু ইয়া কাইয়্যূমু বিরাহমাতিকা আস্তাগীস, আসলিহ লী শা'নী কুল্লাহু", "bn": "হে চিরঞ্জীব! হে সর্বধারক! তোমারই রহমতের অসিলায় সাহায্য চাই—তুমি আমার সব বিষয় ঠিক করে দাও।"}}, {"id": "gratitude", "icon": "🤲", "label": "কৃতজ্ঞতা ও আনন্দ", "tagline": "যখন আল্লাহর কোনো নেয়ামত বা সাফল্যে মন ভরে ওঠে", "ayahs": [{"ar": "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ", "bn": "তোমরা যদি কৃতজ্ঞতা আদায় করো, তবে আমি অবশ্যই তোমাদের জন্য (নেয়ামত) আরও বাড়িয়ে দেব।", "ref": "সূরা ইব্রাহীম • আয়াত ৭", "surahNum": 14, "reflection": "শুকরিয়া হলো নেয়ামত ধরে রাখার তালা এবং আরও নতুন নেয়ামত আসার চাবি। মুখের আলহামদুলিল্লাহ এবং আমলের মাধ্যমে কৃতজ্ঞতা প্রকাশ করুন।"}, {"ar": "فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ", "bn": "অতএব তোমরা উভয়ে তোমাদের রবের কোন কোন অনুগ্রহকে অস্বীকার করবে?", "ref": "সূরা আর-রাহমান • আয়াত ১৩", "surahNum": 55, "reflection": "আমাদের নিঃশ্বাস, সুস্থতা, পরিবার ও ঈমান—প্রতিটি মুহূর্তেই আমরা আল্লাহর অগণিত অনুগ্রহে ডুবে আছি।"}], "dua": {"ar": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ", "pron": "রাব্বি আওযি'নী আন আশকুরা নি'মাতাকাল্লাতী আন'আমতা আলাইয়্যা ওয়া আলা ওয়ালিদাইয়্যা", "bn": "হে আমার রব! আমাকে সামর্থ্য দাও যেন আমি তোমার সেই নেয়ামতের কৃতজ্ঞতা প্রকাশ করতে পারি যা তুমি আমাকে ও আমার পিতা-মাতাকে দান করেছ। (সূরা আন-নামল: ১৯)"}}];
+    let selectedMoodId = 'anxiety';
+
+    function renderMoodSelector() {
+      const wrap = document.getElementById('moodSelectorGrid');
+      if (!wrap) return;
+      wrap.innerHTML = MOOD_COMFORT_DATA.map(m => {
+        const active = m.id === selectedMoodId;
+        return `
+          <button onclick="selectMoodComfort('${m.id}')" class="p-3.5 rounded-2xl border text-center transition shadow-sm ${active ? 'bg-emerald-800 text-white border-amber-400 ring-2 ring-amber-400/50 scale-[1.02]' : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-emerald-100 dark:border-slate-800 hover:border-emerald-500'}">
+            <div class="text-2xl sm:text-3xl mb-1">${m.icon}</div>
+            <div class="font-bold text-xs sm:text-sm">${m.label}</div>
+          </button>`;
+      }).join('');
+    }
+
+    function selectMoodComfort(id) {
+      selectedMoodId = id;
+      renderMoodSelector();
+      renderMoodComfortContent();
+    }
+
+    function renderMoodComfortContent() {
+      const wrap = document.getElementById('moodComfortContent');
+      const m = MOOD_COMFORT_DATA.find(x => x.id === selectedMoodId);
+      if (!wrap || !m) return;
+
+      wrap.innerHTML = `
+        <div class="bg-amber-50/80 dark:bg-slate-900 border border-amber-200 dark:border-slate-800 rounded-2xl p-4 flex items-center gap-3">
+          <span class="text-3xl">${m.icon}</span>
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-emerald-900 dark:text-amber-300">${m.label}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${m.tagline}</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          ${m.ayahs.map((a, idx) => `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-amber-700 dark:text-amber-400">${a.ref}</span>
+                  <button onclick="openPdfReaderModal(${a.surahNum})" class="text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:underline">📖 সূরার নোট →</button>
+                </div>
+                <p class="arabic-text text-2xl text-right text-emerald-950 dark:text-emerald-100 bg-emerald-50/50 dark:bg-slate-800/60 p-3.5 rounded-xl">${a.ar}</p>
+                <p class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${a.bn}</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-emerald-50/40 dark:bg-slate-800/40 p-3 rounded-xl border-l-4 border-emerald-600 leading-relaxed">${a.reflection}</p>
+              </div>
+              <div class="flex justify-end gap-2 pt-2 border-t border-emerald-100 dark:border-slate-800">
+                <button onclick="sendMoodAyahToCard('${m.id}', ${idx})" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">🎨 কার্ড বানান</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white rounded-2xl p-5 shadow space-y-2">
+          <div class="text-xs font-bold text-amber-300">🤲 এই অবস্থায় পাঠ করার সান্ত্বনাদায়ক দোয়া</div>
+          <p class="arabic-text text-2xl sm:text-3xl text-right text-amber-100">${m.dua.ar}</p>
+          <p class="text-xs sm:text-sm text-emerald-200"><strong>উচ্চারণ:</strong> ${m.dua.pron}</p>
+          <p class="text-xs sm:text-sm text-white"><strong>অর্থ:</strong> ${m.dua.bn}</p>
+        </div>
+      `;
+    }
+
+    function sendMoodAyahToCard(moodId, idx) {
+      const m = MOOD_COMFORT_DATA.find(x => x.id === moodId);
+      if (!m || !m.ayahs[idx]) return;
+      const a = m.ayahs[idx];
+      sendToCard(a.ar, a.bn, a.ref);
+    }
+
+    // =========================================================================
+    // 3. 25 Prophets Mentioned in the Quran
+    // =========================================================================
+    const PROPHETS_25 = [{"num": 1, "name": "হযরত আদম (আ.)", "title": "আবুল বাশার (মানবজাতির আদি পিতা)", "surahs": [2, 7, 15, 20], "trial": "শয়তানের প্ররোচনায় নিষিদ্ধ বৃক্ষের ফল ভক্ষণ এবং পৃথিবীতে অবতরণের পর তাওবা ও ক্ষমা প্রার্থনা।", "lesson": "ভুল হয়ে গেলে অহংকার না করে বিনয়ের সাথে আল্লাহর কাছে তাওবা করাই প্রকৃত সফলতা।"}, {"num": 2, "name": "হযরত ইদরীস (আ.)", "title": "সত্যবাদী ও উচ্চ মর্যাদাপ্রাপ্ত নবী", "surahs": [19, 21], "trial": "অবাধ্য সমাজের মাঝে জ্ঞান, প্রজ্ঞা ও সত্যের দাওয়াত প্রচার করা।", "lesson": "সত্যবাদিতা ও ধৈর্যের মাধ্যমে আল্লাহ বান্দাকে সুউচ্চ মর্যাদায় উন্নীত করেন।"}, {"num": 3, "name": "হযরত নূহ (আ.)", "title": "শাইখুল আম্বিয়া (৯৫০ বছর দাওয়াত)", "surahs": [7, 11, 23, 71], "trial": "৯৫০ বছর দিনরাত দাওয়াত দিয়েও নিজ পুত্র ও স্ত্রীসহ অধিকাংশ মানুষের অবাধ্যতা এবং মহাপ্লাবন।", "lesson": "ফলাফল যা-ই হোক, আল্লাহর পথে দাওয়াত ও ধৈর্যে কখনো ক্লান্ত হওয়া যাবে না।"}, {"num": 4, "name": "হযরত হূদ (আ.)", "title": "আদ জাতির প্রতি প্রেরিত রাসূল", "surahs": [7, 11, 26, 46], "trial": "প্রবল দৈহিক শক্তি ও বিশাল প্রাসাদ নিয়ে অহংকারী আদ জাতিকে তাওহীদের দিকে ডাকা।", "lesson": "জাগতিক শক্তি ও সভ্যতা আল্লাহর অবাধ্য হলে প্রচণ্ড ঝড়ের সামনেও টিকতে পারে না।"}, {"num": 5, "name": "হযরত সালিহ (আ.)", "title": "সামূদ জাতির রাসূল ও মুজিযার উটনী", "surahs": [7, 11, 26, 91], "trial": "পাহাড় কেটে বাড়ি নির্মাণকারী সামূদ জাতির সামনে পাথর থেকে বের হওয়া উটনীর পরীক্ষা।", "lesson": "আল্লাহর নিদর্শন ও সীমারেখা লঙ্ঘন করলে নিশ্চিত ধ্বংস নেমে আসে।"}, {"num": 6, "name": "হযরত ইব্রাহীম (আ.)", "title": "খলীলুল্লাহ (আল্লাহর অন্তরঙ্গ বন্ধু)", "surahs": [2, 6, 14, 21, 37], "trial": "নমরুদের অগ্নিকুণ্ড, মাতৃভূমি ত্যাগ, নির্জন মরুভূমিতে পরিবার রাখা এবং প্রিয় পুত্র ইসমাঈল (আ.)-কে কুরবানির পরীক্ষা।", "lesson": "সবকিছু আল্লাহর জন্য উৎসর্গ করতে পারলেই 'খলীলুল্লাহ' হওয়ার মর্যাদা মেলে।"}, {"num": 7, "name": "হযরত লূত (আ.)", "title": "সদূম ও আমূরা জনপদের রাসূল", "surahs": [7, 11, 15, 29], "trial": "অশ্লীলতা ও বিকৃত রুচিতে ডুবে থাকা সমাজ এবং নিজ স্ত্রীর বিশ্বাসঘাতকতার মোকাবিলা।", "lesson": "সমাজের সবাই অন্যায়ে ডুবে গেলেও মুমিনকে নৈতিকতা ও পবিত্রতায় অটল থাকতে হয়।"}, {"num": 8, "name": "হযরত ইসমাঈল (আ.)", "title": "যাবীহুল্লাহ ও কাবা নির্মাণের সহযোগী", "surahs": [2, 19, 21, 37], "trial": "শিশুকালে পানিশূন্য মক্কায় বসবাস এবং পিতার স্বপ্নের আদেশ পালনে কুরবানি হতে স্বেচ্ছায় সম্মতি।", "lesson": "আল্লাহর আদেশ ও পিতা-মাতার আনুগত্যে নিঃশর্ত আত্মসমর্পণই প্রকৃত তাকওয়া।"}, {"num": 9, "name": "হযরত ইসহাক (আ.)", "title": "ইব্রাহীম (আ.)-এর সুসংবাদপ্রাপ্ত পুত্র", "surahs": [11, 19, 21, 37], "trial": "বৃদ্ধ পিতা-মাতার ঘরে জন্মগ্রহণ এবং কেনআন অঞ্চলে তাওহীদের আলো ছড়িয়ে দেওয়া।", "lesson": "আল্লাহর ওয়াদা ও রহমতের কাছে বয়স বা প্রাকৃতিক নিয়ম কোনো বাধা নয়।"}, {"num": 10, "name": "হযরত ইয়াকুব (আ.)", "title": "ইসরাঈল ও অসীম ধৈর্যের প্রতীক", "surahs": [2, 12, 19], "trial": "প্রিয় পুত্র ইউসুফ (আ.)-এর বিচ্ছেদে বছরের পর বছর কান্নায় দৃষ্টিশক্তি হারানো ও ধৈর্য ধারণ।", "lesson": "সবচেয়ে কঠিন শোকের মুহূর্তেও শুধু আল্লাহর কাছেই অভিযোগ পেশ করতে হয় ('সাবরুন জামীল')।"}, {"num": 11, "name": "হযরত ইউসুফ (আ.)", "title": "আহসানুল কাসাস (সর্বশ্রেষ্ঠ কাহিনীর নায়ক)", "surahs": [12, 6, 40], "trial": "ভাইদের ষড়যন্ত্রে অন্ধকূপে নিক্ষেপ, দাসত্ব, চরিত্রের কঠিন পরীক্ষা ও নির্দোষ হয়েও কারাবরণ—অতঃপর মিসরের শাসনভার।", "lesson": "চরিত্রের পবিত্রতা ও তাকওয়া ধরে রাখলে অন্ধকার কারাগার থেকেও রাজসিংহাসনে পৌঁছানো যায়।"}, {"num": 12, "name": "হযরত আইয়ুব (আ.)", "title": "চরম অসুস্থতা ও বিপদে ধৈর্যের আদর্শ", "surahs": [4, 21, 38], "trial": "সন্তান, সম্পদ ও সুস্বাস্থ্য হারিয়ে দীর্ঘ ১৮ বছর কঠিন রোগে আক্রান্ত থেকেও আল্লাহর শুকরিয়া আদায়।", "lesson": "বিপদ যত দীর্ঘই হোক, আল্লাহর রহমতের প্রতি সুধারণা রাখলে সব নেয়ামত দ্বিগুণ ফিরে আসে।"}, {"num": 13, "name": "হযরত শুআইব (আ.)", "title": "খতীবুল আম্বিয়া (মাদইয়ানের রাসূল)", "surahs": [7, 11, 26, 29], "trial": "ওজন ও মাপে কম দেওয়া এবং অর্থনৈতিক দুর্নীতিতে লিপ্ত মাদইয়ানবাসীকে সৎপথে ডাকা।", "lesson": "ব্যবসা-বাণিজ্যে সততা ও ন্যায্য ওজন রক্ষা করা ঈমানের অপরিহার্য অংশ।"}, {"num": 14, "name": "হযরত মূসা (আ.)", "title": "কালীমুল্লাহ (যাঁর সাথে আল্লাহ কথা বলেছেন)", "surahs": [2, 7, 18, 20, 28], "trial": "অত্যাচারী ফেরাউনের দরবারে সত্যের দাওয়াত, লোহিত সাগর পাড়ি দেওয়া এবং বনী ইসরাঈলের অবাধ্যতা সামলানো।", "lesson": "সত্যের পথে তাওয়াক্কুল থাকলে সাগরের বুক চিরেও আল্লাহ মুক্তির রাস্তা তৈরি করে দেন।"}, {"num": 15, "name": "হযরত হারূন (আ.)", "title": "মূসা (আ.)-এর সহোদর ভাই ও সহযোগী নবী", "surahs": [7, 19, 20, 25], "trial": "মূসা (আ.)-এর অনুপস্থিতিতে সামেরীর বাছুর পূজার ফিতনা সামলানো ও নবুয়তের দায়িত্ব পালন।", "lesson": "দ্বীনের কাজে পরস্পর সহযোগী ও কোমলভাষী হওয়া জরুরি।"}, {"num": 16, "name": "হযরত যুলকিফল (আ.)", "title": "ধৈর্যশীল ও ওয়াদা পালনকারী নবী", "surahs": [21, 38], "trial": "দায়িত্ব ও বিচারকার্যে পূর্ণ ধৈর্য, রোযা ও রাতের ইবাদতে অটল থাকা।", "lesson": "ওয়াদা রক্ষা ও ধৈর্যশীলতা মানুষকে আল্লাহর বিশেষ রহমতের অন্তর্ভুক্ত করে।"}, {"num": 17, "name": "হযরত দাউদ (আ.)", "title": "নবী ও ন্যায়পরায়ণ বাদশাহ (যাবূরপ্রাপ্ত)", "surahs": [2, 21, 34, 38], "trial": "জালূতকে পরাজিত করা, রাষ্ট্র পরিচালনা ও ন্যায়বিচার প্রতিষ্ঠা এবং একদিন পরপর রোযা রাখা।", "lesson": "ক্ষমতা ও রাজত্ব পেলেও ইবাদত, তাসবীহ ও ন্যায়বিচার থেকে বিচ্যুত হওয়া যাবে না।"}, {"num": 18, "name": "হযরত সুলাইমান (আ.)", "title": "অতুলনীয় রাজত্ব ও প্রজ্ঞার অধিকারী নবী", "surahs": [2, 21, 27, 34, 38], "trial": "জিন, বাতাস ও পশুপাখির ভাষা বোঝার ক্ষমতা পেয়েও অহংকারমুক্ত থেকে কৃতজ্ঞতা আদায়।", "lesson": "সকল ক্ষমতা ও সাফল্যকে নিজের কৃতিত্ব না ভেবে 'হাযা মিন ফাদলি রাব্বী' (এ আমার রবের অনুগ্রহ) বলা।"}, {"num": 19, "name": "হযরত ইলইয়াস (আ.)", "title": "বাআল মূর্তিপূজার বিরুদ্ধে সংগ্রামী নবী", "surahs": [6, 37], "trial": "বাআল নামক মূর্তির উপাসনায় লিপ্ত বনী ইসরাঈলকে এক আল্লাহর ইবাদতে ফিরিয়ে আনার সংগ্রাম।", "lesson": "সকল প্রকার শিরক ও কুসংস্কারের বিরুদ্ধে নির্ভীকভাবে তাওহীদের আওয়াজ তোলা।"}, {"num": 20, "name": "হযরত আল-ইয়াসা (আ.)", "title": "ইলইয়াস (আ.)-এর উত্তরসূরি নবী", "surahs": [6, 38], "trial": "ইলইয়াস (আ.)-এর পর বনী ইসরাঈলকে তাওরাতের পথে পরিচালিত করা।", "lesson": "সৎ ও যোগ্য নেতৃত্বের ধারাবাহিকতা সমাজকে পথভ্রষ্টতা থেকে রক্ষা করে।"}, {"num": 21, "name": "হযরত ইউনুস (আ.)", "title": "যুন-নূন (মাছের পেট থেকে মুক্তিপ্রাপ্ত)", "surahs": [10, 21, 37, 68], "trial": "নিনাওয়াবাসীর অবাধ্যতায় রাগান্বিত হয়ে শহর ত্যাগ ও অন্ধকার মাছের পেটে দোয়া ইউনুস পাঠ।", "lesson": "বিপদের চরম অন্ধকারেও নিজের ভুল স্বীকার করে তাসবীহ পড়লে আল্লাহ নিশ্চিত মুক্তি দেন।"}, {"num": 22, "name": "হযরত যাকারিয়া (আ.)", "title": "বায়তুল মাকদিসের ইমাম ও মারইয়াম (আ.)-এর অভিভাবক", "surahs": [3, 19, 21], "trial": "অতি বার্ধক্যে পৌঁছেও নেক সন্তানের জন্য গোপনে বিনীতভাবে আল্লাহর কাছে দোয়া করা।", "lesson": "আল্লাহর দরবারে দোয়া কখনো বৃথা যায় না—বয়স বা পরিস্থিতি যা-ই হোক।"}, {"num": 23, "name": "হযরত ইয়াহইয়া (আ.)", "title": "শৈশব থেকেই প্রজ্ঞাপ্রাপ্ত ও পবিত্র নবী", "surahs": [3, 6, 19, 21], "trial": "অত্যন্ত কোমল হৃদয়, পিতা-মাতার প্রতি অনুগত ও সত্যের পক্ষে অবিচল থেকে শাহাদাত বরণ।", "lesson": "অল্প বয়সেই কিতাবের জ্ঞান, তাকওয়া ও পিতা-মাতার সেবা মানুষকে অনন্য মর্যাদা দেয়।"}, {"num": 24, "name": "হযরত ঈসা (আ.)", "title": "রূহুল্লাহ ও ইনজীলপ্রাপ্ত উলুল আযম রাসূল", "surahs": [2, 3, 4, 5, 19], "trial": "পিতা ছাড়া অলৌকিক জন্ম, মৃতকে জীবিত করার মুজিযা এবং ইহুদিদের ষড়যন্ত্র থেকে আসমানে উত্তোলন।", "lesson": "আল্লাহ যাকে ইচ্ছা অলৌকিক কুদরতে রক্ষা করেন এবং সত্যের বাণী চিরঞ্জীব রাখেন।"}, {"num": 25, "name": "হযরত মুহাম্মাদ (সা.)", "title": "খাতামুন নাবিয়্যীন ও রাহমাতুল্লিল আলামীন", "surahs": [1, 2, 33, 47, 48, 93, 94, 108], "trial": "মক্কার নির্যাতন, তায়েফের পাথর, হিজরত, বদর-উহুদ-খন্দক এবং সমগ্র মানবজাতির জন্য আল-কুরআন পৌঁছে দেওয়া।", "lesson": "ক্ষমা, ধৈর্য, উত্তম চরিত্র ও কুরআনের অনুসরণেই দুনিয়া ও আখিরাতের চূড়ান্ত মুক্তি।"}];
+
+    function renderProphetsGrid() {
+      const grid = document.getElementById('prophetsGrid');
+      if (!grid) return;
+      const q = (document.getElementById('prophetSearchInput')?.value || '').trim().toLowerCase();
+      grid.innerHTML = '';
+
+      const items = PROPHETS_25.filter(p => {
+        if (!q) return true;
+        return p.name.toLowerCase().includes(q) ||
+          p.title.toLowerCase().includes(q) ||
+          p.trial.toLowerCase().includes(q) ||
+          p.lesson.toLowerCase().includes(q) ||
+          String(p.num) === q ||
+          toBanglaDigits(p.num) === q;
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-sm text-slate-500">কোনো নবীর তথ্য পাওয়া যায়নি।</div>';
+        return;
+      }
+
+      items.forEach(p => {
+        const surahBtns = p.surahs.map(sNum => {
+          const sObj = SURAHS.find(x => x[0] === sNum);
+          const sTitle = sObj ? sObj[1] : `সূরা ${sNum}`;
+          return `<button onclick="openPdfReaderModal(${sNum})" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold transition">📖 ${toBanglaDigits(sNum)}. ${sTitle}</button>`;
+        }).join('');
+
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm flex flex-col justify-between gap-3';
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-emerald-900 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">${toBanglaDigits(p.num)}</span>
+                <div>
+                  <h3 class="font-bold text-base sm:text-lg text-emerald-900 dark:text-emerald-300">${p.name}</h3>
+                  <p class="text-xs font-semibold text-amber-700 dark:text-amber-400">${p.title}</p>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"><strong>মূল পরীক্ষা ও ঘটনা:</strong> ${p.trial}</p>
+            <div class="bg-amber-50/70 dark:bg-slate-800/70 border-l-4 border-amber-500 p-2.5 rounded-r-xl text-xs text-slate-700 dark:text-slate-300">
+              <strong>মূল শিক্ষা:</strong> ${p.lesson}
+            </div>
+          </div>
+          <div class="pt-2.5 border-t border-emerald-100 dark:border-slate-800 space-y-1.5">
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">সংশ্লিষ্ট সূরার PDF নোট পড়ুন:</div>
+            <div class="flex flex-wrap gap-1.5">${surahBtns}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 4. Surah Connection Explorer (Inter-Surah Relations)
+    // =========================================================================
+    const SURAH_CONNECTIONS = [{"cat": "শুরু ও শেষের মিল", "title": "সূরা আল-ফাতিহা (১) ↔ সূরা আন-নাস (১১৪)", "surahs": [1, 114], "badge": "🔗 কুরআনের পূর্ণ বৃত্ত", "summary": "কুরআনের প্রথম সূরা ফাতিহা শুরু হয়েছে 'আল্লাহ' (রাব্বুল আলামীন) পরিচয়ে, আর শেষ সূরা নাস শেষ হয়েছে 'মানুষ' (আন-নাস) দিয়ে—যেন শুরু থেকে শেষ পর্যন্ত স্রষ্টা ও সৃষ্টির সম্পর্ক গাঁথা।", "points": ["সূরা ফাতিহায় আমরা 'মাগদূব' ও 'দল্লীন'-দের পথ থেকে বেঁচে সরল পথ ('সিরাতুল মুস্তাকীম') চাই।", "আর সূরা ফালাক ও আন-নাসে সেই পথ থেকে বিচ্যুতকারী বাহ্যিক শত্রু ও শয়তানের অভ্যন্তরীণ কুমন্ত্রণা থেকে আল্লাহর আশ্রয় চাওয়া হয়েছে।"]}, {"cat": "ধারাবাহিক সূরার যোগসূত্র", "title": "সূরা আলে-ইমরান (৩) ↔ সূরা আন-নিসা (৪)", "surahs": [3, 4], "badge": "🔗 একই শব্দে সমাপ্তি ও সূচনা", "summary": "সূরা আলে-ইমরানের সর্বশেষ নির্দেশনা যে শব্দে শেষ হয়েছে, পরের সূরা আন-নিসার প্রথম আয়াত ঠিক সেই তাকওয়ার নির্দেশ দিয়েই শুরু হয়েছে!", "points": ["সূরা আলে-ইমরানের শেষ আয়াত (৩:২০০): 'ওয়াত্তাকুল্লাহা লাআল্লাকুম তুফলিহূন' (আল্লাহকে ভয় করো, যাতে তোমরা সফল হতে পারো)।", "সূরা আন-নিসার প্রথম আয়াত (৪:১): 'ইত্তাকু রাব্বাকুম' (তোমরা তোমাদের রবকে ভয় করো)—এরপর পারিবারিক ও সামাজিক ন্যায়বিচারের বিধান শুরু হয়েছে।"]}, {"cat": "ধারাবাহিক সূরার যোগসূত্র", "title": "সূরা আল-বাকারা (২) ↔ সূরা আলে-ইমরান (৩)", "surahs": [2, 3], "badge": "🔗 আয-যাহরাওয়ান (দুই উজ্জ্বল সূরা)", "summary": "রাসূলুল্লাহ (সা.) এই দুটি সূরাকে একত্রে 'আয-যাহরাওয়ান' (দুই আলোকোজ্জ্বল সূরা) বলেছেন, যা কিয়ামতের দিন মেঘমালার মতো ছায়া দেবে।", "points": ["সূরা আল-বাকারায় আহলে কিতাবদের মধ্যে বিশেষত ইহুদিদের ইতিহাস, অঙ্গীকার ভঙ্গ ও শরীয়তের পূর্ণাঙ্গ বিধান আলোচিত হয়েছে।", "সূরা আলে-ইমরানে খ্রিস্টানদের (নাজরান প্রতিনিধি দল) ঈসা (আ.) সম্পর্কে ভুল আকীদার খণ্ডন এবং উহুদ যুদ্ধের ত্যাগের শিক্ষা তুলে ধরা হয়েছে।"]}, {"cat": "ধারাবাহিক সূরার যোগসূত্র", "title": "সূরা আল-আনফাল (৮) ↔ সূরা আত-তাওবা (৯)", "surahs": [8, 9], "badge": "🔗 বিসমিল্লাহবিহীন সংযোগ", "summary": "কুরআনের একমাত্র সূরা আত-তাওবা যার শুরুতে 'বিসমিল্লাহ' নেই—কারণ অনেক সাহাবীর মতে এটি বিষয়বস্তুগতভাবে সূরা আল-আনফালেরই ধারাবাহিকতা।", "points": ["সূরা আনফালে বদর যুদ্ধ, গনীমত ও অঙ্গীকার রক্ষার নীতিমালা আলোচিত হয়েছে।", "সূরা তাওবায় মুশরিকদের অঙ্গীকার ভঙ্গের জবাবে চূড়ান্ত সম্পর্কচ্ছেদ, তাবুক অভিযান এবং মুনাফিকদের মুখোশ উন্মোচন করা হয়েছে।"]}, {"cat": "ধারাবাহিক সূরার যোগসূত্র", "title": "সূরা আল-ফীল (১০৫) ↔ সূরা কুরাইশ (১০৬)", "surahs": [105, 106], "badge": "🔗 কারণ ও ফলাফল", "summary": "সূরা ফীলে আল্লাহ আবরাহার হস্তীবাহিনী ধ্বংস করে কাবাকে রক্ষা করেছেন, আর পরের সূরা কুরাইশে সেই নিরাপত্তার বিনিময়ে কাবা ঘরের রবের ইবাদতের আহ্বান জানানো হয়েছে।", "points": ["হস্তীবাহিনী ধ্বংস না হলে কুরাইশদের মর্যাদা ও নিরাপদ বাণিজ্য যাত্রা টিকে থাকত না।", "তাই উভয় সূরার বিষয়বস্তু একে অপরের পরিপূরক—নেয়ামত স্মরণ এবং কৃতজ্ঞতাস্বরূপ তাওহীদ গ্রহণ।"]}, {"cat": "ধারাবাহিক সূরার যোগসূত্র", "title": "সূরা আদ-দুহা (৯৩) ↔ সূরা আল-ইনশিরাহ (৯৪)", "surahs": [93, 94], "badge": "🔗 নবীজীর প্রতি জোড়া সান্ত্বনা", "summary": "এই দুটি সূরা রাসূলুল্লাহ (সা.)-এর হৃদয় প্রশান্ত করার জন্য পরপর অবতীর্ণ হয় এবং উভয় সূরায় তিনটি করে অনুগ্রহ ও তিনটি নির্দেশনার অপূর্ব মিল রয়েছে।", "points": ["সূরা দুহায় বাহ্যিক অনুগ্রহ (আশ্রয়, পথনির্দেশ, সচ্ছলতা) এবং সূরা ইনশিরাহে অভ্যন্তরীণ অনুগ্রহ (বক্ষ প্রশস্ততা, বোঝা লাঘব, খ্যাতি বৃদ্ধি) উল্লেখ করা হয়েছে।", "উভয় সূরার শেষে রবের প্রতি কৃতজ্ঞতা, ইবাদত ও একনিষ্ঠতার শিক্ষা দেওয়া হয়েছে।"]}, {"cat": "বিষয়ভিত্তিক সংযোগ", "title": "সূরা আল-মায়িদাহ (৫) ↔ সূরা আল-আনআম (৬)", "surahs": [5, 6], "badge": "🔗 হালাল-হারাম ও তাওহীদের ভিত্তি", "summary": "সূরা মায়িদাহ হালাল-হারাম ও অঙ্গীকার পূরণের ব্যবহারিক বিধান দিয়েছে, আর সূরা আনআম সেই বিধান মানার মূল চালিকাশক্তি—বিশুদ্ধ তাওহীদ ও আখিরাতের বিশ্বাস সুদৃঢ় করেছে।", "points": ["সূরা মায়িদাহে খাদ্য, চুক্তি ও ন্যায়বিচারের বিস্তারিত সীমারেখা বর্ণিত হয়েছে।", "সূরা আনআমে মক্কার মুশরিকদের কুসংস্কার খণ্ডন করে সৃষ্টিকর্তার একত্ববাদের অকাট্য যুক্তি তুলে ধরা হয়েছে।"]}, {"cat": "বিষয়ভিত্তিক সংযোগ", "title": "সূরা আল-আরাফ (৭) ↔ সূরা ইউনুস (১০)", "surahs": [7, 10], "badge": "🔗 প্রাকৃতিক নিদর্শন ও ওহীর সত্যতা", "summary": "উভয় সূরায় আসমান-জমিনের সৃষ্টি, দিন-রাতের আবর্তন এবং পূর্ববর্তী নবীদের জাতির পরিণতি তুলে ধরে মানুষকে কুরআনের প্রতি মনোযোগী হতে বলা হয়েছে।", "points": ["সূরা আরাফে আদম (আ.) থেকে মূসা (আ.) পর্যন্ত নবীদের দাওয়াত ও পরীক্ষার বিস্তারিত বিবরণ রয়েছে।", "সূরা ইউনুসে সূর্য-চাঁদের হিসাব, ফেরাউনের ডুবে যাওয়া এবং ইউনুস (আ.)-এর জাতির তাওবার মাধ্যমে মুক্তি লাভের অনন্য দৃষ্টান্ত রয়েছে।"]}];
+    let currentConnectionCat = 'সব';
+
+    function renderConnectionCategories() {
+      const bar = document.getElementById('connectionCatBar');
+      if (!bar) return;
+      const cats = ['সব', ...Array.from(new Set(SURAH_CONNECTIONS.map(x => x.cat)))];
+      bar.innerHTML = cats.map(c => `
+        <button onclick="setConnectionCat('${c}')" class="px-3 py-1.5 rounded-xl font-semibold transition ${currentConnectionCat === c ? 'bg-amber-400 text-slate-950 font-bold shadow' : 'bg-white/15 hover:bg-white/25 text-white'}">${c}</button>
+      `).join('');
+    }
+
+    function setConnectionCat(cat) {
+      currentConnectionCat = cat;
+      renderConnectionCategories();
+      renderConnectionsGrid();
+    }
+
+    function renderConnectionsGrid() {
+      const grid = document.getElementById('connectionsGrid');
+      if (!grid) return;
+      const items = SURAH_CONNECTIONS.filter(x => currentConnectionCat === 'সব' || x.cat === currentConnectionCat);
+      grid.innerHTML = items.map(item => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">${item.badge}</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">${item.cat}</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-emerald-950 dark:text-emerald-200">${item.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${item.summary}</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+              ${item.points.map(pt => `<li class="p-2.5 rounded-xl bg-emerald-50/60 dark:bg-slate-800/70 border border-emerald-100/80 dark:border-slate-700">${pt}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2.5 border-t border-emerald-100 dark:border-slate-800">
+            ${item.surahs.map(sNum => {
+              const sObj = SURAHS.find(x => x[0] === sNum);
+              const sName = sObj ? sObj[1] : `সূরা ${sNum}`;
+              return `<button onclick="openPdfReaderModal(${sNum})" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">📄 সূরা ${sName} নোট</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. Personal Ayah Notebook & #Tag Organizer Dashboard
+    // =========================================================================
+    let selectedNotebookTag = 'ALL';
+
+    function extractTagsFromText(text) {
+      const matches = String(text || '').match(/#[\u0980-\u09FFa-zA-Z0-9_]+/g) || [];
+      return Array.from(new Set(matches));
+    }
+
+    function appendTagToDrawer(tag) {
+      const input = document.getElementById('personalNoteInput');
+      if (!input) return;
+      if (!input.value.includes(tag)) {
+        input.value = (input.value.trim() ? input.value.trim() + ' ' : '') + tag;
+        schedulePersonalNoteSave();
+      }
+      input.focus();
+    }
+
+    function appendTagToNbEditor(tag) {
+      const input = document.getElementById('nbEditorTextInput');
+      if (!input) return;
+      if (!input.value.includes(tag)) {
+        input.value = (input.value.trim() ? input.value.trim() + ' ' : '') + tag;
+      }
+      input.focus();
+    }
+
+    function openNewNotebookEntryModal(preselectSurah = 1) {
+      const sel = document.getElementById('nbEditorSurahSelect');
+      if (sel && sel.options.length === 0) {
+        sel.innerHTML = SURAHS.map(s => `<option value="${s[0]}">${toBanglaDigits(s[0])}. সূরা ${s[1]} (${s[3]})</option>`).join('');
+      }
+      if (sel) sel.value = String(preselectSurah);
+      onNotebookEditorSurahChange();
+      document.getElementById('notebookEditorModal').classList.remove('hidden');
+    }
+
+    function onNotebookEditorSurahChange() {
+      const sel = document.getElementById('nbEditorSurahSelect');
+      const txt = document.getElementById('nbEditorTextInput');
+      if (!sel || !txt) return;
+      const map = getPersonalNotesMap();
+      txt.value = map[String(sel.value)] || '';
+    }
+
+    function closeNotebookEditorModal() {
+      document.getElementById('notebookEditorModal').classList.add('hidden');
+    }
+
+    function saveNotebookEntryFromEditor() {
+      const sel = document.getElementById('nbEditorSurahSelect');
+      const txt = document.getElementById('nbEditorTextInput');
+      if (!sel || !txt) return;
+      const num = parseInt(sel.value, 10);
+      const val = txt.value;
+      const map = getPersonalNotesMap();
+      if (val.trim()) map[String(num)] = val;
+      else delete map[String(num)];
+      savePersonalNotesMap(map);
+      closeNotebookEditorModal();
+      renderHomePdfGrid();
+      renderNotebookDashboard();
+      showAppToast('✅ নোটবুকে সংরক্ষিত হয়েছে!');
+    }
+
+    function deleteNotebookEntryFromEditor() {
+      const sel = document.getElementById('nbEditorSurahSelect');
+      if (!sel) return;
+      const num = parseInt(sel.value, 10);
+      const map = getPersonalNotesMap();
+      delete map[String(num)];
+      savePersonalNotesMap(map);
+      closeNotebookEditorModal();
+      renderHomePdfGrid();
+      renderNotebookDashboard();
+      showAppToast('🗑️ নোটটি মুছে ফেলা হয়েছে');
+    }
+
+    function setNotebookTagFilter(tag) {
+      selectedNotebookTag = tag;
+      renderNotebookDashboard();
+    }
+
+    function renderNotebookDashboard() {
+      const grid = document.getElementById('notebookCardsGrid');
+      const tagBar = document.getElementById('notebookTagBar');
+      const countBadge = document.getElementById('notebookCountBadge');
+      if (!grid || !tagBar) return;
+
+      const map = getPersonalNotesMap();
+      const entries = Object.keys(map)
+        .map(k => ({ num: parseInt(k, 10), text: map[k] }))
+        .filter(e => e.num >= 1 && e.num <= 114 && e.text && e.text.trim())
+        .sort((a, b) => a.num - b.num);
+
+      if (countBadge) countBadge.textContent = `মোট ${toBanglaDigits(entries.length)}টি নোট`;
+
+      // Collect all tags across all notes
+      const allTagsSet = new Set(['#সবর', '#রিযিক', '#দোয়া', '#তাওবা', '#আখিরাত']);
+      entries.forEach(e => extractTagsFromText(e.text).forEach(t => allTagsSet.add(t)));
+      const allTags = Array.from(allTagsSet);
+
+      tagBar.innerHTML = `
+        <button onclick="setNotebookTagFilter('ALL')" class="px-3 py-1.5 rounded-xl font-bold transition ${selectedNotebookTag === 'ALL' ? 'bg-emerald-700 text-white' : 'bg-emerald-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200'}">সব নোট (${toBanglaDigits(entries.length)})</button>
+        ${allTags.map(t => `
+          <button onclick="setNotebookTagFilter('${t}')" class="px-3 py-1.5 rounded-xl font-semibold transition ${selectedNotebookTag === t ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-emerald-50 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300'}">${t}</button>
+        `).join('')}
+      `;
+
+      const q = (document.getElementById('notebookSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = entries.filter(e => {
+        const sObj = SURAHS.find(x => x[0] === e.num);
+        const sName = sObj ? sObj[1].toLowerCase() : '';
+        const tags = extractTagsFromText(e.text);
+        const matchTag = selectedNotebookTag === 'ALL' || tags.includes(selectedNotebookTag);
+        const matchQ = !q || e.text.toLowerCase().includes(q) || sName.includes(q) || String(e.num) === q || toBanglaDigits(e.num) === q;
+        return matchTag && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl p-8 border border-emerald-100 dark:border-slate-800 text-center space-y-3">
+            <div class="text-3xl">✍️</div>
+            <p class="text-sm text-slate-600 dark:text-slate-300">এখনো কোনো ব্যক্তিগত নোট পাওয়া যায়নি। যেকোনো সূরা পড়ার সময় নোট লিখুন অথবা নিচের বাটনে ক্লিক করে শুরু করুন।</p>
+            <button onclick="openNewNotebookEntryModal(1)" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow">+ প্রথম নোট লিখুন</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(e => {
+        const sObj = SURAHS.find(x => x[0] === e.num) || [e.num, `সূরা ${e.num}`, '', ''];
+        const tags = extractTagsFromText(e.text);
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-300 font-bold text-xs flex items-center justify-center">${toBanglaDigits(e.num)}</span>
+                  <div>
+                    <h4 class="font-bold text-sm sm:text-base text-emerald-900 dark:text-emerald-300">সূরা ${sObj[1]}</h4>
+                    <span class="text-[11px] text-slate-500">${sObj[3]}</span>
+                  </div>
+                </div>
+                <span class="arabic-text text-xl text-emerald-800 dark:text-emerald-300">${sObj[2]}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line bg-amber-50/50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-amber-200/50 dark:border-slate-700 leading-relaxed">${escapeHtmlSafe(e.text)}</p>
+              ${tags.length ? `<div class="flex flex-wrap gap-1.5">${tags.map(t => `<span onclick="setNotebookTagFilter('${t}')" class="cursor-pointer text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">${t}</span>`).join('')}</div>` : ''}
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-emerald-100 dark:border-slate-800">
+              <button onclick="openPdfReaderModal(${e.num})" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">📖 PDF নোট</button>
+              <button onclick="openNewNotebookEntryModal(${e.num})" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">✏️ সম্পাদনা</button>
+            </div>
+          </div>`;
+      }).join('');
     }
 
     // Init
