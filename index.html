@@ -94,6 +94,7 @@
         </button>
         <button onclick="adjustFont(-1)" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs font-bold" title="ফন্ট ছোট করুন">A-</button>
         <button onclick="adjustFont(1)" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs font-bold" title="ফন্ট বড় করুন">A+</button>
+        <button onclick="openBackupModal()" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm" title="প্রোগ্রেস ব্যাকআপ ও রিস্টোর">💾</button>
         <button onclick="toggleDarkMode()" class="bg-emerald-800 hover:bg-emerald-700 px-3 py-1.5 rounded-lg text-xs sm:text-sm" id="darkModeBtn">🌙</button>
       </div>
     </div>
@@ -106,6 +107,8 @@
         <button onclick="switchTab('topics')" id="nav-topics" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">বিষয়ভিত্তিক কুরআন</button>
         <button onclick="switchTab('prayer')" id="nav-prayer" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">নামাযের সময়সূচী</button>
         <button onclick="switchTab('tasbih')" id="nav-tasbih" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">ডিজিটাল তাসবীহ</button>
+        <button onclick="switchTab('duas')" id="nav-duas" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">আযকার ও দোয়া</button>
+        <button onclick="switchTab('asma')" id="nav-asma" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">আসমাউল হুসনা</button>
         <button onclick="switchTab('card')" id="nav-card" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap font-medium hover:bg-emerald-800/60 transition">আয়াত কার্ড স্টুডিও</button>
       </div>
     </nav>
@@ -163,7 +166,7 @@
       </div>
 
       <!-- Quick Access Grid -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div onclick="switchTab('surahs')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
           <div class="text-2xl mb-2">📖</div>
           <h3 class="font-bold text-base">১১৪টি সূরা ও শানে নুযুল</h3>
@@ -178,6 +181,16 @@
           <div class="text-2xl mb-2">📿</div>
           <h3 class="font-bold text-base">ডিজিটাল তাসবীহ</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">অফলাইন জিকির কাউন্টার ও প্রোগ্রেস সেভ</p>
+        </div>
+        <div onclick="switchTab('duas')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">🤲</div>
+          <h3 class="font-bold text-base">সকাল-সন্ধ্যার আযকার ও দোয়া</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ঘুম, সফর, খাবার, বিপদ ও মাসনুন দোয়া</p>
+        </div>
+        <div onclick="switchTab('asma')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">✨</div>
+          <h3 class="font-bold text-base">আসমাউল হুসনা (৯৯ নাম)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">আল্লাহর ৯৯টি নামের অর্থ, ব্যাখ্যা ও কার্ড</p>
         </div>
         <div onclick="switchTab('card')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm">
           <div class="text-2xl mb-2">🎨</div>
@@ -201,6 +214,8 @@
               <option value="মাদানী">মাদানী</option>
               <option value="completed">✓ পড়া সম্পন্ন</option>
               <option value="unread">বাকি আছে</option>
+              <option value="favorite">❤️ প্রিয় সূরা</option>
+              <option value="hasnote">📝 ব্যক্তিগত নোট</option>
               <option value="offline">📥 অফলাইনে সেভ</option>
             </select>
           </div>
@@ -210,14 +225,20 @@
         <div class="grid md:grid-cols-2 gap-3.5">
           <!-- Progress Bar Card -->
           <div class="bg-emerald-50/70 dark:bg-slate-800/70 rounded-2xl p-4 border border-emerald-100 dark:border-slate-700 flex flex-col justify-center gap-2">
-            <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
-              <span class="text-emerald-900 dark:text-emerald-300">📊 আপনার পড়ার অগ্রগতি</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+              <div class="flex items-center gap-2">
+                <span class="text-emerald-900 dark:text-emerald-300">📊 আপনার পড়ার অগ্রগতি</span>
+                <span id="readingStreakBadge" class="inline-flex items-center gap-1 bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold px-2 py-0.5 rounded-full" title="প্রতিদিন অন্তত একটি সূরার নোট পড়লে স্ট্রিক বাড়বে">🔥 টানা ০ দিন</span>
+              </div>
               <span id="pdfProgressLabel" class="text-amber-700 dark:text-amber-400">০ / ১১৪টি সূরা সম্পন্ন (০%)</span>
             </div>
             <div class="w-full h-2.5 bg-emerald-200/70 dark:bg-slate-700 rounded-full overflow-hidden">
               <div id="pdfProgressBarFill" class="h-full bg-gradient-to-r from-emerald-600 to-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">নোট পড়া শেষ হলে রিডারের নিচে <strong>"✓ পড়া শেষ"</strong> বাটনে ক্লিক করে মার্ক করুন</p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">রিডারের নিচে <strong>"✓ পড়া শেষ"</strong> বাটনে মার্ক করুন</p>
+              <button onclick="openBackupModal()" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline">💾 ব্যাকআপ / রিস্টোর</button>
+            </div>
           </div>
 
           <!-- Continue Reading Card -->
@@ -375,6 +396,35 @@
       </div>
     </section>
 
+    <!-- ADHKAR & MASNOON DUAS SECTION -->
+    <section id="tab-duas" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white rounded-3xl p-5 sm:p-6 shadow flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">🤲 হিসনুল মুসলিম ও সহীহ হাদীস</span>
+          <h2 class="text-xl sm:text-2xl font-bold">সকাল-সন্ধ্যার আযকার ও মাসনুন দোয়া</h2>
+          <p class="text-xs sm:text-sm text-emerald-200 mt-1">প্রতিদিনের আমল, ঘুম, খাবার, সফর ও বিপদ-আপদ থেকে মুক্তির প্রামাণিক দোয়া</p>
+        </div>
+        <input type="text" id="duaSearchInput" oninput="renderDuasList()" placeholder="দোয়া খুঁজুন (যেমন: ঘুম, সফর, ঋণ)..." class="w-full sm:w-64 px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+      </div>
+
+      <div id="duaCategoryBar" class="flex flex-wrap gap-2"></div>
+      <div id="duasGrid" class="space-y-4"></div>
+    </section>
+
+    <!-- ASMAUL HUSNA (99 NAMES OF ALLAH) SECTION -->
+    <section id="tab-asma" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-emerald-900 via-emerald-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">✨ আল্লাহর ৯৯টি গুণবাচক নাম</span>
+          <h2 class="text-xl sm:text-2xl font-bold">আসমাউল হুসনা (Asmaul Husna)</h2>
+          <p class="text-xs sm:text-sm text-emerald-200 mt-1">অর্থ ও সংক্ষিপ্ত ব্যাখ্যাসহ পড়ুন এবং ১ ক্লিকে সুন্দর শেয়ার কার্ড তৈরি করুন</p>
+        </div>
+        <input type="text" id="asmaSearchInput" oninput="renderAsmaGrid()" placeholder="নাম বা অর্থ খুঁজুন (যেমন: রাহমান, ৪৭)..." class="w-full sm:w-64 px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+      </div>
+
+      <div id="asmaGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
     <!-- AYAH CARD STUDIO -->
     <section id="tab-card" class="hidden">
       <div class="grid lg:grid-cols-2 gap-6 items-start">
@@ -427,13 +477,26 @@
           <p id="audioStatus" class="text-xs text-emerald-300">ব্যাকগ্রাউন্ড অডিও প্রস্তুত</p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <select id="qariSelect" onchange="changeQari(this.value)" title="ক্বারী নির্বাচন করুন" class="bg-emerald-900 text-amber-200 border border-emerald-700 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs font-semibold focus:outline-none max-w-[140px] sm:max-w-[190px]">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <select id="qariSelect" onchange="changeQari(this.value)" title="ক্বারী নির্বাচন করুন" class="bg-emerald-900 text-amber-200 border border-emerald-700 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs font-semibold focus:outline-none max-w-[120px] sm:max-w-[175px]">
           <option value="afs">মিশারী আল-আফাসী</option>
           <option value="sds">আব্দুর রহমান আস-সুদাইস</option>
           <option value="s_gmd">সাদ আল-গামদী</option>
           <option value="basit">আব্দুল বাসিত</option>
         </select>
+        <select id="audioSpeedSelect" onchange="changeAudioSpeed(this.value)" title="তিলাওয়াতের গতি" class="bg-emerald-900 text-emerald-100 border border-emerald-700 rounded-lg px-1.5 py-1.5 text-[11px] font-bold focus:outline-none">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+        <select id="sleepTimerSelect" onchange="setSleepTimer(this.value)" title="স্লিপ টাইমার (সময় শেষে অডিও বন্ধ হবে)" class="bg-emerald-900 text-emerald-100 border border-emerald-700 rounded-lg px-1.5 py-1.5 text-[11px] font-semibold focus:outline-none">
+          <option value="0">🌙 টাইমার</option>
+          <option value="15">🌙 ১৫ মি.</option>
+          <option value="30">🌙 ৩০ মি.</option>
+          <option value="60">🌙 ৬০ মি.</option>
+        </select>
+        <span id="sleepTimerBadge" class="hidden text-[11px] font-bold text-amber-300 bg-emerald-900/90 border border-amber-400/40 px-2 py-1 rounded-lg"></span>
         <button onclick="playPrevSurah()" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs" title="পূর্ববর্তী সূরা">⏮</button>
         <button onclick="playNextSurah()" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs" title="পরবর্তী সূরা">⏭</button>
       </div>
@@ -523,6 +586,10 @@
           <button onclick="resetModalZoom()" class="px-1.5 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 text-[10px] font-semibold" title="স্ক্রিন ফিট">ফিট</button>
         </div>
 
+        <!-- Favorite & Personal Reflection Note -->
+        <button id="modalFavBtn" onclick="toggleCurrentSurahFavorite()" class="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-xs font-bold transition" title="প্রিয় সূরা হিসেবে সেভ করুন">🤍</button>
+        <button id="modalNoteToggleBtn" onclick="togglePersonalNoteDrawer()" class="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-white text-xs font-semibold transition" title="এই সূরা নিয়ে আপনার ব্যক্তিগত নোট লিখুন">✍️ আমার নোট</button>
+
         <!-- OCR Text Extract Toggle -->
         <button id="ocrToggleBtn" onclick="toggleOcrPanel()" class="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-xs font-semibold transition" title="বাংলা OCR টেক্সট পড়ুন">📝 টেক্সট (OCR)</button>
 
@@ -530,6 +597,21 @@
         <button onclick="shareCurrentNoteLink()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition" title="ডাইরেক্ট নোট লিংক শেয়ার করুন">📤 শেয়ার</button>
         <a id="modalPdfDownload" href="#" download class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold" title="PDF ডাউনলোড">⬇</a>
         <button onclick="closePdfReaderModal()" class="w-8 h-8 rounded-lg bg-red-600/90 hover:bg-red-600 text-white font-bold text-sm flex items-center justify-center" title="বন্ধ করুন">✕</button>
+      </div>
+    </div>
+
+    <!-- Personal Reflection Notepad Drawer -->
+    <div id="personalNoteDrawer" class="hidden bg-amber-50/95 dark:bg-slate-900 border-b border-amber-200 dark:border-slate-700 px-3 sm:px-6 py-3 shrink-0 shadow-inner">
+      <div class="max-w-4xl mx-auto space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-bold text-emerald-900 dark:text-amber-300">✍️ ব্যক্তিগত উপলব্ধি ও নোট (অটো-সেভ)</span>
+          <div class="flex items-center gap-2">
+            <span id="personalNoteSaveStatus" class="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium"></span>
+            <button onclick="savePersonalNoteNow()" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">💾 সেভ</button>
+            <button onclick="togglePersonalNoteDrawer(false)" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">✕</button>
+          </div>
+        </div>
+        <textarea id="personalNoteInput" rows="3" oninput="schedulePersonalNoteSave()" placeholder="এই সূরা পড়ে আপনার গুরুত্বপূর্ণ শিক্ষা, দোয়া বা ব্যক্তিগত উপলব্ধি এখানে লিখে রাখুন..." class="w-full p-3 rounded-xl border border-amber-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
       </div>
     </div>
 
@@ -572,6 +654,37 @@
         <a id="modalPdfNewTab" href="#" target="_blank" rel="noopener" class="hidden sm:inline text-amber-300 hover:underline text-xs font-medium">নতুন ট্যাবে PDF ↗</a>
       </div>
       <button onclick="openAdjacentPdf(1)" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 font-semibold">পরবর্তী ➡</button>
+    </div>
+  </div>
+
+  <!-- Progress Backup & Restore Modal -->
+  <div id="backupRestoreModal" class="hidden fixed inset-0 z-[80] bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-emerald-200 dark:border-slate-700 space-y-5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-bold text-lg text-emerald-900 dark:text-emerald-300">💾 প্রোগ্রেস ব্যাকআপ ও রিস্টোর</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ফোন বদলালেও আপনার সব ডেটা নিরাপদ রাখুন</p>
+        </div>
+        <button onclick="closeBackupModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-lg font-bold">×</button>
+      </div>
+
+      <!-- Live Summary -->
+      <div id="backupStatsGrid" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+
+      <div class="space-y-3 pt-1">
+        <button onclick="exportQuranAloBackup()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-3 rounded-xl font-bold text-sm shadow transition flex items-center justify-center gap-2">
+          <span>⬇️</span><span>ব্যাকআপ ফাইল ডাউনলোড করুন (.json)</span>
+        </button>
+
+        <label class="w-full cursor-pointer bg-amber-500 hover:bg-amber-400 text-slate-950 py-3 rounded-xl font-bold text-sm shadow transition flex items-center justify-center gap-2">
+          <span>⬆️</span><span>ব্যাকআপ ফাইল রিস্টোর করুন</span>
+          <input type="file" id="restoreBackupInput" accept=".json,application/json" onchange="importQuranAloBackup(event)" class="hidden" />
+        </label>
+      </div>
+
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed text-center">
+        ব্যাকআপে আপনার পড়ার স্ট্রিক, সম্পন্ন সূরা, প্রিয় সূরা, ব্যক্তিগত নোট, স্ক্রল অবস্থান, মোট তাসবীহ এবং পছন্দের ক্বারী ও জেলা সংরক্ষিত থাকবে।
+      </p>
     </div>
   </div>
 
@@ -712,7 +825,7 @@
 
     // Navigation
     function switchTab(tab) {
-      ['home','surahs','topics','prayer','tasbih','card'].forEach(t => {
+      ['home','surahs','topics','prayer','tasbih','duas','asma','card'].forEach(t => {
         const sec = document.getElementById('tab-' + t);
         const nav = document.getElementById('nav-' + t);
         const mob = document.getElementById('mob-' + t);
@@ -911,6 +1024,7 @@
       if (audioPlayer.src !== url) audioPlayer.src = url;
       document.getElementById('audioTitle').textContent = `সূরা ${name} — ${qari.name}`;
       document.getElementById('audioStatus').textContent = 'লোড হচ্ছে...';
+      audioPlayer.playbackRate = currentAudioSpeed;
       audioPlayer.play().then(() => {
         document.getElementById('audioPlayPauseBtn').textContent = '⏸';
         document.getElementById('audioStatus').textContent = 'ব্যাকগ্রাউন্ডে চলছে';
@@ -1316,7 +1430,7 @@
 
     // Handle App Shortcut URL (?tab=surahs / prayer / tasbih)
     const urlTab = new URLSearchParams(window.location.search).get('tab');
-    if (urlTab && ['home','surahs','topics','prayer','tasbih','card'].includes(urlTab)) {
+    if (urlTab && ['home','surahs','topics','prayer','tasbih','duas','asma','card'].includes(urlTab)) {
       switchTab(urlTab);
     }
 
@@ -1856,6 +1970,206 @@
     // =========================================================================
     // Auto-Resume, Progress Tracker, Direct Share (?note=X), Offline PDF Cache
     // =========================================================================
+    // =========================================================================
+    // Playback Speed & Sleep Timer
+    // =========================================================================
+    let currentAudioSpeed = parseFloat(localStorage.getItem('quranAloAudioSpeed_v1') || '1') || 1;
+    let sleepTimerInterval = null;
+    let sleepTimerEndTs = 0;
+
+    function changeAudioSpeed(val) {
+      const spd = parseFloat(val) || 1;
+      currentAudioSpeed = spd;
+      audioPlayer.playbackRate = spd;
+      localStorage.setItem('quranAloAudioSpeed_v1', String(spd));
+      showAppToast(`তিলাওয়াতের গতি: ${spd}x`);
+    }
+
+    function setSleepTimer(minutesStr) {
+      const mins = parseInt(minutesStr, 10) || 0;
+      clearInterval(sleepTimerInterval);
+      sleepTimerInterval = null;
+      const badge = document.getElementById('sleepTimerBadge');
+
+      if (mins <= 0) {
+        sleepTimerEndTs = 0;
+        if (badge) badge.classList.add('hidden');
+        showAppToast('স্লিপ টাইমার বন্ধ করা হয়েছে');
+        return;
+      }
+
+      sleepTimerEndTs = Date.now() + mins * 60 * 1000;
+      if (badge) badge.classList.remove('hidden');
+      showAppToast(`🌙 স্লিপ টাইমার চালু: ${toBanglaDigits(mins)} মিনিট পর অডিও অটো বন্ধ হবে`);
+
+      function tickTimer() {
+        const remMs = sleepTimerEndTs - Date.now();
+        if (remMs <= 0) {
+          clearInterval(sleepTimerInterval);
+          sleepTimerInterval = null;
+          if (!audioPlayer.paused) {
+            audioPlayer.pause();
+            document.getElementById('audioPlayPauseBtn').textContent = '▶';
+            document.getElementById('audioStatus').textContent = 'স্লিপ টাইমারে বন্ধ হয়েছে';
+          }
+          if (badge) badge.classList.add('hidden');
+          const sel = document.getElementById('sleepTimerSelect');
+          if (sel) sel.value = '0';
+          showAppToast('🌙 স্লিপ টাইমার শেষ — তিলাওয়াত বন্ধ করা হয়েছে');
+          return;
+        }
+        const totalSec = Math.ceil(remMs / 1000);
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        if (badge) {
+          badge.textContent = `⏳ ${toBanglaDigits(String(m).padStart(2, '0'))}:${toBanglaDigits(String(s).padStart(2, '0'))}`;
+        }
+      }
+      tickTimer();
+      sleepTimerInterval = setInterval(tickTimer, 1000);
+    }
+
+    // =========================================================================
+    // Favorites (❤️), Personal Reflection Notes (✍️), Daily Reading Streak (🔥)
+    // =========================================================================
+    function getFavoritePdfs() {
+      try { return JSON.parse(localStorage.getItem('quranAloFavPdfs_v1') || '[]'); }
+      catch (e) { return []; }
+    }
+    function saveFavoritePdfs(arr) {
+      localStorage.setItem('quranAloFavPdfs_v1', JSON.stringify(arr));
+    }
+
+    function getPersonalNotesMap() {
+      try { return JSON.parse(localStorage.getItem('quranAloPersonalNotes_v1') || '{}'); }
+      catch (e) { return {}; }
+    }
+    function savePersonalNotesMap(map) {
+      localStorage.setItem('quranAloPersonalNotes_v1', JSON.stringify(map));
+    }
+
+    function updateModalFavBtn() {
+      const btn = document.getElementById('modalFavBtn');
+      if (!btn) return;
+      const isFav = getFavoritePdfs().includes(modalPdfSurahNum);
+      if (isFav) {
+        btn.textContent = '❤️';
+        btn.className = 'px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 border border-rose-400 text-xs font-bold transition';
+      } else {
+        btn.textContent = '🤍';
+        btn.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-xs font-bold transition';
+      }
+    }
+
+    function toggleCurrentSurahFavorite() {
+      let arr = getFavoritePdfs();
+      if (arr.includes(modalPdfSurahNum)) {
+        arr = arr.filter(x => x !== modalPdfSurahNum);
+        showAppToast('প্রিয় তালিকা থেকে সরানো হয়েছে');
+      } else {
+        arr.push(modalPdfSurahNum);
+        showAppToast('❤️ প্রিয় সূরা হিসেবে সেভ করা হয়েছে');
+      }
+      saveFavoritePdfs(arr);
+      updateModalFavBtn();
+      renderHomePdfGrid();
+    }
+
+    let personalNoteSaveTimer = null;
+    function loadPersonalNoteForCurrentSurah() {
+      const map = getPersonalNotesMap();
+      const note = map[String(modalPdfSurahNum)] || '';
+      const input = document.getElementById('personalNoteInput');
+      const status = document.getElementById('personalNoteSaveStatus');
+      const btn = document.getElementById('modalNoteToggleBtn');
+      if (input) input.value = note;
+      if (status) status.textContent = note ? 'সেভ করা আছে' : '';
+      if (btn) {
+        btn.className = note.trim()
+          ? 'px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition'
+          : 'px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-white text-xs font-semibold transition';
+      }
+    }
+
+    function togglePersonalNoteDrawer(forceState) {
+      const drawer = document.getElementById('personalNoteDrawer');
+      if (!drawer) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !shouldOpen);
+      if (shouldOpen) {
+        loadPersonalNoteForCurrentSurah();
+        document.getElementById('personalNoteInput')?.focus();
+      }
+    }
+
+    function savePersonalNoteNow(silent = false) {
+      const input = document.getElementById('personalNoteInput');
+      const status = document.getElementById('personalNoteSaveStatus');
+      if (!input) return;
+      const val = input.value;
+      const map = getPersonalNotesMap();
+      if (val.trim()) map[String(modalPdfSurahNum)] = val;
+      else delete map[String(modalPdfSurahNum)];
+      savePersonalNotesMap(map);
+      if (status) status.textContent = val.trim() ? '✅ সেভ হয়েছে' : 'মুছে ফেলা হয়েছে';
+      loadPersonalNoteForCurrentSurah();
+      renderHomePdfGrid();
+      if (!silent) showAppToast('✍️ আপনার ব্যক্তিগত নোট সেভ হয়েছে');
+    }
+
+    function schedulePersonalNoteSave() {
+      const status = document.getElementById('personalNoteSaveStatus');
+      if (status) status.textContent = 'সেভ হচ্ছে...';
+      clearTimeout(personalNoteSaveTimer);
+      personalNoteSaveTimer = setTimeout(() => savePersonalNoteNow(true), 600);
+    }
+
+    // Daily Reading Streak Tracker
+    function getLocalDateKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function recordDailyReadingActivity() {
+      const today = getLocalDateKey();
+      const yestDate = new Date();
+      yestDate.setDate(yestDate.getDate() - 1);
+      const yesterday = getLocalDateKey(yestDate);
+
+      let data = { count: 0, lastDate: '' };
+      try { data = JSON.parse(localStorage.getItem('quranAloStreak_v1') || '{"count":0,"lastDate":""}'); } catch (e) {}
+
+      if (data.lastDate === today) {
+        renderReadingStreakUI();
+        return;
+      }
+      if (data.lastDate === yesterday) {
+        data.count = (data.count || 0) + 1;
+      } else {
+        data.count = 1;
+      }
+      data.lastDate = today;
+      localStorage.setItem('quranAloStreak_v1', JSON.stringify(data));
+      renderReadingStreakUI();
+    }
+
+    function renderReadingStreakUI() {
+      const badge = document.getElementById('readingStreakBadge');
+      if (!badge) return;
+      const today = getLocalDateKey();
+      const yestDate = new Date();
+      yestDate.setDate(yestDate.getDate() - 1);
+      const yesterday = getLocalDateKey(yestDate);
+
+      let data = { count: 0, lastDate: '' };
+      try { data = JSON.parse(localStorage.getItem('quranAloStreak_v1') || '{"count":0,"lastDate":""}'); } catch (e) {}
+
+      const activeCount = (data.lastDate === today || data.lastDate === yesterday) ? (data.count || 0) : 0;
+      badge.textContent = `🔥 টানা ${toBanglaDigits(activeCount)} দিন`;
+    }
+
     const PDF_OFFLINE_CACHE_NAME = 'quran-alo-offline-pdfs-v1';
     let currentLoadedPdfUrl = '';
     let toastTimer = null;
@@ -2038,16 +2352,22 @@
       const flt = document.getElementById('homePdfFilter')?.value || 'all';
       const completed = getCompletedPdfs();
       const offline = getOfflinePdfs();
+      const favorites = getFavoritePdfs();
+      const notesMap = getPersonalNotesMap();
       grid.innerHTML = '';
 
       const filtered = SURAHS.filter(s => {
         const isDone = completed.includes(s[0]);
         const isOff = offline.includes(s[0]);
+        const isFav = favorites.includes(s[0]);
+        const hasNote = !!(notesMap[String(s[0])] && notesMap[String(s[0])].trim());
         let matchF = true;
         if (flt === 'মাক্কী' || flt === 'মাদানী') matchF = s[5] === flt;
         else if (flt === 'completed') matchF = isDone;
         else if (flt === 'unread') matchF = !isDone;
         else if (flt === 'offline') matchF = isOff;
+        else if (flt === 'favorite') matchF = isFav;
+        else if (flt === 'hasnote') matchF = hasNote;
 
         const matchQ = !q || s[1].toLowerCase().includes(q) || String(s[0]).includes(q) || toBanglaDigits(s[0]).includes(q) || s[3].toLowerCase().includes(q);
         return matchF && matchQ;
@@ -2061,6 +2381,8 @@
       filtered.forEach(s => {
         const isDone = completed.includes(s[0]);
         const isOff = offline.includes(s[0]);
+        const isFav = favorites.includes(s[0]);
+        const hasNote = !!(notesMap[String(s[0])] && notesMap[String(s[0])].trim());
         const card = document.createElement('button');
         card.type = 'button';
         card.onclick = () => openPdfReaderModal(s[0]);
@@ -2069,9 +2391,9 @@
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl ${isDone ? 'bg-emerald-600 text-white' : 'bg-emerald-900 text-amber-300'} font-bold text-sm flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition">${isDone ? '✓' : toBanglaDigits(s[0])}</div>
             <div class="min-w-0">
-              <div class="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100 truncate">সূরা ${s[1]}</div>
+              <div class="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100 truncate">${isFav ? '❤️ ' : ''}সূরা ${s[1]}</div>
               <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${s[3]} • ${s[5]} • ${toBanglaDigits(s[4])} আয়াত</div>
-              ${(isDone || isOff) ? `<div class="flex flex-wrap gap-1 mt-1">${isDone ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200/80 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-200">✓ সম্পন্ন</span>' : ''}${isOff ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">📥 অফলাইন</span>' : ''}</div>` : ''}
+              ${(isDone || isOff || hasNote) ? `<div class="flex flex-wrap gap-1 mt-1">${isDone ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200/80 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-200">✓ সম্পন্ন</span>' : ''}${hasNote ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-200/80 dark:bg-sky-900/60 text-sky-900 dark:text-sky-200">✍️ নোট</span>' : ''}${isOff ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">📥 অফলাইন</span>' : ''}</div>` : ''}
             </div>
           </div>
           <div class="flex flex-col items-end shrink-0 gap-1">
@@ -2119,6 +2441,10 @@
       updateModalAudioBtn();
       updateModalCompleteBtn();
       updateModalOfflineBtn();
+      updateModalFavBtn();
+      loadPersonalNoteForCurrentSurah();
+      togglePersonalNoteDrawer(false);
+      recordDailyReadingActivity();
       document.getElementById('modalPdfMeta').textContent = 'নোট লোড হচ্ছে...';
       document.getElementById('modalPdfStatus').classList.remove('hidden');
       document.getElementById('modalPdfStatus').textContent = '📄 আল্ট্রা-HD নোট লোড হচ্ছে...';
@@ -2513,14 +2839,279 @@
       }
     });
 
+    // =========================================================================
+    // Morning/Evening Adhkar & Masnoon Duas + Asmaul Husna (99 Names) + Backup/Restore
+    // =========================================================================
+    const ADHKAR_DUAS = [{"cat": "সকাল-সন্ধ্যার আযকার", "title": "সায়্যিদুল ইস্তিগফার (ক্ষমা প্রার্থনার শ্রেষ্ঠ দোয়া)", "repeat": 1, "ar": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", "pron": "আল্লাহুম্মা আনতা রাব্বী লা ইলাহা ইল্লা আনতা, খালাকতানী ওয়া আনা আবদুকা, ওয়া আনা আলা আহদিকা ওয়া ওয়া'দিকা মাসতাতা'তু, আউযু বিকা মিন শাররি মা সানা'তু, আবূউ লাকা বিনি'মাতিকা আলাইয়্যা, ওয়া আবূউ বিযাম্বী ফাগফিরলী, ফাইন্নাহু লা ইয়াগফিরুয যুনূবা ইল্লা আনতা।", "bn": "হে আল্লাহ! তুমিই আমার রব, তুমি ছাড়া কোনো সত্য উপাস্য নেই। তুমি আমাকে সৃষ্টি করেছ আর আমি তোমার বান্দা। আমি আমার সাধ্যমতো তোমার অঙ্গীকার ও প্রতিশ্রুতির ওপর অটল আছি। আমার কৃতকর্মের অনিষ্ট থেকে তোমার আশ্রয় চাই। আমার ওপর তোমার নেয়ামতের স্বীকৃতি দিচ্ছি এবং আমার গুনাহের কথা স্বীকার করছি। অতএব আমাকে ক্ষমা করে দাও, কারণ তুমি ছাড়া গুনাহ ক্ষমা করার আর কেউ নেই।", "fazilat": "যে ব্যক্তি দৃঢ় বিশ্বাসের সাথে সকালে এটি পড়ে এবং সন্ধ্যার আগে মারা যায়, অথবা সন্ধ্যায় পড়ে সকালের আগে মারা যায়, সে জান্নাতবাসী হবে। (সহীহ বুখারী: ৬৩০৬)"}, {"cat": "সকাল-সন্ধ্যার আযকার", "title": "সকল অনিষ্ট থেকে সুরক্ষার দোয়া", "repeat": 3, "ar": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", "pron": "বিসমিল্লাহিল্লাযী লা ইয়াদুররু মাআসমিহী শাইউন ফিল আরদি ওয়ালা ফিস-সামা-ই, ওয়া হুওয়াস সামীউল আলীম।", "bn": "সেই আল্লাহর নামে (সকাল/সন্ধ্যা শুরু করছি), যাঁর নামের বরকতে আসমান ও জমিনের কোনো কিছুই ক্ষতি করতে পারে না। তিনি সর্বশ্রোতা ও সর্বজ্ঞ।", "fazilat": "সকাল ও সন্ধ্যায় ৩ বার করে পাঠ করলে কোনো আকস্মিক বিপদ বা কোনো কিছুই ক্ষতি করতে পারবে না। (সুনানে আবু দাউদ: ৫০৮৮, তিরমিযী: ৩৩৮৮)"}, {"cat": "সকাল-সন্ধ্যার আযকার", "title": "সকালের দোয়া (আল্লাহুম্মা বিকা আসবাহনা)", "repeat": 1, "ar": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ", "pron": "আল্লাহুম্মা বিকা আসবাহনা, ওয়া বিকা আমসাইনা, ওয়া বিকা নাহইয়া, ওয়া বিকা নামূতু, ওয়া ইলাইকান নুশূর।", "bn": "হে আল্লাহ! তোমারই অনুগ্রহে আমরা সকালে উপনীত হয়েছি, তোমারই অনুগ্রহে সন্ধ্যায় উপনীত হই, তোমারই ইচ্ছায় জীবিত থাকি, তোমারই ইচ্ছায় মৃত্যুবরণ করি এবং তোমারই কাছে আমাদের পুনরুত্থান হবে।", "fazilat": "রাসূলুল্লাহ (সা.) প্রতিদিন সকালে এই দোয়াটি পাঠ করতেন। সন্ধ্যায় পড়ার সময় 'আসবাহনা' ও 'আমসাইনা'-র স্থান বদলে শেষে 'ওয়া ইলাইকাল মাসীর' বলতে হয়। (সুনানে তিরমিযী: ৩৩৯১)"}, {"cat": "সকাল-সন্ধ্যার আযকার", "title": "দুনিয়া ও আখিরাতের সকল চিন্তার জন্য যথেষ্ট দোয়া", "repeat": 7, "ar": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", "pron": "হাসবিয়াল্লাহু লা ইলাহা ইল্লা হুয়া, আলাইহি তাওয়াক্কালতু ওয়া হুয়া রাব্বুল আরশিল আযীম।", "bn": "আমার জন্য আল্লাহই যথেষ্ট; তিনি ছাড়া কোনো সত্য উপাস্য নেই। তাঁরই ওপর আমি ভরসা করেছি এবং তিনিই মহান আরশের অধিপতি।", "fazilat": "সকাল ও সন্ধ্যায় ৭ বার পাঠ করলে আল্লাহ বান্দার দুনিয়া ও আখিরাতের সকল দুশ্চিন্তার জন্য যথেষ্ট হয়ে যান। (সুনানে আবু দাউদ: ৫০৮১)"}, {"cat": "সকাল-সন্ধ্যার আযকার", "title": "গুনাহ মোচনের জিকির", "repeat": 100, "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "pron": "সুবহানাল্লাহি ওয়া বিহামদিহী।", "bn": "আমি আল্লাহর প্রশংসাসহ তাঁর পবিত্রতা ঘোষণা করছি।", "fazilat": "সকাল ও সন্ধ্যায় ১০০ বার পাঠ করলে কিয়ামতের দিন তার চেয়ে উত্তম আমল নিয়ে আর কেউ আসতে পারবে না; এবং সমুদ্রের ফেনা পরিমাণ গুনাহ থাকলেও ক্ষমা করা হয়। (সহীহ মুসলিম: ২৬৯২)"}, {"cat": "ঘুম ও জাগ্রত হওয়া", "title": "ঘুমানোর আগে পড়ার দোয়া", "repeat": 1, "ar": "اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا", "pron": "আল্লাহুম্মা বিসমিকা আমূতু ওয়া আহইয়া।", "bn": "হে আল্লাহ! তোমারই নামে আমি মৃত্যুবরণ করি (ঘুমাই) এবং তোমারই নামে জীবিত হই (জাগ্রত হই)।", "fazilat": "রাসূলুল্লাহ (সা.) প্রতি রাতে বিছানায় শোয়ার সময় এই দোয়া পাঠ করতেন। (সহীহ বুখারী: ৬৩২৪)"}, {"cat": "ঘুম ও জাগ্রত হওয়া", "title": "ঘুম থেকে জেগে ওঠার দোয়া", "repeat": 1, "ar": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "pron": "আলহামদুলিল্লাহিল্লাযী আহইয়ানা বা'দা মা আমাতানা ওয়া ইলাইহিন নুশূর।", "bn": "সকল প্রশংসা সেই আল্লাহর জন্য, যিনি আমাদের মৃত্যু (ঘুম) দেওয়ার পর আবার জীবিত করেছেন এবং তাঁরই কাছে আমাদের পুনরুত্থান হবে।", "fazilat": "সকালে ঘুম ভাঙার সাথে সাথে আল্লাহর কৃতজ্ঞতা প্রকাশের সুন্নাহ দোয়া। (সহীহ বুখারী: ৬৩১২)"}, {"cat": "ঘুম ও জাগ্রত হওয়া", "title": "রাতে দুঃস্বপ্ন বা ভয় থেকে সুরক্ষার দোয়া", "repeat": 1, "ar": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ", "pron": "আউযু বিকালিমাতিল্লাহিত তাম্মাতি মিন গাদাবিহী ওয়া ইকাবিহী, ওয়া শাররি ইবাদিহী, ওয়া মিন হামাযাতিশ শায়াতীনি ওয়া আঁই ইয়াহদুরূন।", "bn": "আমি আল্লাহর পরিপূর্ণ কালামের আশ্রয় চাই—তাঁর ক্রোধ ও শাস্তি থেকে, তাঁর বান্দাদের অনিষ্ট থেকে এবং শয়তানের কুমন্ত্রণা ও উপস্থিতি থেকে।", "fazilat": "ঘুমের মধ্যে ভয় পেলে বা অস্থির লাগলে এই দোয়া পাঠ করলে কোনো অনিষ্ট ক্ষতি করতে পারে না। (সুনানে তিরমিযী: ৩৫২৮)"}, {"cat": "খাবার ও পানীয়", "title": "খাবার শুরুর দোয়া", "repeat": 1, "ar": "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ", "pron": "বিসমিল্লাহি ওয়া আলা বারাকাতিল্লাহ। (শুরুতে ভুলে গেলে: বিসমিল্লাহি আউয়ালাহু ওয়া আখিরাহু)", "bn": "আল্লাহর নামে এবং আল্লাহর বরকতের ওপর (খাবার শুরু করছি)।", "fazilat": "বিসমিল্লাহ বলে খাবার শুরু করলে খাবারে বরকত হয় এবং শয়তান তাতে অংশ নিতে পারে না। (সুনানে আবু দাউদ: ৩৭৬৭)"}, {"cat": "খাবার ও পানীয়", "title": "খাবার শেষের দোয়া", "repeat": 1, "ar": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ", "pron": "আলহামদুলিল্লাহিল্লাযী আত'আমানা ওয়া সাকানা ওয়া জাআলানা মুসলিমীন।", "bn": "সকল প্রশংসা সেই আল্লাহর জন্য, যিনি আমাদেরকে খাওয়ালেন, পান করালেন এবং আমাদেরকে মুসলিম বানালেন।", "fazilat": "খাওয়ার পর আল্লাহর প্রশংসা করলে বান্দার পূর্বের সগীরা গুনাহ ক্ষমা করে দেওয়া হয়। (সুনানে তিরমিযী: ৩৪৫৭)"}, {"cat": "সফর ও চলাচল", "title": "ঘর থেকে বের হওয়ার দোয়া", "repeat": 1, "ar": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "pron": "বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহ, ওয়া লা হাওলা ওয়া লা কুওয়াতা ইল্লা বিল্লাহ।", "bn": "আল্লাহর নামে বের হচ্ছি, আল্লাহর ওপর ভরসা করলাম। আল্লাহর সাহায্য ছাড়া কোনো অনিষ্ট থেকে বাঁচার এবং কোনো সৎকাজ করার ক্ষমতা নেই।", "fazilat": "যে এটি পড়ে ঘর থেকে বের হয়, তাকে বলা হয়: তুমি সঠিক পথপ্রাপ্ত, নিরাপদ ও রক্ষিত হলে; এবং শয়তান তার কাছ থেকে দূরে সরে যায়। (সুনানে আবু দাউদ: ৫০৯৫)"}, {"cat": "সফর ও চলাচল", "title": "যানবাহনে ওঠা ও সফরের দোয়া", "repeat": 1, "ar": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ", "pron": "সুবহানাল্লাযী সাখখারা লানা হাযা ওয়া মা কুন্না লাহু মুকরিনীন, ওয়া ইন্না ইলা রাব্বিনা লামুনকালিবূন।", "bn": "মহাপবিত্র সেই সত্তা, যিনি একে (যানবাহনকে) আমাদের অধীন করে দিয়েছেন, অথচ আমরা একে বশীভূত করতে সক্ষম ছিলাম না। আর নিশ্চয়ই আমরা আমাদের রবের কাছেই ফিরে যাব।", "fazilat": "যানবাহনে আরোহণ ও সফরের শুরুতে এই দোয়া পড়া রাসূলুল্লাহ (সা.)-এর নিয়মিত সুন্নাহ। (সহীহ মুসলিম: ১৩৪২)"}, {"cat": "বিপদ-আপদ ও দুশ্চিন্তা", "title": "দোয়া ইউনুস (বিপদ ও সংকট মুক্তির শ্রেষ্ঠ দোয়া)", "repeat": 1, "ar": "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", "pron": "লা ইলাহা ইল্লা আনতা সুবহানাকা ইন্নী কুনতু মিনায যালিমীন।", "bn": "তুমি ছাড়া কোনো সত্য উপাস্য নেই, তুমি মহাপবিত্র! নিশ্চয়ই আমি নিজের প্রতি জুলুমকারীদের অন্তর্ভুক্ত ছিলাম।", "fazilat": "কোনো মুসলিম যেকোনো বিপদ বা প্রয়োজনে এই দোয়া করলে আল্লাহ অবশ্যই তার দোয়া কবুল করেন। (সুনানে তিরমিযী: ৩৫০৫)"}, {"cat": "বিপদ-আপদ ও দুশ্চিন্তা", "title": "দুশ্চিন্তা, ঋণ ও মানসিক অস্থিরতা থেকে মুক্তির দোয়া", "repeat": 1, "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ", "pron": "আল্লাহুম্মা ইন্নী আউযু বিকা মিনাল হাম্মি ওয়াল হাযান, ওয়াল আজযি ওয়াল কাসাল, ওয়াল বুখলি ওয়াল জুবন, ওয়া দালা'ইদ দাইনি ওয়া গালাবাতির রিজাল।", "bn": "হে আল্লাহ! আমি তোমার কাছে আশ্রয় চাই—দুশ্চিন্তা ও বিষণ্ণতা থেকে, অক্ষমতা ও অলসতা থেকে, কৃপণতা ও কাপুরুষতা থেকে, ঋণের বোঝা এবং মানুষের চাপিয়ে দেওয়া প্রভাব থেকে।", "fazilat": "সকাল ও সন্ধ্যায় এই দোয়া পাঠ করলে আল্লাহ বান্দার দুশ্চিন্তা দূর করেন এবং ঋণ পরিশোধের ব্যবস্থা করে দেন। (সহীহ বুখারী: ৬৩৬৯, আবু দাউদ: ১৫৫৫)"}, {"cat": "বিপদ-আপদ ও দুশ্চিন্তা", "title": "কঠিন সময়ে আল্লাহর রহমত চাওয়ার দোয়া", "repeat": 1, "ar": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ", "pron": "ইয়া হাইয়্যু ইয়া কাইয়্যূমু বিরাহমাতিকা আস্তাগীস, আসলিহ লী শা'নী কুল্লাহু ওয়া লা তাকিলনী ইলা নাফসী তারফাতা আইন।", "bn": "হে চিরঞ্জীব! হে সর্বধারক! তোমারই রহমতের অসিলায় আমি ফরিয়াদ করছি—তুমি আমার সকল কাজ সংশোধন করে দাও এবং এক পলকের জন্যও আমাকে আমার নিজের ওপর ছেড়ে দিও না।", "fazilat": "রাসূলুল্লাহ (সা.) হযরত ফাতেমা (রা.)-কে প্রতিদিন সকাল-সন্ধ্যায় এই অসাধারণ দোয়াটি পড়ার অসিয়ত করেছিলেন। (সুনানে নাসাঈ কুবরা: ১০৪০৫, মুস্তাদরাকে হাকিম)"}];
+    const ASMAUL_HUSNA = [[1, "الرَّحْمَنُ", "আর-রাহমান", "পরম করুণাময়", "যাঁর অসীম রহমত দুনিয়ার সকল সৃষ্টি—মুমিন ও অবিশ্বাসী সবার ওপর সমানভাবে বিস্তৃত।"], [2, "الرَّحِيمُ", "আর-রাহীম", "অতি দয়ালু", "যাঁর বিশেষ ও চিরস্থায়ী দয়া আখিরাতে মুমিনদের জন্য সংরক্ষিত।"], [3, "الْمَلِكُ", "আল-মালিক", "সর্বভৌম অধিপতি", "সমগ্র মহাবিশ্বের একমাত্র প্রকৃত বাদশাহ ও নিরঙ্কুশ মালিক।"], [4, "الْقُدُّوسُ", "আল-কুদ্দুস", "মহাপবিত্র", "সকল প্রকার ত্রুটি, অপূর্ণতা ও মানবীয় দুর্বলতা থেকে সম্পূর্ণ পবিত্র।"], [5, "السَّلَامُ", "আস-সালাম", "শান্তিদাতা", "শান্তির একমাত্র উৎস এবং যিনি তাঁর বান্দাদের সকল বিপদ থেকে নিরাপদ রাখেন।"], [6, "الْمُؤْمِنُ", "আল-মু'মিন", "নিরাপত্তাদানকারী", "যিনি অন্তরে ঈমান ও প্রশান্তি দান করেন এবং ভয় থেকে অভয় দেন।"], [7, "الْمُهَيْمِنُ", "আল-মুহাইমিন", "মহাপ্রহরী ও সংরক্ষক", "যিনি প্রতিটি সৃষ্টির সবকিছু পর্যবেক্ষণ করেন ও সযত্নে রক্ষা করেন।"], [8, "الْعَزِيزُ", "আল-আযীয", "মহা পরাক্রমশালী", "যাঁকে কেউ পরাজিত করতে পারে না; সকল সম্মান ও শক্তির একমাত্র মালিক।"], [9, "الْجَبَّارُ", "আল-জাব্বার", "মহাপ্রতাপশালী ও সংশোধনকারী", "যাঁর ইচ্ছা অপ্রতিরোধ্য এবং যিনি ভগ্ন হৃদয় ও অসহায়ের ক্ষত সারিয়ে তোলেন।"], [10, "الْمُتَكَبِّرُ", "আল-মুতাকাব্বির", "সর্বশ্রেষ্ঠ ও মহীয়ান", "সকল বড়ত্ব ও গৌরব কেবল তাঁরই জন্য প্রযোজ্য।"], [11, "الْخَالِقُ", "আল-খালিক", "সৃষ্টিকর্তা", "যিনি শূন্য থেকে কোনো পূর্বনমুনা ছাড়াই সমগ্র সৃষ্টিজগৎ সৃষ্টি করেছেন।"], [12, "الْبَارِئُ", "আল-বারী", "নিখুঁত উদ্ভাবক", "যিনি প্রতিটি সৃষ্টিকে সুষম, নিখুঁত ও ত্রুটিমুক্ত রূপে অস্তিত্ব দান করেন।"], [13, "الْمُصَوِّرُ", "আল-মুসাওয়ির", "আকৃতিদানকারী", "যিনি প্রতিটি প্রাণী ও মানুষকে অনন্য রূপ, সৌন্দর্য ও বৈশিষ্ট্য দান করেন।"], [14, "الْغَفَّارُ", "আল-গাফফার", "পরম ক্ষমাশীল", "যিনি বান্দার বারবার করা গুনাহ গোপন রাখেন এবং তাওবা করলে ক্ষমা করে দেন।"], [15, "الْقَهَّارُ", "আল-কাহহার", "সর্বজয়ী ও মহাপরাক্রান্ত", "যাঁর ক্ষমতার সামনে সমগ্র সৃষ্টিজগৎ বিনীত ও বাধ্য।"], [16, "الْوَهَّابُ", "আল-ওয়াহহাব", "মহাদানশীল", "যিনি কোনো বিনিময় ছাড়াই অগণিত নেয়ামত ও অনুগ্রহ দান করেন।"], [17, "الرَّزَّاقُ", "আর-রাযযাক", "সর্বশ্রেষ্ঠ রিযিকদাতা", "যিনি আকাশ ও জমিনের প্রতিটি প্রাণীর খাদ্য ও জীবিকার ব্যবস্থা করেন।"], [18, "الْفَتَّاحُ", "আল-ফাত্তাহ", "মহাউন্মোচনকারী ও বিজয়দাতা", "যিনি বান্দার জন্য রহমত, রিযিক ও সফলতার বন্ধ দরজা খুলে দেন।"], [19, "الْعَلِيمُ", "আল-আলীম", "সর্বজ্ঞ", "দৃশ্য-অদৃশ্য, অতীত-ভবিষ্যৎ এবং অন্তরের গোপন কথাও যাঁর পূর্ণ জ্ঞানে রয়েছে।"], [20, "الْقَابِضُ", "আল-কাবিদ", "সংকোচনকারী", "যিনি তাঁর প্রজ্ঞা অনুযায়ী রিযিক, প্রাণ বা প্রশস্ততা সংকুচিত করেন।"], [21, "الْبَاسِطُ", "আল-বাসিত", "প্রশস্তকারী", "যিনি যাকে ইচ্ছা রিযিক, রহমত ও হৃদয়ের প্রশস্ততা অবারিত করে দেন।"], [22, "الْخَافِضُ", "আল-খাফিদ", "অবনতকারী", "যিনি অহংকারী ও জালিমদের মর্যাদা অবনত করেন।"], [23, "الرَّافِعُ", "আর-রাফি", "উন্নীতকারী", "যিনি মুমিন, বিনয়ী ও সত্যনিষ্ঠদের মর্যাদা দুনিয়া ও আখিরাতে সমুন্নত করেন।"], [24, "الْمُعِزُّ", "আল-মুইয", "সম্মানদানকারী", "যিনি যাকে ইচ্ছা প্রকৃত সম্মান ও গৌরব দান করেন।"], [25, "الْمُذِلُّ", "আল-মুযিল", "লাঞ্ছনাদানকারী", "যিনি অবাধ্য ও সীমালঙ্ঘনকারীদের অপমানিত করেন।"], [26, "السَّمِيعُ", "আস-সামী", "সর্বশ্রোতা", "যিনি প্রতিটি শব্দ, ফিসফিসানি এবং নীরব দোয়াও স্পষ্টভাবে শোনেন।"], [27, "الْبَصِيرُ", "আল-বাসীর", "সর্বদ্রষ্টা", "অন্ধকার রাতের ক্ষুদ্রতম পিঁপড়ার চলাচলও যাঁর দৃষ্টির অগোচরে নয়।"], [28, "الْحَكَمُ", "আল-হাকাম", "চূড়ান্ত বিচারক", "যাঁর ফয়সালাই সর্বোচ্চ সত্য, ন্যায়সঙ্গত ও অপরিবর্তনীয়।"], [29, "الْعَدْلُ", "আল-আদল", "পরম ন্যায়পরায়ণ", "যিনি কখনো কারো প্রতি বিন্দুমাত্র জুলুম বা অবিচার করেন না।"], [30, "اللَّطِيفُ", "আল-লাতীফ", "অতি সূক্ষ্মদর্শী ও স্নেহশীল", "যিনি অতি সূক্ষ্ম ও অকল্পনীয় উপায়ে বান্দার কল্যাণ সাধন করেন।"], [31, "الْخَبِيرُ", "আল-খাবীর", "সর্ববিষয়ে অবহিত", "প্রতিটি বস্তুর বাহ্যিক ও অভ্যন্তরীণ সূক্ষ্মতম রহস্য যাঁর জানা।"], [32, "الْحَلِيمُ", "আল-হালীম", "পরম সহনশীল", "গুনাহগারদের তাৎক্ষণিক শাস্তি না দিয়ে যিনি তাওবার সুযোগ দেন।"], [33, "الْعَظِيمُ", "আল-আযীম", "মহান ও সুমহান", "যাঁর মর্যাদা ও মহত্ত্ব মানুষের কল্পনার অতীত।"], [34, "الْغَفُورُ", "আল-গাফূর", "অতি ক্ষমাশীল", "যাঁর ক্ষমা বান্দার সকল পাপের চেয়েও বিশাল ও বিস্তৃত।"], [35, "الشَّكُورُ", "আশ-শাকূর", "অত্যন্ত গুণগ্রাহী", "যিনি বান্দার সামান্য সৎকর্মেরও বহুগুণ উত্তম প্রতিদান দান করেন।"], [36, "الْعَلِيُّ", "আল-আলী", "সর্বোচ্চ ও সমুন্নত", "মর্যাদা, ক্ষমতা ও সত্তায় যিনি সবার ও সবকিছুর ঊর্ধ্বে।"], [37, "الْكَبِيرُ", "আল-কাবীর", "সুমহান ও সর্ববৃহৎ", "যাঁর মহত্ত্বের তুলনায় সমগ্র মহাবিশ্ব অতি তুচ্ছ।"], [38, "الْحَفِيظُ", "আল-হাফীয", "মহাসংরক্ষক", "যিনি আসমান-জমিন ও বান্দার প্রতিটি আমল নিখুঁতভাবে সংরক্ষণ করেন।"], [39, "الْمُقِيتُ", "আল-মুকীত", "জীবিকা ও শক্তিদাতা", "যিনি প্রতিটি প্রাণীকে প্রয়োজনীয় পুষ্টি, শক্তি ও তত্ত্বাবধান দান করেন।"], [40, "الْحَسِيبُ", "আল-হাসীব", "হিসাব গ্রহণকারী ও যথেষ্ট", "যিনি প্রতিটি কাজের সূক্ষ্ম হিসাব নেবেন এবং বান্দার জন্য একাই যথেষ্ট।"], [41, "الْجَلِيلُ", "আল-জালীল", "মহিমান্বিত", "সকল পূর্ণতা, সৌন্দর্য ও মহিমার অধিকারী।"], [42, "الْكَرِيمُ", "আল-কারীম", "মহাসম্মানিত ও উদার", "যিনি চাওয়ার আগেই দান করেন এবং উদারভাবে ক্ষমা করেন।"], [43, "الرَّقِيبُ", "আর-রাকীব", "সতর্ক পর্যবেক্ষক", "যিনি এক মুহূর্তের জন্যও সৃষ্টি থেকে অমনোযোগী হন না।"], [44, "الْمُجِيبُ", "আল-মুজীব", "দোয়া কবুলকারী", "যিনি বান্দার ডাকে সাড়া দেন এবং অসহায়ের ফরিয়াদ পূরণ করেন।"], [45, "الْوَاسِعُ", "আল-ওয়াসি", "সর্বব্যাপী ও অসীম", "যাঁর রহমত, জ্ঞান ও প্রাচুর্যের কোনো সীমা নেই।"], [46, "الْحَكِيمُ", "আল-হাকীম", "মহাপ্রজ্ঞাময়", "যাঁর প্রতিটি সৃষ্টি, আদেশ ও সিদ্ধান্ত গভীর প্রজ্ঞায় পরিপূর্ণ।"], [47, "الْوَدُودُ", "আল-ওয়াদূদ", "পরম ভালোবাসাময়", "যিনি তাঁর নেককার বান্দাদের গভীরভাবে ভালোবাসেন এবং বান্দাদের ভালোবাসার একমাত্র যোগ্য।"], [48, "الْمَجِيدُ", "আল-মাজীদ", "সর্বোচ্চ গৌরবের অধিকারী", "যাঁর মর্যাদা, প্রশংসা ও দানশীলতা অতুলনীয়।"], [49, "الْبَاعِثُ", "আল-বাইস", "পুনরুত্থানকারী", "যিনি কিয়ামতের দিন সকল মৃতকে বিচারের জন্য জীবিত করবেন।"], [50, "الشَّهِيدُ", "আশ-শাহীদ", "সর্ববিষয়ে সাক্ষী", "প্রতিটি ঘটনা ও কাজের প্রত্যক্ষ ও অকাট্য সাক্ষী।"], [51, "الْحَقُّ", "আল-হাক্ক", "চিরন্তন সত্য", "যাঁর অস্তিত্ব, বাণী ও ওয়াদা সম্পূর্ণ সত্য ও অবিনশ্বর।"], [52, "الْوَكِيلُ", "আল-ওয়াকীল", "সর্বোত্তম কর্মবিধায়ক", "যাঁর ওপর ভরসা করলে তিনি বান্দার সকল দায়িত্ব সর্বোত্তমভাবে সম্পন্ন করেন।"], [53, "الْقَوِيُّ", "আল-কাওয়ী", "অসীম শক্তিধর", "যাঁর শক্তির কোনো ক্ষয় বা ক্লান্তি নেই।"], [54, "الْمَتِينُ", "আল-মাতীন", "সুদৃঢ় ও অটল", "যাঁর ক্ষমতা ও স্থায়িত্ব চিরঅটুট।"], [55, "الْوَلِيُّ", "আল-ওয়ালী", "অভিভাবক ও পরম বন্ধু", "যিনি মুমিনদের সাহায্যকারী, পথপ্রদর্শক ও প্রকৃত অভিভাবক।"], [56, "الْحَمِيدُ", "আল-হামীদ", "সর্বপ্রশংসিত", "সব অবস্থায় ও সব সৃষ্টির প্রশংসার একমাত্র প্রকৃত অধিকারী।"], [57, "الْمُحْصِي", "আল-মুহসী", "সর্বকিছুর হিসাবরক্ষক", "মহাবিশ্বের প্রতিটি অণু-পরমাণু ও মুহূর্ত যাঁর গণনায় রয়েছে।"], [58, "الْمُبْدِئُ", "আল-মুবদী", "প্রথম সূচনাকারী", "যিনি কোনো উপাদান ছাড়াই প্রথমবার সবকিছুর সূচনা করেন।"], [59, "الْمُعِيدُ", "আল-মুঈদ", "পুনঃসৃষ্টিকারী", "যিনি ধ্বংসের পর পুনরায় সবকিছুকে অস্তিত্বে ফিরিয়ে আনেন।"], [60, "الْمُحْيِي", "আল-মুহয়ী", "জীবনদানকারী", "যিনি প্রাণহীন বস্তুতে প্রাণের সঞ্চার করেন এবং মৃত হৃদয়ে ঈমান জাগান।"], [61, "الْمُمِيتُ", "আল-মুমীত", "মৃত্যুদানকারী", "নির্ধারিত সময়ে যিনি প্রতিটি প্রাণীর মৃত্যু ঘটান।"], [62, "الْحَيُّ", "আল-হাইয়্যু", "চিরঞ্জীব", "যাঁর জীবনের কোনো শুরু নেই এবং কখনো শেষও নেই।"], [63, "الْقَيُّومُ", "আল-কাইয়্যূম", "চিরস্থায়ী ও সর্বধারক", "যিনি স্বয়ংসম্পূর্ণ এবং সমগ্র মহাবিশ্ব যাঁর মাধ্যমেই টিকে আছে।"], [64, "الْوَاجِدُ", "আল-ওয়াজিদ", "সর্বসম্পদের অধিকারী", "যাঁর কোনো কিছুর অভাব নেই; সবকিছুই তাঁর কাছে বিদ্যমান।"], [65, "الْمَاجِدُ", "আল-মাজিদ", "মহাগৌরবময়", "অতুলনীয় সম্মান, মহত্ত্ব ও উদারতার অধিকারী।"], [66, "الْوَاحِدُ", "আল-ওয়াহিদ", "এক ও অদ্বিতীয়", "যাঁর সত্তা, গুণাবলি ও ইবাদতে কোনো শরীক নেই।"], [67, "الْأَحَدُ", "আল-আহাদ", "একক ও অনন্য", "যিনি অবিভাজ্য একক, যাঁর সমতুল্য কিছুই নেই।"], [68, "الصَّمَدُ", "আস-সামাদ", "সর্বাপেক্ষা অমুখাপেক্ষী", "সকল সৃষ্টি যাঁর মুখাপেক্ষী, কিন্তু তিনি কারো মুখাপেক্ষী নন।"], [69, "الْقَادِرُ", "আল-কাদির", "সর্বশক্তিমান", "যিনি যা ইচ্ছা তাই করার পূর্ণ ক্ষমতা রাখেন।"], [70, "الْمُقْتَدِرُ", "আল-মুকতাদির", "সর্বোচ্চ ক্ষমতাবান", "যাঁর কুদরত প্রতিটি বস্তু ও ঘটনার ওপর পূর্ণরূপে কার্যকর।"], [71, "الْمُقَدِّمُ", "আল-মুকাদ্দিম", "অগ্রগামীকারী", "যিনি যাকে ইচ্ছা মর্যাদা বা সময়ের দিক থেকে এগিয়ে দেন।"], [72, "الْمُؤَخِّرُ", "আল-মুআখখির", "পশ্চাদ্গামীকারী", "যিনি তাঁর প্রজ্ঞায় কোনো বিষয় বা ব্যক্তিকে পিছিয়ে দেন।"], [73, "الْأَوَّلُ", "আল-আউয়াল", "সর্বপ্রথম ও অনাদি", "যাঁর পূর্বে আর কিছুই ছিল না।"], [74, "الْآخِرُ", "আল-আখির", "সর্বশেষ ও অনন্ত", "সবকিছু ধ্বংস হয়ে যাওয়ার পরও যিনি চিরকাল বিদ্যমান থাকবেন।"], [75, "الظَّاهِرُ", "আয-যাহির", "সুস্পষ্ট ও প্রকাশ্য", "সৃষ্টির নিদর্শনসমূহের মাধ্যমে যাঁর অস্তিত্ব ও মহিমা সুস্পষ্ট।"], [76, "الْبَاطِنُ", "আল-বাতিন", "অদৃশ্য ও অন্তর্যামী", "দুনিয়ার চর্মচক্ষুর অগোচরে থেকেও যিনি বান্দার অতি নিকটে।"], [77, "الْوَالِي", "আল-ওয়ালি", "একমাত্র শাসক ও পরিচালক", "যিনি এককভাবে সমগ্র মহাবিশ্ব পরিচালনা ও নিয়ন্ত্রণ করেন।"], [78, "الْمُتَعَالِي", "আল-মুতাআলী", "অতি সুউচ্চ ও মহান", "সৃষ্টির সকল গুণ ও কল্পনার অনেক ঊর্ধ্বে যিনি।"], [79, "الْبَرُّ", "আল-বার", "পরম অনুগ্রহশীল", "যিনি বান্দাদের প্রতি সদা কল্যাণকামী, দয়ালু ও ওয়াদা পূরণকারী।"], [80, "التَّوَّابُ", "আত-তাওয়াব", "অধিক তাওবা কবুলকারী", "যিনি বান্দাকে বারবার তাওবার তাওফীক দেন এবং তা সাদরে কবুল করেন।"], [81, "الْمُنْتَقِمُ", "আল-মুনতাকিম", "ন্যায়সঙ্গত প্রতিশোধ গ্রহণকারী", "যিনি অবাধ্য ও জালিমদের উপযুক্ত শাস্তি প্রদান করেন।"], [82, "الْعَفُوُّ", "আল-আফুউ", "মহা মার্জনাকারী", "যিনি বান্দার গুনাহ শুধু ক্ষমা নয়, আমলনামা থেকে সম্পূর্ণ মুছে দেন।"], [83, "الرَّؤُوفُ", "আর-রাঊফ", "অতি স্নেহপরায়ণ", "যাঁর কোমলতা ও মমতা বান্দাদের কষ্ট লাঘব করে।"], [84, "مَالِكُ الْمُلْكِ", "মালিকুল মুলক", "সর্বভৌমত্বের মালিক", "যিনি যাকে ইচ্ছা রাজত্ব দেন এবং যার থেকে ইচ্ছা কেড়ে নেন।"], [85, "ذُو الْجَلَالِ وَالْإِكْرَامِ", "যুল জালালি ওয়াল ইকরাম", "মহিমা ও সম্মানের অধিকারী", "অসীম মহিমা, মর্যাদা ও অনুগ্রহের একচ্ছত্র অধিপতি।"], [86, "الْمُقْسِطُ", "আল-মুকসিত", "ন্যায়বিচার প্রতিষ্ঠাকারী", "যিনি মজলুমের হক আদায় করেন এবং চূড়ান্ত ইনসাফ কায়েম করেন।"], [87, "الْجَامِعُ", "আল-জামি", "একত্রিতকারী", "যিনি কিয়ামতের দিন সমগ্র মানবজাতিকে এক ময়দানে সমবেত করবেন।"], [88, "الْغَنِيُّ", "আল-গানী", "অভাবমুক্ত ও মহাধনী", "যিনি সম্পূর্ণ স্বয়ংসম্পূর্ণ; কারো ইবাদত বা সাহায্যের মুখাপেক্ষী নন।"], [89, "الْمُغْنِي", "আল-মুগনী", "অভাবমুক্তকারী", "যিনি তাঁর বান্দাদের প্রাচুর্য ও হৃদয়ের তুষ্টি দান করেন।"], [90, "الْمَانِعُ", "আল-মানি", "প্রতিরোধকারী", "যিনি বান্দাদের বিপদ ও ক্ষতি থেকে রক্ষা করেন এবং যা অকল্যাণকর তা রুখে দেন।"], [91, "الضَّارُّ", "আদ-দার", "ক্ষতির ক্ষমতাধর", "তাঁর অনুমতি ছাড়া কেউ কারো বিন্দুমাত্র ক্ষতি করতে পারে না।"], [92, "النَّافِعُ", "আন-নাফি", "কল্যাণদানকারী", "সকল উপকার, বরকত ও কল্যাণের একমাত্র প্রকৃত উৎস।"], [93, "النُّورُ", "আন-নূর", "মহাজ্যোতি", "আসমান-জমিনের আলো এবং যিনি মুমিনের অন্তরকে হিদায়াতের আলোয় আলোকিত করেন।"], [94, "الْهَادِي", "আল-হাদী", "সঠিক পথপ্রদর্শক", "যিনি সৃষ্টিকে জীবনধারণের ও মানুষকে সিরাতুল মুস্তাকীমের পথ দেখান।"], [95, "الْبَدِيعُ", "আল-বাদী", "অনুপম স্রষ্টা", "যিনি কোনো পূর্ব-নমুনা ছাড়াই অপূর্ব ও বিস্ময়কর সৃষ্টি রচনা করেন।"], [96, "الْبَاقِي", "আল-বাকী", "চিরস্থায়ী", "সবকিছু বিলীন হয়ে গেলেও যাঁর অস্তিত্ব চিরঅবিনশ্বর।"], [97, "الْوَارِثُ", "আল-ওয়ারিস", "চূড়ান্ত উত্তরাধিকারী", "সব সৃষ্টির অবসানের পর সবকিছুর একমাত্র চিরস্থায়ী মালিক।"], [98, "الرَّشِيدُ", "আর-রাশীদ", "সত্যপথের দিশারী", "যাঁর প্রতিটি পরিকল্পনা নির্ভুল এবং যিনি বান্দাদের কল্যাণের পথে চালিত করেন।"], [99, "الصَّبُورُ", "আস-সাবূর", "মহাধৈর্যশীল", "যিনি পাপীদের শাস্তি দিতে তাড়াহুড়ো করেন না, বরং সংশোধনের অবকাশ দেন।"]];
+    let currentDuaCategory = 'সব';
+    let duaTapCounts = {};
+
+    function renderDuaCategories() {
+      const bar = document.getElementById('duaCategoryBar');
+      if (!bar) return;
+      const cats = ['সব', ...Array.from(new Set(ADHKAR_DUAS.map(d => d.cat)))];
+      bar.innerHTML = cats.map(c => `
+        <button onclick="setDuaCategory('${c}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${currentDuaCategory === c ? 'bg-emerald-700 text-white shadow' : 'bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500'}">${c}</button>
+      `).join('');
+    }
+
+    function setDuaCategory(cat) {
+      currentDuaCategory = cat;
+      renderDuaCategories();
+      renderDuasList();
+    }
+
+    function tapDuaCounter(idx, target) {
+      const cur = duaTapCounts[idx] || 0;
+      duaTapCounts[idx] = cur >= target ? 0 : cur + 1;
+      const el = document.getElementById('duaCnt-' + idx);
+      if (el) {
+        el.textContent = duaTapCounts[idx] >= target
+          ? `✅ সম্পন্ন (${toBanglaDigits(target)}/${toBanglaDigits(target)})`
+          : `📿 ${toBanglaDigits(duaTapCounts[idx])} / ${toBanglaDigits(target)} বার`;
+      }
+      if (navigator.vibrate) navigator.vibrate(15);
+    }
+
+    function copyDuaItem(idx) {
+      const d = ADHKAR_DUAS[idx];
+      if (!d) return;
+      const txt = `${d.title}\n\n${d.ar}\n\nউচ্চারণ: ${d.pron}\nঅর্থ: ${d.bn}\nফযিলত: ${d.fazilat}\n— Quran Alo`;
+      navigator.clipboard.writeText(txt);
+      showAppToast('📋 দোয়াটি কপি করা হয়েছে!');
+    }
+
+    function sendDuaToCard(idx) {
+      const d = ADHKAR_DUAS[idx];
+      if (!d) return;
+      sendToCard(d.ar, d.bn, `${d.title} • ${d.cat}`);
+    }
+
+    function renderDuasList() {
+      const wrap = document.getElementById('duasGrid');
+      if (!wrap) return;
+      const q = (document.getElementById('duaSearchInput')?.value || '').trim().toLowerCase();
+      wrap.innerHTML = '';
+
+      const items = ADHKAR_DUAS.map((d, idx) => ({ ...d, idx })).filter(d => {
+        const matchCat = currentDuaCategory === 'সব' || d.cat === currentDuaCategory;
+        const matchQ = !q || d.title.toLowerCase().includes(q) || d.bn.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q) || d.pron.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (items.length === 0) {
+        wrap.innerHTML = '<div class="text-center py-8 text-sm text-slate-500">কোনো দোয়া পাওয়া যায়নি।</div>';
+        return;
+      }
+
+      items.forEach(d => {
+        const cur = duaTapCounts[d.idx] || 0;
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-3';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-base sm:text-lg text-emerald-900 dark:text-emerald-300">${d.title}</h3>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">${d.cat}</span>
+          </div>
+          <p class="arabic-text text-2xl sm:text-3xl text-right text-emerald-950 dark:text-emerald-100 bg-emerald-50/50 dark:bg-slate-800/50 p-4 rounded-xl">${d.ar}</p>
+          <p class="text-xs sm:text-sm text-amber-800 dark:text-amber-300"><strong>উচ্চারণ:</strong> ${d.pron}</p>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"><strong>অর্থ:</strong> ${d.bn}</p>
+          <div class="bg-amber-50/70 dark:bg-slate-800/70 border-l-4 border-amber-500 p-3 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <strong class="text-amber-800 dark:text-amber-400">ফযিলত ও রেফারেন্স:</strong> ${d.fazilat}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-100 dark:border-slate-800">
+            <button id="duaCnt-${d.idx}" onclick="tapDuaCounter(${d.idx}, ${d.repeat})" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition">
+              ${cur >= d.repeat ? `✅ সম্পন্ন (${toBanglaDigits(d.repeat)}/${toBanglaDigits(d.repeat)})` : `📿 ${toBanglaDigits(cur)} / ${toBanglaDigits(d.repeat)} বার`}
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="sendDuaToCard(${d.idx})" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">🎨 কার্ড বানান</button>
+              <button onclick="copyDuaItem(${d.idx})" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">📋 কপি</button>
+            </div>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function copyAsmaItem(num) {
+      const a = ASMAUL_HUSNA.find(x => x[0] === num);
+      if (!a) return;
+      navigator.clipboard.writeText(`${a[1]}\n${a[2]} — ${a[3]}\n${a[4]}\n— আসমাউল হুসনা (${toBanglaDigits(a[0])}/৯৯) • Quran Alo`);
+      showAppToast(`📋 "${a[2]}" কপি করা হয়েছে!`);
+    }
+
+    function sendAsmaToCard(num) {
+      const a = ASMAUL_HUSNA.find(x => x[0] === num);
+      if (!a) return;
+      sendToCard(a[1], `${a[2]} (${a[3]}) — ${a[4]}`, `আসমাউল হুসনা • ${toBanglaDigits(a[0])}/৯৯`);
+    }
+
+    function renderAsmaGrid() {
+      const grid = document.getElementById('asmaGrid');
+      if (!grid) return;
+      const q = (document.getElementById('asmaSearchInput')?.value || '').trim().toLowerCase();
+      grid.innerHTML = '';
+
+      const items = ASMAUL_HUSNA.filter(a => {
+        if (!q) return true;
+        return a[1].includes(q) || a[2].toLowerCase().includes(q) || a[3].toLowerCase().includes(q) || a[4].toLowerCase().includes(q) || String(a[0]) === q || toBanglaDigits(a[0]) === q;
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-sm text-slate-500">কোনো নাম পাওয়া যায়নি।</div>';
+        return;
+      }
+
+      items.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 transition shadow-sm flex flex-col justify-between gap-3';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">${toBanglaDigits(a[0])}</span>
+              <span class="arabic-text text-3xl text-emerald-900 dark:text-amber-200 leading-snug text-right">${a[1]}</span>
+            </div>
+            <h3 class="font-bold text-base text-emerald-900 dark:text-emerald-300">${a[2]}</h3>
+            <p class="text-xs font-semibold text-amber-700 dark:text-amber-400 mt-0.5">${a[3]}</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${a[4]}</p>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2.5 border-t border-emerald-100 dark:border-slate-800">
+            <button onclick="sendAsmaToCard(${a[0]})" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">🎨 কার্ড শেয়ার</button>
+            <button onclick="copyAsmaItem(${a[0]})" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">📋 কপি</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // Progress Backup & Restore (1-Click JSON Export / Import)
+    // =========================================================================
+    const BACKUP_KEYS = [
+      'quranAloCompletedPdfs_v1',
+      'quranAloFavPdfs_v1',
+      'quranAloPersonalNotes_v1',
+      'quranAloPdfProgress_v1',
+      'quranAloLastReadPdf_v1',
+      'quranAloStreak_v1',
+      'quranAloTasbihTotal',
+      'quranAloQari_v1',
+      'quranAloAudioSpeed_v1',
+      'quranAloDistrict',
+      'quranAloDark'
+    ];
+
+    function openBackupModal() {
+      const grid = document.getElementById('backupStatsGrid');
+      const completed = getCompletedPdfs().length;
+      const favs = getFavoritePdfs().length;
+      const notesCount = Object.keys(getPersonalNotesMap()).length;
+      const totalTasbih = parseInt(localStorage.getItem('quranAloTasbihTotal') || '0', 10);
+      let streak = 0;
+      try { streak = (JSON.parse(localStorage.getItem('quranAloStreak_v1') || '{}').count) || 0; } catch (e) {}
+
+      if (grid) {
+        grid.innerHTML = `
+          <div class="bg-emerald-50 dark:bg-slate-800 p-3 rounded-xl border border-emerald-100 dark:border-slate-700">
+            <div class="text-slate-500 dark:text-slate-400">সম্পন্ন সূরা</div>
+            <div class="font-bold text-base text-emerald-800 dark:text-emerald-300 mt-0.5">${toBanglaDigits(completed)} / ১১৪</div>
+          </div>
+          <div class="bg-orange-50 dark:bg-slate-800 p-3 rounded-xl border border-orange-100 dark:border-slate-700">
+            <div class="text-slate-500 dark:text-slate-400">পড়ার স্ট্রিক</div>
+            <div class="font-bold text-base text-orange-700 dark:text-orange-300 mt-0.5">🔥 ${toBanglaDigits(streak)} দিন</div>
+          </div>
+          <div class="bg-rose-50 dark:bg-slate-800 p-3 rounded-xl border border-rose-100 dark:border-slate-700">
+            <div class="text-slate-500 dark:text-slate-400">প্রিয় ও ব্যক্তিগত নোট</div>
+            <div class="font-bold text-base text-rose-700 dark:text-rose-300 mt-0.5">❤️ ${toBanglaDigits(favs)} • ✍️ ${toBanglaDigits(notesCount)}</div>
+          </div>
+          <div class="bg-amber-50 dark:bg-slate-800 p-3 rounded-xl border border-amber-100 dark:border-slate-700">
+            <div class="text-slate-500 dark:text-slate-400">মোট তাসবীহ</div>
+            <div class="font-bold text-base text-amber-800 dark:text-amber-300 mt-0.5">📿 ${toBanglaDigits(totalTasbih)}</div>
+          </div>
+        `;
+      }
+      document.getElementById('backupRestoreModal').classList.remove('hidden');
+    }
+
+    function closeBackupModal() {
+      document.getElementById('backupRestoreModal').classList.add('hidden');
+    }
+
+    function exportQuranAloBackup() {
+      const payload = {
+        app: 'Quran Alo',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data: {}
+      };
+      BACKUP_KEYS.forEach(k => {
+        const v = localStorage.getItem(k);
+        if (v !== null) payload.data[k] = v;
+      });
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `quran-alo-backup-${getLocalDateKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showAppToast('✅ ব্যাকআপ ফাইল ডাউনলোড হয়েছে!');
+    }
+
+    function importQuranAloBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || parsed.app !== 'Quran Alo' || typeof parsed.data !== 'object') {
+            throw new Error('Invalid format');
+          }
+          BACKUP_KEYS.forEach(k => {
+            if (typeof parsed.data[k] === 'string') {
+              localStorage.setItem(k, parsed.data[k]);
+            }
+          });
+
+          // Refresh live UI state immediately
+          tasbihTotal = parseInt(localStorage.getItem('quranAloTasbihTotal') || '0', 10);
+          document.getElementById('tasbihTotal').textContent = tasbihTotal;
+          currentQariKey = localStorage.getItem('quranAloQari_v1') || 'afs';
+          currentAudioSpeed = parseFloat(localStorage.getItem('quranAloAudioSpeed_v1') || '1') || 1;
+          syncQariSelectors();
+          const spdSel = document.getElementById('audioSpeedSelect');
+          if (spdSel) spdSel.value = String(currentAudioSpeed);
+          renderReadingStreakUI();
+          renderProgressAndContinueUI();
+          renderHomePdfGrid();
+          initPrayerDistricts();
+          openBackupModal();
+          showAppToast('✅ আপনার সব প্রোগ্রেস সফলভাবে রিস্টোর হয়েছে!');
+        } catch (err) {
+          showAppToast('❌ ফাইলটি সঠিক Quran Alo ব্যাকআপ নয়।');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
     // Init
     if (localStorage.getItem('quranAloDark') === '1') toggleDarkMode();
     syncQariSelectors();
+    const spdSel = document.getElementById('audioSpeedSelect');
+    if (spdSel) spdSel.value = String(currentAudioSpeed);
+    renderReadingStreakUI();
     renderDailyAyah();
     renderSurahList();
     renderProgressAndContinueUI();
     renderHomePdfGrid();
     renderTopics();
+    renderDuaCategories();
+    renderDuasList();
+    renderAsmaGrid();
     initPrayerDistricts();
     loadRandomCardAyah();
 
