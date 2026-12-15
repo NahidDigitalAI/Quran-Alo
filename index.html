@@ -146,7 +146,77 @@
           <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">আজকের নামায • <span id="miniDistrict">রাজশাহী</span></span>
           <p class="text-sm sm:text-base font-medium mt-0.5" id="miniPrayerStatus">ফজর ০৫:১১ • যোহর ১১:৫৯ • আসর ০৩:৩৯ • মাগরিব ০৫:১৬ • এশা ০৬:৩৫</p>
         </div>
-        <button onclick="switchTab('prayer')" class="bg-white/15 hover:bg-white/25 text-xs sm:text-sm px-3.5 py-1.5 rounded-lg backdrop-blur">জেলা পরিবর্তন করুন →</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleJummahCardManual()" id="jummahToggleBtn" class="bg-amber-500/25 hover:bg-amber-500/35 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg backdrop-blur transition">🕌 জুমার আমল</button>
+          <button onclick="switchTab('prayer')" class="bg-white/15 hover:bg-white/25 text-xs sm:text-sm px-3.5 py-1.5 rounded-lg backdrop-blur">জেলা পরিবর্তন →</button>
+        </div>
+      </div>
+
+      <!-- Jummah Special Mode Card (Auto-active Thursday Maghrib -> Friday Asr, or manual toggle) -->
+      <div id="jummahSpecialCard" class="hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white rounded-3xl p-5 sm:p-6 shadow-lg border-2 border-amber-400/60 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-emerald-700/70 pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full shadow">✨ জুমার বিশেষ আমল</span>
+              <span id="jummahAutoBadge" class="text-[11px] text-amber-200 bg-white/10 px-2.5 py-0.5 rounded-full">বৃহস্পতিবার মাগরিব – শুক্রবার আসর</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">জুমাবার মুবারক! সপ্তাহের শ্রেষ্ঠ দিনের বিশেষ ইবাদত</h2>
+            <p class="text-xs sm:text-sm text-emerald-200 mt-0.5">সূরা আল-কাহাফ পাঠ, অধিক দরূদ শরীফ ও জুমার সুন্নাহসমূহ আদায় করুন</p>
+          </div>
+          <button onclick="toggleJummahCardManual(false)" class="text-emerald-200 hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg text-xs font-semibold">লুকান ✕</button>
+        </div>
+
+        <!-- 1-Click Surah Al-Kahf Actions -->
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-amber-300/30 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs text-amber-300 font-bold">📖 ১৮নং সূরা • ১১০ আয়াত • মাক্কী</div>
+            <h3 class="text-base sm:text-lg font-bold">সূরা আল-কাহাফ (গুহা)</h3>
+            <p class="text-xs text-emerald-100 mt-0.5">জুমার দিনে সূরা কাহাফ পাঠে এক জুমা থেকে অপর জুমা পর্যন্ত নূর আলোকিত থাকে</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="playSurahAudio(18, 'আল-কাহফ')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow transition">▶ তিলাওয়াত শুনুন</button>
+            <button onclick="openPdfReaderModal(18)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow transition">📄 PDF নোট</button>
+            <button onclick="switchTab('surahs'); openSurahDetail(18);" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">📜 শানে নুযুল</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-4">
+          <!-- Durood Sharif Counter -->
+          <div class="bg-emerald-950/80 rounded-2xl p-4 sm:p-5 border border-emerald-700/80 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-amber-300">🕊️ জুমার বিশেষ দরূদ শরীফ কাউন্টার</span>
+                <div class="flex gap-1 text-[11px]">
+                  <button onclick="setDuroodTarget(10)" class="px-2 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 font-bold">১০</button>
+                  <button onclick="setDuroodTarget(100)" class="px-2 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 font-bold">১০০</button>
+                  <button onclick="setDuroodTarget(1000)" class="px-2 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 font-bold">১০০০</button>
+                </div>
+              </div>
+              <p class="arabic-text text-xl sm:text-2xl text-center text-amber-200 my-2.5">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</p>
+              <p class="text-[11px] text-emerald-200 text-center">হে আল্লাহ! মুহাম্মাদ (সা.) ও তাঁর পরিবারবর্গের ওপর রহমত বর্ষণ করুন।</p>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-2 border-t border-emerald-800">
+              <div class="text-xs space-y-0.5">
+                <div>বর্তমান চক্র: <strong id="duroodCycleText" class="text-amber-300 text-sm">০ / ১০০</strong></div>
+                <div class="text-emerald-300">মোট দরূদ পাঠ: <strong id="duroodTotalText" class="text-white">০</strong> বার</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="resetDuroodCycle()" class="px-2.5 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-xs text-emerald-200" title="রিসেট">↺</button>
+                <button onclick="incrementDurood()" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">+১ দরূদ পাঠ</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jummah Sunnah Checklist -->
+          <div class="bg-emerald-950/80 rounded-2xl p-4 sm:p-5 border border-emerald-700/80 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-amber-300">✅ জুমার সুন্নাহ চেকলিস্ট</span>
+              <span id="jummahChecklistProgress" class="text-xs font-bold text-emerald-200 bg-emerald-800/80 px-2.5 py-0.5 rounded-full">০ / ৬ সম্পন্ন</span>
+            </div>
+            <div id="jummahChecklistContainer" class="space-y-2 text-xs sm:text-sm"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Daily Ayah Card -->
@@ -240,7 +310,10 @@
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="text-[11px] text-slate-500 dark:text-slate-400">রিডারের নিচে <strong>"✓ পড়া শেষ"</strong> বাটনে মার্ক করুন</p>
-              <button onclick="openBackupModal()" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline">💾 ব্যাকআপ / রিস্টোর</button>
+              <div class="flex items-center gap-2.5">
+                <button onclick="openInsightsCardModal()" class="text-[11px] font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 px-2.5 py-1 rounded-lg shadow-sm transition">📊 আমল কার্ড</button>
+                <button onclick="openBackupModal()" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline">💾 ব্যাকআপ</button>
+              </div>
             </div>
           </div>
 
@@ -682,6 +755,40 @@
 
       <!-- Search Results Body -->
       <div id="globalSearchResults" class="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Activity Insights Summary Card Modal -->
+  <div id="activityInsightsModal" onclick="if(event.target===this) closeInsightsCardModal()" class="hidden fixed inset-0 z-[82] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-emerald-200 dark:border-slate-700 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-bold text-lg text-emerald-900 dark:text-emerald-300">📊 ব্যক্তিগত আমল ও তিলাওয়াত সারাংশ</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">আপনার কুরআন অধ্যয়ন ও জিকিরের ইনফোগ্রাফিক কার্ড</p>
+        </div>
+        <button onclick="closeInsightsCardModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-lg font-bold">✕</button>
+      </div>
+
+      <!-- Card Theme Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">কার্ড থিম:</span>
+        <div class="flex gap-1.5">
+          <button onclick="setInsightsTheme('emerald')" class="px-3 py-1 rounded-lg bg-emerald-800 text-white text-xs font-semibold">ইসলামিক গ্রিন</button>
+          <button onclick="setInsightsTheme('midnight')" class="px-3 py-1 rounded-lg bg-slate-900 text-amber-300 text-xs font-semibold">মিডনাইট গোল্ড</button>
+          <button onclick="setInsightsTheme('teal')" class="px-3 py-1 rounded-lg bg-teal-800 text-white text-xs font-semibold">রয়েল টিল</button>
+        </div>
+      </div>
+
+      <!-- Canvas Preview -->
+      <div class="flex justify-center">
+        <canvas id="insightsCanvas" width="1080" height="1080" class="w-full max-w-sm rounded-2xl shadow-xl border border-amber-400/50"></canvas>
+      </div>
+
+      <!-- Download & Share Actions -->
+      <div class="flex flex-wrap gap-2.5 pt-1">
+        <button onclick="downloadInsightsCard()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm shadow transition">⬇ PNG ডাউনলোড</button>
+        <button onclick="shareInsightsCard()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm shadow transition">📤 শেয়ার করুন</button>
+      </div>
     </div>
   </div>
 
@@ -1152,7 +1259,9 @@
       return `${String(nh).padStart(2, '0')}:${String(nm).padStart(2, '0')}`;
     }
 
+    let latestPrayerTimes = { Fajr: "05:06", Sunrise: "06:26", Dhuhr: "11:52", Asr: "15:35", Maghrib: "17:11", Isha: "18:31" };
     function renderPrayerUI(timesObj) {
+      latestPrayerTimes = timesObj;
       const list = [
         ["ফজর", format12HourBn(timesObj.Fajr)],
         ["সূর্যোদয়", format12HourBn(timesObj.Sunrise)],
@@ -1172,6 +1281,7 @@
       // হোমপেজের মিনি নামায বার আপডেট
       document.getElementById('miniPrayerStatus').textContent =
         `ফজর ${list[0][1].replace(' AM','')} • যোহর ${list[2][1].replace(' AM','').replace(' PM','')} • আসর ${list[3][1].replace(' PM','')} • মাগরিব ${list[4][1].replace(' PM','')} • এশা ${list[5][1].replace(' PM','')}`;
+      if (typeof evaluateJummahSpecialMode === 'function') evaluateJummahSpecialMode();
     }
 
     function initPrayerDistricts() {
@@ -3024,6 +3134,8 @@
       'quranAloLastReadPdf_v1',
       'quranAloStreak_v1',
       'quranAloTasbihTotal',
+      'quranAloDuroodTotal_v1',
+      'quranAloJummahChecks_v1',
       'quranAloQari_v1',
       'quranAloAudioSpeed_v1',
       'quranAloDistrict',
@@ -3116,6 +3228,8 @@
           renderProgressAndContinueUI();
           renderHomePdfGrid();
           initPrayerDistricts();
+    evaluateJummahSpecialMode();
+    setInterval(evaluateJummahSpecialMode, 60000);
           openBackupModal();
           showAppToast('✅ আপনার সব প্রোগ্রেস সফলভাবে রিস্টোর হয়েছে!');
         } catch (err) {
@@ -3387,6 +3501,319 @@
         }
       }
     });
+
+    // =========================================================================
+    // Jummah Special Mode (Thursday Maghrib -> Friday Asr) + Durood Counter + Checklist
+    // =========================================================================
+    const JUMMAH_SUNNAHS = [
+      "গোসল করা ও পরিষ্কার-পরিচ্ছন্ন হওয়া",
+      "উত্তম পোশাক পরা ও সুগন্ধি (আতর) ব্যবহার করা",
+      "সূরা আল-কাহাফ তিলাওয়াত বা PDF নোট অধ্যয়ন করা",
+      "অধিক পরিমাণে দরূদ শরীফ পাঠ করা",
+      "আগেভাগে মসজিদে যাওয়া ও মনোযোগ দিয়ে খুতবা শোনা",
+      "আসর থেকে মাগরিবের মাঝে দোয়া কবুলের মুহূর্তে দোয়া করা"
+    ];
+
+    let jummahManualOverride = null; // null = auto schedule, true = force open, false = force hide
+    let duroodCycleCount = 0;
+    let duroodCycleTarget = 100;
+    let duroodTotalCount = parseInt(localStorage.getItem('quranAloDuroodTotal_v1') || '0', 10);
+
+    function parseTime24ToMinutes(tStr, fallbackMin) {
+      if (!tStr) return fallbackMin;
+      const clean = String(tStr).split(' ')[0];
+      const parts = clean.split(':').map(Number);
+      if (parts.length < 2 || isNaN(parts[0]) || isNaN(parts[1])) return fallbackMin;
+      return parts[0] * 60 + parts[1];
+    }
+
+    function isCurrentlyJummahWindow(now = new Date()) {
+      const day = now.getDay(); // 4 = Thursday, 5 = Friday
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const maghribMin = parseTime24ToMinutes(latestPrayerTimes.Maghrib, 17 * 60 + 15);
+      const asrMin = parseTime24ToMinutes(latestPrayerTimes.Asr, 15 * 60 + 40);
+
+      if (day === 4 && nowMin >= maghribMin) return true;
+      if (day === 5 && nowMin <= asrMin) return true;
+      return false;
+    }
+
+    function getJummahWeekKey(now = new Date()) {
+      // Unique key for the upcoming/current Friday so checklist resets weekly
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffToFri = (5 - d.getDay() + 7) % 7;
+      d.setDate(d.getDate() + diffToFri);
+      return getLocalDateKey(d);
+    }
+
+    function getJummahCheckedIndices() {
+      try {
+        const stored = JSON.parse(localStorage.getItem('quranAloJummahChecks_v1') || '{}');
+        const wk = getJummahWeekKey();
+        return Array.isArray(stored[wk]) ? stored[wk] : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function toggleJummahSunnahItem(idx) {
+      const wk = getJummahWeekKey();
+      let stored = {};
+      try { stored = JSON.parse(localStorage.getItem('quranAloJummahChecks_v1') || '{}'); } catch (e) {}
+      let arr = Array.isArray(stored[wk]) ? stored[wk] : [];
+      if (arr.includes(idx)) arr = arr.filter(x => x !== idx);
+      else arr.push(idx);
+      stored[wk] = arr;
+      localStorage.setItem('quranAloJummahChecks_v1', JSON.stringify(stored));
+      renderJummahChecklist();
+    }
+
+    function renderJummahChecklist() {
+      const wrap = document.getElementById('jummahChecklistContainer');
+      const prog = document.getElementById('jummahChecklistProgress');
+      if (!wrap) return;
+      const checked = getJummahCheckedIndices();
+      if (prog) prog.textContent = `${toBanglaDigits(checked.length)} / ${toBanglaDigits(JUMMAH_SUNNAHS.length)} সম্পন্ন`;
+
+      wrap.innerHTML = JUMMAH_SUNNAHS.map((text, idx) => {
+        const isDone = checked.includes(idx);
+        return `
+          <label onclick="toggleJummahSunnahItem(${idx})" class="cursor-pointer flex items-center gap-2.5 p-2 rounded-xl transition ${isDone ? 'bg-emerald-800/70 text-amber-200 line-through' : 'bg-white/5 hover:bg-white/10 text-emerald-50'}">
+            <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ${isDone ? 'bg-amber-400 text-slate-950' : 'border border-emerald-500 text-transparent'}">✓</span>
+            <span>${text}</span>
+          </label>`;
+      }).join('');
+    }
+
+    function updateDuroodUI() {
+      const cyc = document.getElementById('duroodCycleText');
+      const tot = document.getElementById('duroodTotalText');
+      if (cyc) cyc.textContent = `${toBanglaDigits(duroodCycleCount)} / ${toBanglaDigits(duroodCycleTarget)}`;
+      if (tot) tot.textContent = toBanglaDigits(duroodTotalCount);
+    }
+
+    function setDuroodTarget(t) {
+      duroodCycleTarget = t;
+      updateDuroodUI();
+    }
+
+    function incrementDurood() {
+      duroodCycleCount++;
+      duroodTotalCount++;
+      if (duroodCycleCount > duroodCycleTarget) duroodCycleCount = 1;
+      localStorage.setItem('quranAloDuroodTotal_v1', String(duroodTotalCount));
+      updateDuroodUI();
+      if (navigator.vibrate) navigator.vibrate(20);
+    }
+
+    function resetDuroodCycle() {
+      duroodCycleCount = 0;
+      updateDuroodUI();
+    }
+
+    function evaluateJummahSpecialMode() {
+      const card = document.getElementById('jummahSpecialCard');
+      const badge = document.getElementById('jummahAutoBadge');
+      if (!card) return;
+      const inWindow = isCurrentlyJummahWindow();
+      const shouldShow = jummahManualOverride !== null ? jummahManualOverride : inWindow;
+      card.classList.toggle('hidden', !shouldShow);
+      if (badge) {
+        badge.textContent = inWindow
+          ? '🟢 এখন জুমার বিশেষ সময় চলছে'
+          : 'বৃহস্পতিবার মাগরিব – শুক্রবার আসর';
+      }
+      if (shouldShow) {
+        updateDuroodUI();
+        renderJummahChecklist();
+      }
+    }
+
+    function toggleJummahCardManual(forceState) {
+      const card = document.getElementById('jummahSpecialCard');
+      if (!card) return;
+      const isCurrentlyHidden = card.classList.contains('hidden');
+      jummahManualOverride = typeof forceState === 'boolean' ? forceState : isCurrentlyHidden;
+      evaluateJummahSpecialMode();
+    }
+
+    // =========================================================================
+    // Personal Activity & Tilawat Insights Card (Canvas PNG Generator)
+    // =========================================================================
+    let insightsTheme = 'emerald';
+
+    function openInsightsCardModal() {
+      document.getElementById('activityInsightsModal').classList.remove('hidden');
+      drawInsightsSummaryCard();
+    }
+
+    function closeInsightsCardModal() {
+      document.getElementById('activityInsightsModal').classList.add('hidden');
+    }
+
+    function setInsightsTheme(theme) {
+      insightsTheme = theme;
+      drawInsightsSummaryCard();
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawInsightsSummaryCard() {
+      const canvas = document.getElementById('insightsCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      // Gather live user stats
+      const completedCount = getCompletedPdfs().length;
+      const completedPct = Math.round((completedCount / 114) * 100);
+      const favCount = getFavoritePdfs().length;
+      const notesCount = Object.keys(getPersonalNotesMap()).length;
+      const tasbihAll = parseInt(localStorage.getItem('quranAloTasbihTotal') || '0', 10);
+      const duroodAll = parseInt(localStorage.getItem('quranAloDuroodTotal_v1') || '0', 10);
+      const jummahDone = getJummahCheckedIndices().length;
+
+      const today = getLocalDateKey();
+      const yestDate = new Date();
+      yestDate.setDate(yestDate.getDate() - 1);
+      const yesterday = getLocalDateKey(yestDate);
+      let streakData = { count: 0, lastDate: '' };
+      try { streakData = JSON.parse(localStorage.getItem('quranAloStreak_v1') || '{"count":0,"lastDate":""}'); } catch (e) {}
+      const activeStreak = (streakData.lastDate === today || streakData.lastDate === yesterday) ? (streakData.count || 0) : 0;
+
+      // Background Gradient
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+      if (insightsTheme === 'midnight') {
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(1, '#020617');
+      } else if (insightsTheme === 'teal') {
+        grad.addColorStop(0, '#115e59');
+        grad.addColorStop(1, '#042f2e');
+      } else {
+        grad.addColorStop(0, '#065f46');
+        grad.addColorStop(1, '#022c22');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      // Decorative Gold Border
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(42, 42, 996, 996);
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(60, 60, 960, 960);
+
+      // Header
+      ctx.fillStyle = '#fcd34d';
+      ctx.font = 'bold 30px "Noto Sans Bengali", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ ব্যক্তিগত আমল ও কুরআন অধ্যয়ন সারাংশ', 540, 130);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 48px "Noto Sans Bengali", sans-serif';
+      ctx.fillText('কুরআন আলো (Quran Alo)', 540, 195);
+
+      const bnDateStr = new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.font = '24px "Noto Sans Bengali", sans-serif';
+      ctx.fillText(bnDateStr, 540, 240);
+
+      // Stat Boxes (2 columns x 3 rows)
+      const stats = [
+        { icon: '🔥', label: 'দৈনিক পড়ার স্ট্রিক', val: `টানা ${toBanglaDigits(activeStreak)} দিন`, sub: 'নিয়মিত কুরআন অধ্যয়ন' },
+        { icon: '📖', label: 'সম্পন্ন সূরা নোট', val: `${toBanglaDigits(completedCount)} / ১১৪ (${toBanglaDigits(completedPct)}%)`, sub: 'তাফসীর ও নোট অগ্রগতি' },
+        { icon: '❤️', label: 'প্রিয় সূরা তালিকা', val: `${toBanglaDigits(favCount)}টি সূরা`, sub: 'বুকমার্ক করা সূরা' },
+        { icon: '✍️', label: 'ব্যক্তিগত নোট', val: `${toBanglaDigits(notesCount)}টি নোট`, sub: 'নিজস্ব উপলব্ধি ও শিক্ষা' },
+        { icon: '📿', label: 'মোট তাসবীহ জিকির', val: `${toBanglaDigits(tasbihAll)} বার`, sub: 'ডিজিটাল তাসবীহ কাউন্টার' },
+        { icon: '🕊️', label: 'দরূদ ও জুমার সুন্নাহ', val: `${toBanglaDigits(duroodAll)} দরূদ • ${toBanglaDigits(jummahDone)}/৬ সুন্নাহ`, sub: 'সাপ্তাহিক বিশেষ আমল' }
+      ];
+
+      const startX = 95;
+      const startY = 285;
+      const boxW = 430;
+      const boxH = 165;
+      const gapX = 30;
+      const gapY = 26;
+
+      stats.forEach((st, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const bx = startX + col * (boxW + gapX);
+        const by = startY + row * (boxH + gapY);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        drawRoundedRect(ctx, bx, by, boxW, boxH, 22);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 24px "Noto Sans Bengali", sans-serif';
+        ctx.fillText(`${st.icon} ${st.label}`, bx + 26, by + 48);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 34px "Noto Sans Bengali", sans-serif';
+        ctx.fillText(st.val, bx + 26, by + 102, boxW - 52);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.font = '20px "Noto Sans Bengali", sans-serif';
+        ctx.fillText(st.sub, bx + 26, by + 140);
+      });
+
+      // Footer Ayah & Branding
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = 'bold 34px Amiri, serif';
+      ctx.fillText('فَاسْتَبِقُوا الْخَيْرَاتِ', 540, 895);
+
+      ctx.fillStyle = '#d1fae5';
+      ctx.font = '24px "Noto Sans Bengali", sans-serif';
+      ctx.fillText('“অতএব তোমরা সৎকর্মে প্রতিযোগিতা করো” — সূরা আল-বাকারা • আয়াত ১৪৮', 540, 940);
+
+      ctx.fillStyle = '#d4af37';
+      ctx.font = 'bold 24px "Noto Sans Bengali", sans-serif';
+      ctx.fillText('nahiddigitalai.github.io/Quran-Alo', 540, 992);
+    }
+
+    function downloadInsightsCard() {
+      const canvas = document.getElementById('insightsCanvas');
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.download = `quran-alo-activity-${getLocalDateKey()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showAppToast('⬇ আমল সারাংশ কার্ড ডাউনলোড হয়েছে!');
+    }
+
+    function shareInsightsCard() {
+      const canvas = document.getElementById('insightsCanvas');
+      if (!canvas) return;
+      canvas.toBlob(async (blob) => {
+        const file = new File([blob], 'quran-alo-activity.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Quran Alo — আমার কুরআন অধ্যয়ন ও আমল সারাংশ',
+              text: 'Quran Alo অ্যাপে আমার কুরআন অধ্যয়ন ও জিকিরের অগ্রগতি!'
+            });
+            return;
+          } catch (e) {}
+        }
+        downloadInsightsCard();
+      });
+    }
 
     // Init
     if (localStorage.getItem('quranAloDark') === '1') toggleDarkMode();
