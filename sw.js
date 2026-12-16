@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'quran-alo-static-v24';
-const API_CACHE = 'quran-alo-api-v1';
+const STATIC_CACHE = 'quran-alo-static-v32';
+const API_CACHE = 'quran-alo-api-v2';
 const PDF_CACHE = 'quran-alo-offline-pdfs-v1';
 
 const APP_SHELL = [
@@ -14,9 +14,25 @@ const APP_SHELL = [
   './icons/apple-touch-icon.png'
 ];
 
+const EXTERNAL_PRECACHE = [
+  'https://cdn.tailwindcss.com',
+  'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap'
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(STATIC_CACHE).then(async (cache) => {
+      await cache.addAll(APP_SHELL);
+      await Promise.allSettled(
+        EXTERNAL_PRECACHE.map((extUrl) =>
+          fetch(extUrl, { mode: 'cors' })
+            .then((res) => {
+              if (res && res.ok) return cache.put(extUrl, res);
+            })
+            .catch(() => {})
+        )
+      );
+    })
   );
   self.skipWaiting();
 });
@@ -41,7 +57,7 @@ self.addEventListener('fetch', (event) => {
   if (
     request.method !== 'GET' ||
     request.headers.has('range') ||
-    url.hostname.includes('mp3quran.net') ||
+    url.hostname.includes('mp3quran.net')
   ) {
     return;
   }
@@ -52,26 +68,30 @@ self.addEventListener('fetch', (event) => {
       caches.open(PDF_CACHE).then((cache) =>
         cache.match(request).then((cachedPdf) => {
           if (cachedPdf) return cachedPdf;
-          return fetch(request);
+          return fetch(request).catch(() => new Response('', { status: 503, statusText: 'Offline PDF' }));
         })
       )
     );
     return;
   }
 
+  // Navigation requests: Network-First with guaranteed offline index.html fallback
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(STATIC_CACHE).then((cache) => cache.put('./index.html', clone));
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(STATIC_CACHE).then((cache) => cache.put('./index.html', clone));
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
     );
     return;
   }
 
+  // Quran & Prayer API responses: Network-First with cached fallback
   if (url.hostname.includes('api.alquran.cloud') || url.hostname.includes('api.aladhan.com')) {
     event.respondWith(
       fetch(request)
@@ -82,16 +102,25 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(() =>
+          caches.match(request).then(
+            (cached) =>
+              cached ||
+              new Response(JSON.stringify({ code: 503, offline: true, data: null }), {
+                headers: { 'Content-Type': 'application/json' }
+              })
+          )
+        )
     );
     return;
   }
 
+  // Fonts, Tailwind CDN, Icons & App Assets: Stale-While-Revalidate + resilient fallback
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       const networkFetch = fetch(request)
         .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
+          if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
             const clone = networkResponse.clone();
             caches.open(STATIC_CACHE).then((cache) => cache.put(request, clone));
           }
