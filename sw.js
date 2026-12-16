@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'quran-alo-static-v32';
+const STATIC_CACHE = 'quran-alo-static-v33';
 const API_CACHE = 'quran-alo-api-v2';
 const PDF_CACHE = 'quran-alo-offline-pdfs-v1';
 
