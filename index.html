@@ -227,28 +227,6 @@
         padding-bottom: 5.5rem !important;
       }
     }
-      button:focus-visible,
-    a:focus-visible,
-    select:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible {
-      outline: 2.5px solid #f59e0b !important;
-      outline-offset: 2px !important;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-    /* Slim micro-pill audio bar polish on mobile */
-    @media (max-width: 639px) {
-      #audioBar {
-        padding-top: 0.45rem !important;
-        padding-bottom: 0.45rem !important;
-      }
-    }
   </style>
   <!-- PDF.js for Tiled Ultra-HD Long-Page Infographic Reader -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -266,6 +244,75 @@
       100% { background-position: -200% 0; }
     }
   </style>
+
+<style id="quran-alo-modern-redesign">
+/* Quran Alo — Modern Islamic visual layer. Functional markup and scripts intentionally untouched. */
+:root{--qa-emerald:#08765b;--qa-deep:#064e3b;--qa-mint:#e9f7f0;--qa-gold:#c99a3b;--qa-ink:#172b25;--qa-line:#dcebe3;--qa-card:#fff;--qa-shadow:0 8px 28px rgba(8,78,59,.07)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:#f4f8f5!important;color:var(--qa-ink)!important;font-family:Inter,"Noto Sans Bengali",system-ui,-apple-system,sans-serif;letter-spacing:.005em}
+body.dark{background:#071b16!important;color:#e5f4ed!important}
+header.sticky{background:linear-gradient(115deg,#064e3b 0%,#08765b 58%,#0b8063 100%)!important;box-shadow:0 5px 24px rgba(4,54,40,.2)!important;border-bottom:1px solid rgba(255,255,255,.12)}
+header.sticky>div{max-width:1200px!important;min-height:68px}
+header h1{letter-spacing:-.025em}
+header button{border-radius:13px!important;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+header button:hover{transform:translateY(-1px)}
+header button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(201,154,59,.55)!important;outline-offset:2px}
+nav.hidden.md\:block{background:#064e3b!important;border-color:rgba(255,255,255,.12)!important}
+main{max-width:1200px!important;padding-top:28px!important;padding-bottom:112px!important}
+main section{scroll-margin-top:90px}
+main section.space-y-5>*,main section.space-y-6>*{margin-top:1.15rem}
+main [class*="rounded-3xl"],main [class*="rounded-2xl"]{border-radius:22px!important}
+main [class*="shadow-sm"],main [class*="shadow-md"]{box-shadow:var(--qa-shadow)!important}
+main [class*="bg-white"]{border-color:var(--qa-line)}
+main [class*="bg-gradient-to-r"]{box-shadow:0 12px 30px rgba(6,78,59,.12)!important}
+main [class*="border-emerald-"],main [class*="border-slate-"]{border-color:var(--qa-line)}
+main button,main a[class*="rounded"]{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+main button:hover{filter:brightness(1.025)}
+main button:active{transform:scale(.985)}
+main input,main select,main textarea{border-radius:13px!important;border-color:#cbded3!important;background:#fff}
+main input:focus,main select:focus,main textarea:focus{border-color:var(--qa-emerald)!important;box-shadow:0 0 0 3px rgba(8,118,91,.12)!important;outline:0}
+main h2,main h3{letter-spacing:-.018em}
+main [class*="text-emerald-900"]{color:#075b45}
+main [class*="bg-emerald-50"]{background:#edf8f2!important}
+main [class*="bg-emerald-100"]{background:#e1f2e9!important}
+main [class*="bg-emerald-900"]{background:#075b45!important}
+main [class*="text-amber-"]{color:#b8872e}
+main [class*="bg-amber-500"]{background:#d5a548!important}
+main [class*="hover:bg-emerald-"]:hover{background:#08765b!important}
+/* Consistent surfaces for the many existing feature panels. */
+main .bg-white,main .dark\:bg-slate-900{border:1px solid var(--qa-line);box-shadow:var(--qa-shadow)}
+main table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px}
+main th{background:#edf7f1;color:#075b45}
+main td,main th{border-color:#e1ece5!important}
+/* Desktop secondary navigation */
+nav.hidden.md\:block button{border-radius:12px!important}
+/* Mobile app navigation */
+nav.md\:hidden.fixed{background:rgba(255,255,255,.94)!important;border-top:1px solid #dcebe3!important;box-shadow:0 -8px 28px rgba(6,78,59,.10)!important;backdrop-filter:blur(18px)!important;padding-bottom:env(safe-area-inset-bottom)}
+nav.md\:hidden.fixed>div{height:68px!important;max-width:620px;margin:auto}
+nav.md\:hidden.fixed button{font-size:10px!important;font-weight:650;gap:4px!important;color:#71847b;transition:all .18s ease}
+nav.md\:hidden.fixed button span:first-child{font-size:20px!important}
+nav.md\:hidden.fixed button.mob-nav-active{color:#08765b!important}
+nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0 2px 4px rgba(8,118,91,.2));transform:translateY(-2px)}
+#scrollProgressTrack{height:3px!important;background:transparent!important;z-index:100}
+#scrollProgressBar{background:linear-gradient(90deg,#d5a548,#0c9b70)!important}
+/* Dialogs, drawers and overlays */
+[id$="Modal"],.fixed.inset-0{backdrop-filter:blur(7px)}
+[id$="Modal"]>div,[role="dialog"]{border-radius:24px!important}
+/* Arabic readability */
+[lang="ar"],.arabic-text,.quran-arabic{line-height:2.15}
+/* Dark theme retains emerald identity with softer contrast. */
+.dark body,body.dark{background:#071b16!important;color:#e4f2eb!important}
+.dark main [class*="bg-white"],body.dark main .bg-white{background:#102820!important;border-color:#24483a!important;color:#e4f2eb}
+.dark main [class*="text-slate-800"],body.dark main [class*="text-slate-800"]{color:#e4f2eb!important}
+.dark main [class*="bg-emerald-50"],body.dark main [class*="bg-emerald-50"]{background:#123529!important}
+.dark nav.md\:hidden.fixed,body.dark nav.md\:hidden.fixed{background:rgba(9,31,24,.95)!important;border-color:#24483a!important}
+.dark nav.md\:hidden.fixed button,body.dark nav.md\:hidden.fixed button{color:#a9c2b5}
+.dark main input,.dark main select,.dark main textarea,body.dark main input,body.dark main select,body.dark main textarea{background:#102820!important;color:#e4f2eb!important;border-color:#315747!important}
+@media(min-width:768px){main{padding-left:28px!important;padding-right:28px!important}main section.space-y-5>*,main section.space-y-6>*{margin-top:1.35rem}}
+@media(max-width:640px){main{padding:17px 13px 104px!important}header.sticky>div{min-height:62px;padding-top:9px!important;padding-bottom:9px!important}main [class*="rounded-3xl"]{border-radius:19px!important}main [class*="p-6"]{padding:1rem!important}main [class*="p-5"]{padding:1rem!important}main [class*="gap-5"]{gap:.85rem!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
 </head>
 <body class="bg-emerald-50/40 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
   <!-- Top Reading & Page Scroll Progress Bar -->
@@ -297,8 +344,7 @@
         <button onclick="adjustFont(1)" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs font-bold" title="লেখা বড়/স্বাভাবিক করুন">A+</button>
         <button onclick="openBackupModal()" class="hidden sm:inline-flex bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm" title="ব্যাকআপ ও রিস্টোর">💾</button>
         <button onclick="toggleDarkMode()" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm" id="darkModeBtn" title="ডার্ক মোড">🌙</button>
-        <button type="button" id="readabilitySheetBtn" onclick="openReadabilitySheet()" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-amber-300/30 text-amber-200" title="রিডিং সেটিংস: ফন্ট, লাইন-স্পেসিং, ডার্ক ও সহজ পাঠ">👓 পাঠ</button>
-        <button type="button" id="elderlyModeBtn" onclick="toggleElderlyReadabilityMode()" class="hidden sm:inline-flex bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-amber-300/30 text-amber-200" title="বয়স্কদের জন্য বড় লেখা, বাড়তি লাইন-স্পেসিং ও স্পষ্ট কনট্রাস্ট">সহজ পাঠ</button>
+        <button type="button" id="elderlyModeBtn" onclick="toggleElderlyReadabilityMode()" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-amber-300/30 text-amber-200" title="বয়স্কদের জন্য বড় লেখা, বাড়তি লাইন-স্পেসিং ও স্পষ্ট কনট্রাস্ট">👓 সহজ পাঠ</button>
       </div>
     </div>
 
@@ -339,24 +385,36 @@
 
     <!-- HOME SECTION -->
     <section id="tab-home" class="space-y-5">
-      <!-- Clean English Header Strip + Bangla Calendar & Live Device Clock -->
-      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-950 text-white rounded-3xl p-4 sm:p-5 shadow-sm border border-emerald-700/60 flex flex-wrap items-center justify-between gap-4">
-        <div class="space-y-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-300/30">Quran Alo • Offline Companion</span>
-            <span id="homeDayDateBadge" class="text-xs font-bold text-amber-200"></span>
+      <!-- Unified Home Hero: Date, Bangla Calendar, Device Clock & Prayer Times -->
+      <div class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white rounded-[1.75rem] p-4 sm:p-7 shadow-lg border border-emerald-600/50">
+        <div class="space-y-2.5 min-w-0">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/30 shrink-0">ق • QURAN ALO</span>
+            <div class="bg-white/10 border border-amber-300/30 rounded-xl px-3 py-1.5 text-right shrink-0">
+              <div id="homeDeviceClockText" class="text-xs sm:text-base font-extrabold text-amber-300 tabular-nums whitespace-nowrap"></div>
+            </div>
           </div>
-          <h2 class="text-lg sm:text-xl font-bold tracking-tight">Quran Alo — Daily Quran, Salah &amp; Reflection</h2>
-          <p id="homeBanglaCalendarText" class="text-xs sm:text-sm text-emerald-200"></p>
+          <div id="homeDayDateBadge" class="text-xs sm:text-sm font-bold text-amber-200 leading-snug"></div>
+          <h2 class="text-lg sm:text-2xl font-bold tracking-tight leading-snug max-w-full">কুরআনের আলোয় প্রতিদিনের পথচলা</h2>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm leading-snug">
+            <p id="homeBanglaCalendarText" class="text-emerald-100"></p>
+            <span class="text-emerald-300/80">•</span>
+            <p class="text-emerald-200">তিলাওয়াত • ইলম • আমল</p>
+          </div>
         </div>
-        <div class="bg-white/10 border border-amber-300/30 rounded-2xl px-4 py-2.5 text-right shrink-0">
-          <div class="text-[11px] uppercase tracking-wider text-amber-200 font-semibold">Device Clock</div>
-          <div id="homeDeviceClockText" class="text-base sm:text-lg font-extrabold text-amber-300 tabular-nums"></div>
+        <div class="mt-4 pt-3 border-t border-white/15">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-amber-300 font-bold">🕌 Prayer Times · <span id="miniDistrict">রাজশাহী</span></span>
+            <button onclick="switchTab('prayer')" class="bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] sm:text-xs font-bold px-3 py-1.5 rounded-lg">নামায ও আমল →</button>
+          </div>
+          <div id="miniPrayerStatus" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-sm font-semibold">
+            <span class="rounded-lg bg-white/10 px-2 py-2">ফজর ০৫:১১</span><span class="rounded-lg bg-white/10 px-2 py-2">যোহর ১১:৫৯</span><span class="rounded-lg bg-white/10 px-2 py-2">আসর ০৩:৩৯</span><span class="rounded-lg bg-white/10 px-2 py-2">মাগরিব ০৫:১৬</span><span class="rounded-lg bg-white/10 px-2 py-2">এশা ০৬:৩৫</span>
+          </div>
         </div>
       </div>
 
       <!-- Compact App Install Promo Banner (Auto-hides when opened as installed app) -->
-      <div id="homeInstallBanner" class="bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 rounded-2xl px-3.5 py-2.5 shadow-sm flex items-center justify-between gap-2.5">
+      <div id="homeInstallBanner" class="bg-amber-50 dark:bg-amber-950/35 text-slate-900 dark:text-amber-100 rounded-2xl px-3.5 py-2.5 border border-amber-200 dark:border-amber-800/60 shadow-sm flex items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
           <img src="icons/icon-192.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-9 h-9 rounded-xl shadow-sm border border-emerald-900/20 shrink-0" />
           <div class="hidden w-9 h-9 rounded-xl bg-emerald-900 text-amber-300 font-bold text-sm flex items-center justify-center shrink-0">ق</div>
@@ -366,105 +424,12 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="triggerAppInstall()" class="bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm transition whitespace-nowrap">📲 Install</button>
+          <button onclick="triggerAppInstall()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm transition whitespace-nowrap">📲 Install</button>
           <button onclick="dismissInstallBanner()" class="text-slate-900/70 hover:text-slate-950 px-1.5 py-0.5 text-lg leading-none font-bold" title="Close">×</button>
         </div>
       </div>
 
-      <!-- Mini Prayer & Jummah Bar -->
-      <div class="bg-gradient-to-r from-emerald-800 via-emerald-900 to-teal-900 text-white rounded-2xl p-4 shadow flex flex-wrap items-center justify-between gap-3">
-        <div class="space-y-0.5">
-          <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Prayer Times • <span id="miniDistrict">রাজশাহী</span></span>
-          <p class="text-sm sm:text-base font-medium" id="miniPrayerStatus">ফজর ০৫:১১ • যোহর ১১:৫৯ • আসর ০৩:৩৯ • মাগরিব ০৫:১৬ • এশা ০৬:৩৫</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="toggleJummahCardManual()" id="jummahToggleBtn" class="bg-amber-500/25 hover:bg-amber-500/35 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg backdrop-blur transition">🕌 জুমার আমল</button>
-          <button onclick="switchTab('prayer')" class="bg-white/15 hover:bg-white/25 text-xs sm:text-sm px-3.5 py-1.5 rounded-lg backdrop-blur">নামায ও আমল →</button>
-        </div>
-      </div>
-
-      <!-- Jummah Special Mode Card (Auto-active Thursday Maghrib -> Friday Asr, or manual toggle) -->
-      <div id="jummahSpecialCard" class="hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white rounded-3xl p-5 sm:p-6 shadow-lg border-2 border-amber-400 ring-2 ring-amber-400/30 space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-emerald-700/70 pb-4">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full shadow">✨ জুমার বিশেষ আমল</span>
-              <span id="jummahAutoBadge" class="text-[11px] text-amber-200 bg-white/10 px-2.5 py-0.5 rounded-full">বৃহস্পতিবার মাগরিব – শুক্রবার আসর</span>
-            </div>
-            <h2 class="text-lg sm:text-xl font-bold text-white">জুমাবার মুবারক! সপ্তাহের শ্রেষ্ঠ দিনের বিশেষ ইবাদত</h2>
-            <p class="text-xs sm:text-sm text-emerald-200 mt-0.5">সূরা আল-কাহাফ পাঠ, অধিক দরূদ শরীফ ও জুমার সুন্নাহসমূহ আদায় করুন</p>
-          </div>
-          <button onclick="toggleJummahCardManual(false)" class="text-emerald-200 hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg text-xs font-semibold">লুকান ✕</button>
-        </div>
-
-        <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-amber-300/30 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-xs text-amber-300 font-bold">📖 ১৮নং সূরা • ১১০ আয়াত • মাক্কী</div>
-            <h3 class="text-base sm:text-lg font-bold">সূরা আল-কাহাফ (গুহা)</h3>
-            <p class="text-xs text-emerald-100 mt-0.5">জুমার দিনে সূরা কাহাফ পাঠে এক জুমা থেকে অপর জুমা পর্যন্ত নূর আলোকিত থাকে</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="playSurahAudio(18, 'আল-কাহফ')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow transition">▶ তিলাওয়াত শুনুন</button>
-            <button onclick="openPdfReaderModal(18)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow transition">📄 PDF নোট</button>
-            <button onclick="switchTab('surahs'); openSurahDetail(18);" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">📜 শানে নুযুল</button>
-          </div>
-        </div>
-
-        <div class="grid lg:grid-cols-2 gap-4">
-          <div class="bg-emerald-950/80 rounded-2xl p-4 sm:p-5 border border-emerald-700/80 flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-amber-300">🕊️ জুমার বিশেষ দরূদ শরীফ কাউন্টার</span>
-                <div class="flex gap-1 text-[11px]">
-                  <button onclick="setDuroodTarget(10)" class="px-2 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 font-bold">১০</button>
-                  <button onclick="setDuroodTarget(100)" class="px-2 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 font-bold">১০০</button>
-                  <button onclick="setDuroodTarget(1000)" class="px-2 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 font-bold">১০০০</button>
-                </div>
-              </div>
-              <p class="arabic-text text-xl sm:text-2xl text-center text-amber-200 my-2.5">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</p>
-              <p class="text-[11px] text-emerald-200 text-center">হে আল্লাহ! মুহাম্মাদ (সা.) ও তাঁর পরিবারবর্গের ওপর রহমত বর্ষণ করুন।</p>
-            </div>
-
-            <div class="flex items-center justify-between gap-3 pt-2 border-t border-emerald-800">
-              <div class="text-xs space-y-0.5">
-                <div>বর্তমান চক্র: <strong id="duroodCycleText" class="text-amber-300 text-sm">০ / ১০০</strong></div>
-                <div class="text-emerald-300">মোট দরূদ পাঠ: <strong id="duroodTotalText" class="text-white">০</strong> বার</div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button onclick="resetDuroodCycle()" class="px-2.5 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-xs text-emerald-200" title="রিসেট">↺</button>
-                <button onclick="incrementDurood()" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">+১ দরূদ পাঠ</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-emerald-950/80 rounded-2xl p-4 sm:p-5 border border-emerald-700/80 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-amber-300">✅ জুমার সুন্নাহ চেকলিস্ট</span>
-              <span id="jummahChecklistProgress" class="text-xs font-bold text-emerald-200 bg-emerald-800/80 px-2.5 py-0.5 rounded-full">০ / ৬ সম্পন্ন</span>
-            </div>
-            <div id="jummahChecklistContainer" class="space-y-2 text-xs sm:text-sm"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Daily Ayah Card (New random Ayah on every reload) -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-emerald-100 dark:border-slate-800 p-5 sm:p-6">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <span class="inline-flex items-center gap-1.5 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-xs font-semibold px-3 py-1 rounded-full">✨ Random Ayah • প্রতি রিলোডে নতুন</span>
-          <span id="dailyAyahRef" class="text-xs font-medium text-amber-700 dark:text-amber-400"></span>
-        </div>
-        <p id="dailyAyahArabic" class="arabic-text text-2xl sm:text-3xl text-center text-emerald-950 dark:text-emerald-100 my-3.5"></p>
-        <p id="dailyAyahBangla" class="text-base sm:text-lg text-center font-medium text-slate-700 dark:text-slate-200 max-w-3xl mx-auto"></p>
-        <div class="mt-4 bg-emerald-50/70 dark:bg-slate-800/70 border-l-4 border-emerald-600 p-3.5 rounded-r-xl text-sm text-slate-700 dark:text-slate-300">
-          <strong class="text-emerald-800 dark:text-emerald-400">সংক্ষিপ্ত শিক্ষা:</strong>
-          <span id="dailyAyahLesson"></span>
-        </div>
-        <div class="mt-4 flex flex-wrap justify-center gap-2.5">
-          <button onclick="nextDailyAyah()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm px-4 py-2 rounded-xl font-medium">পরবর্তী আয়াত</button>
-          <button onclick="openDailyInCardStudio()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm px-4 py-2 rounded-xl font-semibold">আয়াত কার্ড তৈরি করুন</button>
-          <button onclick="copyDailyAyah()" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm px-4 py-2 rounded-xl font-medium">কপি করুন</button>
-        </div>
-      </div>
+      <!-- Prayer times are integrated into the home date card above. -->
 
       <!-- Mobile Priority Quick Strip -->
       <div class="md:hidden space-y-2">
@@ -481,8 +446,12 @@
         </div>
       </div>
 
-      <!-- Priority Core Grid (Desktop/Tablet; mobile uses the compact Essential Shortcuts strip above) -->
-      <div class="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      <!-- Priority Core Grid (Most Needed Options Close at Hand) -->
+      <div class="flex items-center justify-between gap-2 px-1 pt-1">
+        <h2 class="text-base sm:text-lg font-extrabold text-emerald-950 dark:text-emerald-200">⚡ দ্রুত প্রবেশ</h2>
+        <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">জনপ্রিয় ফিচার</span>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
         <div onclick="switchTab('surahs')" class="home-quick-card cursor-pointer bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 shadow-sm">
           <div class="text-2xl mb-1.5">📖</div>
           <h3 class="font-bold text-base">১১৪টি সূরা ও শানে নুযুল</h3>
@@ -510,13 +479,19 @@
         </div>
       </div>
 
-      <!-- Clean Collapsible Extra Modules (Keeps Home uncluttered while all options remain 1-tap away) -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-4 shadow-sm space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-300">✨ More Study &amp; Utility Options</span>
-          <button type="button" id="toggleMoreHomeOptionsBtn" onclick="toggleMoreHomeOptions()" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-slate-700 text-xs font-bold">আরও অপশন দেখুন ▼</button>
+      <!-- All Features: visible immediately whenever Home tab is opened -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 dark:border-slate-700 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-emerald-950 dark:text-emerald-200">⚡ সব ফিচার এক ট্যাপে</h2>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1">হোমে এলেই সব সুবিধা দেখা যাবে — পছন্দের ফিচারে ট্যাপ করুন</p>
+          </div>
+          <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200">ALL FEATURES</span>
         </div>
-        <div id="moreHomeOptionsGrid" class="hidden grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+        <div id="moreHomeOptionsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 pt-1">
+          <div onclick="switchTab('tasbih')" class="cursor-pointer p-3.5 rounded-xl bg-emerald-50/50 dark:bg-slate-800/60 border border-emerald-100 dark:border-slate-700 hover:border-emerald-500 transition">
+            <div class="font-bold text-xs sm:text-sm">📿 ডিজিটাল তাসবীহ</div>
+          </div>
           <div onclick="switchTab('topics')" class="cursor-pointer p-3.5 rounded-xl bg-emerald-50/50 dark:bg-slate-800/60 border border-emerald-100 dark:border-slate-700 hover:border-emerald-500 transition">
             <div class="font-bold text-xs sm:text-sm">🌿 বিষয়ভিত্তিক কুরআন</div>
           </div>
@@ -764,6 +739,97 @@
 
     <!-- PRAYER TIMES SECTION -->
     <section id="tab-prayer" class="hidden space-y-5">
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-950 text-white border border-emerald-700/60 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider font-bold text-amber-300">Salah • Ibadah • Reflection</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-1">নামায ও দৈনিক ইবাদত</h2>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-1">নামাযের সময়, আজকের আমল, জুমার বিশেষ আমল ও কুরআনের আয়াত</p>
+        </div>
+        <button type="button" onclick="toggleJummahCardManual()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-sm font-extrabold shadow">🕌 জুমার আমল দেখুন</button>
+      </div>
+      <!-- Jummah Special Mode Card (Auto-active Thursday Maghrib -> Friday Asr, or manual toggle) -->
+      <div id="jummahSpecialCard" class="hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white rounded-3xl p-5 sm:p-6 shadow-lg border-2 border-amber-400 ring-2 ring-amber-400/30 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-emerald-700/70 pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full shadow">✨ জুমার বিশেষ আমল</span>
+              <span id="jummahAutoBadge" class="text-[11px] text-amber-200 bg-white/10 px-2.5 py-0.5 rounded-full">বৃহস্পতিবার মাগরিব – শুক্রবার আসর</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">জুমাবার মুবারক! সপ্তাহের শ্রেষ্ঠ দিনের বিশেষ ইবাদত</h2>
+            <p class="text-xs sm:text-sm text-emerald-200 mt-0.5">সূরা আল-কাহাফ পাঠ, অধিক দরূদ শরীফ ও জুমার সুন্নাহসমূহ আদায় করুন</p>
+          </div>
+          <button onclick="toggleJummahCardManual(false)" class="text-emerald-200 hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg text-xs font-semibold">লুকান ✕</button>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-amber-300/30 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs text-amber-300 font-bold">📖 ১৮নং সূরা • ১১০ আয়াত • মাক্কী</div>
+            <h3 class="text-base sm:text-lg font-bold">সূরা আল-কাহাফ (গুহা)</h3>
+            <p class="text-xs text-emerald-100 mt-0.5">জুমার দিনে সূরা কাহাফ পাঠে এক জুমা থেকে অপর জুমা পর্যন্ত নূর আলোকিত থাকে</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="playSurahAudio(18, 'আল-কাহফ')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow transition">▶ তিলাওয়াত শুনুন</button>
+            <button onclick="openPdfReaderModal(18)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow transition">📄 PDF নোট</button>
+            <button onclick="switchTab('surahs'); openSurahDetail(18);" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">📜 শানে নুযুল</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-4">
+          <div class="bg-emerald-950/80 rounded-2xl p-4 sm:p-5 border border-emerald-700/80 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-amber-300">🕊️ জুমার বিশেষ দরূদ শরীফ কাউন্টার</span>
+                <div class="flex gap-1 text-[11px]">
+                  <button onclick="setDuroodTarget(10)" class="px-2 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 font-bold">১০</button>
+                  <button onclick="setDuroodTarget(100)" class="px-2 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 font-bold">১০০</button>
+                  <button onclick="setDuroodTarget(1000)" class="px-2 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 font-bold">১০০০</button>
+                </div>
+              </div>
+              <p class="arabic-text text-xl sm:text-2xl text-center text-amber-200 my-2.5">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</p>
+              <p class="text-[11px] text-emerald-200 text-center">হে আল্লাহ! মুহাম্মাদ (সা.) ও তাঁর পরিবারবর্গের ওপর রহমত বর্ষণ করুন।</p>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-2 border-t border-emerald-800">
+              <div class="text-xs space-y-0.5">
+                <div>বর্তমান চক্র: <strong id="duroodCycleText" class="text-amber-300 text-sm">০ / ১০০</strong></div>
+                <div class="text-emerald-300">মোট দরূদ পাঠ: <strong id="duroodTotalText" class="text-white">০</strong> বার</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="resetDuroodCycle()" class="px-2.5 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-xs text-emerald-200" title="রিসেট">↺</button>
+                <button onclick="incrementDurood()" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">+১ দরূদ পাঠ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-emerald-950/80 rounded-2xl p-4 sm:p-5 border border-emerald-700/80 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-amber-300">✅ জুমার সুন্নাহ চেকলিস্ট</span>
+              <span id="jummahChecklistProgress" class="text-xs font-bold text-emerald-200 bg-emerald-800/80 px-2.5 py-0.5 rounded-full">০ / ৬ সম্পন্ন</span>
+            </div>
+            <div id="jummahChecklistContainer" class="space-y-2 text-xs sm:text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Ayah Card (New random Ayah on every reload) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-emerald-100 dark:border-slate-800 p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-xs font-semibold px-3 py-1 rounded-full">✨ Random Ayah • প্রতি রিলোডে নতুন</span>
+          <span id="dailyAyahRef" class="text-xs font-medium text-amber-700 dark:text-amber-400"></span>
+        </div>
+        <p id="dailyAyahArabic" class="arabic-text text-2xl sm:text-3xl text-center text-emerald-950 dark:text-emerald-100 my-3.5"></p>
+        <p id="dailyAyahBangla" class="text-base sm:text-lg text-center font-medium text-slate-700 dark:text-slate-200 max-w-3xl mx-auto"></p>
+        <div class="mt-4 bg-emerald-50/70 dark:bg-slate-800/70 border-l-4 border-emerald-600 p-3.5 rounded-r-xl text-sm text-slate-700 dark:text-slate-300">
+          <strong class="text-emerald-800 dark:text-emerald-400">সংক্ষিপ্ত শিক্ষা:</strong>
+          <span id="dailyAyahLesson"></span>
+        </div>
+        <div class="mt-4 flex flex-wrap justify-center gap-2.5">
+          <button onclick="nextDailyAyah()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm px-4 py-2 rounded-xl font-medium">পরবর্তী আয়াত</button>
+          <button onclick="openDailyInCardStudio()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm px-4 py-2 rounded-xl font-semibold">আয়াত কার্ড তৈরি করুন</button>
+          <button onclick="copyDailyAyah()" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm px-4 py-2 rounded-xl font-medium">কপি করুন</button>
+        </div>
+      </div>
+
       <!-- Merged Today's 1 Simple Amal Card inside Prayer & Ibadah Section -->
       <div class="bg-gradient-to-r from-amber-50 via-emerald-50/70 to-amber-50 dark:from-slate-900 dark:via-emerald-950/40 dark:to-slate-900 rounded-2xl shadow-sm border border-amber-200/80 dark:border-amber-800/40 p-4 sm:p-5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -791,7 +857,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="switchTab('surahs'); openSurahDetail(18, 'shane');" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow">📖 সূরা কাহফ</button>
-          <button type="button" onclick="switchTab('home'); toggleJummahCardManual(true);" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">🕊️ দরূদ ও সুন্নাহ</button>
+          <button type="button" onclick="toggleJummahCardManual(true);" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">🕊️ দরূদ ও সুন্নাহ</button>
         </div>
       </div>
 
@@ -866,10 +932,10 @@
         </select>
 
         <div class="flex flex-wrap justify-center gap-2 text-xs">
-          <button onclick="setTasbihTarget(33)" class="px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-slate-800 font-semibold">৩৩</button>
-          <button onclick="setTasbihTarget(34)" class="px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-slate-800 font-semibold">৩৪</button>
-          <button onclick="setTasbihTarget(100)" class="px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-slate-800 font-semibold">১০০</button>
-          <button onclick="setTasbihTarget(1000)" class="px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-slate-800 font-semibold">১০০০</button>
+          <button type="button" onclick="setTasbihTarget(33)" class="tasbih-target-btn px-3 py-1.5 rounded-lg font-bold">৩৩</button>
+          <button type="button" onclick="setTasbihTarget(34)" class="tasbih-target-btn px-3 py-1.5 rounded-lg font-bold">৩৪</button>
+          <button type="button" onclick="setTasbihTarget(100)" class="tasbih-target-btn px-3 py-1.5 rounded-lg font-bold">১০০</button>
+          <button type="button" onclick="setTasbihTarget(1000)" class="tasbih-target-btn px-3 py-1.5 rounded-lg font-bold">১০০০</button>
           <button type="button" id="tasbihAlertToggleBtn" onclick="toggleTasbihTargetAlert()" class="px-3 py-1.5 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 font-bold">🔔 অ্যালার্ট: চালু</button>
         </div>
 
@@ -1716,6 +1782,50 @@
       ],
       "হায়াত ও আখিরাত": [
         { ar: "كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ", bn: "প্রতিটি প্রাণকেই মৃত্যুর স্বাদ গ্রহণ করতে হবে।", ref: "সূরা আলে-ইমরান • ১৮৫" }
+      ],
+      "ক্ষমা ও তাওবার আশা": [
+        { ar: "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ", bn: "নিশ্চয়ই আল্লাহ তাওবাকারীদের ভালোবাসেন।", ref: "সূরা আল-বাকারা • ২২২" },
+        { ar: "لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ", bn: "আল্লাহর রহমত থেকে নিরাশ হয়ো না।", ref: "সূরা আয-যুমার • ৫৩" }
+      ],
+      "আল্লাহর ওপর ভরসা": [
+        { ar: "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", bn: "যে আল্লাহর ওপর ভরসা করে, তার জন্য তিনিই যথেষ্ট।", ref: "সূরা আত-তালাক • ৩" },
+        { ar: "إِنَّ مَعِيَ رَبِّي سَيَهْدِينِ", bn: "নিশ্চয়ই আমার রব আমার সঙ্গে আছেন; তিনি আমাকে পথ দেখাবেন।", ref: "সূরা আশ-শুআরা • ৬২" }
+      ],
+      "কৃতজ্ঞতা ও শুকরিয়া": [
+        { ar: "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ", bn: "তোমরা কৃতজ্ঞ হলে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব।", ref: "সূরা ইবরাহীম • ৭" },
+        { ar: "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي", bn: "তোমরা আমাকে স্মরণ করো, আমিও তোমাদের স্মরণ করব; আমার প্রতি কৃতজ্ঞ হও।", ref: "সূরা আল-বাকারা • ১৫۲" }
+      ],
+      "পিতা-মাতা ও পরিবার": [
+        { ar: "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", bn: "হে আমার রব! তাঁদের উভয়ের প্রতি দয়া করুন, যেমন তাঁরা শৈশবে আমাকে লালন করেছেন।", ref: "সূরা আল-ইসরা • ২৪" },
+        { ar: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ", bn: "হে আমাদের রব! আমাদের পরিবারকে চোখের শীতলতা দান করুন।", ref: "সূরা আল-ফুরকান • ৭৪" }
+      ],
+      "সন্তান ও নেক পরিবার": [
+        { ar: "رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً", bn: "হে আমার রব! আপনার পক্ষ থেকে আমাকে পবিত্র সন্তান দান করুন।", ref: "সূরা আলে-ইমরান • ৩৮" }
+      ],
+      "জ্ঞান ও প্রজ্ঞা": [
+        { ar: "رَّبِّ زِدْنِي عِلْمًا", bn: "হে আমার রব! আমার জ্ঞান বৃদ্ধি করে দিন।", ref: "সূরা ত্ব-হা • ১১৪" },
+        { ar: "يُؤْتِي الْحِكْمَةَ مَن يَشَاءُ", bn: "তিনি যাকে ইচ্ছা প্রজ্ঞা দান করেন।", ref: "সূরা আল-বাকারা • ২৬৯" }
+      ],
+      "সত্য ও ন্যায়বিচার": [
+        { ar: "كُونُوا قَوَّامِينَ بِالْقِسْطِ", bn: "তোমরা ন্যায়ের ওপর দৃঢ়ভাবে প্রতিষ্ঠিত থাকো।", ref: "সূরা আন-নিসা • ১৩৫" },
+        { ar: "اعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَىٰ", bn: "ন্যায়বিচার করো; এটিই তাকওয়ার অধিক নিকটবর্তী।", ref: "সূরা আল-মায়িদাহ • ৮" }
+      ],
+      "হালাল উপার্জন ও আমানত": [
+        { ar: "كُلُوا مِن طَيِّبَاتِ مَا رَزَقْنَاكُمْ", bn: "আমি তোমাদের যে পবিত্র রিযিক দিয়েছি তা থেকে আহার করো।", ref: "সূরা আল-বাকারা • ১৭২" },
+        { ar: "أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا", bn: "আমানত তার হকদারের কাছে পৌঁছে দাও।", ref: "সূরা আন-নিসা • ৫৮" }
+      ],
+      "বিপদে সাহায্য ও মুক্তি": [
+        { ar: "أَمَّن يُجِيبُ الْمُضْطَرَّ إِذَا دَعَاهُ", bn: "কে অসহায়ের ডাকে সাড়া দেন? (আল্লাহ)।", ref: "সূরা আন-নামল • ৬২" }
+      ],
+      "মৃত্যু ও পরকালের প্রস্তুতি": [
+        { ar: "وَتَزَوَّدُوا فَإِنَّ خَيْرَ الزَّادِ التَّقْوَىٰ", bn: "তোমরা পাথেয় সংগ্রহ করো; নিশ্চয়ই সর্বোত্তম পাথেয় তাকওয়া।", ref: "সূরা আল-বাকারা • ১৯৭" },
+        { ar: "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ", bn: "যে অণু পরিমাণ ভালো কাজ করবে, সে তা দেখতে পাবে।", ref: "সূরা আয-যিলযাল • ৭" }
+      ],
+      "ঈমানের দৃঢ়তা": [
+        { ar: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا", bn: "হে আমাদের রব! হিদায়াত দেওয়ার পর আমাদের অন্তরকে বক্র করবেন না।", ref: "সূরা আলে-ইমরান • ৮" }
+      ],
+      "জীবনের পরীক্ষা ও ধৈর্য": [
+        { ar: "وَلَنَبْلُوَنَّكُم بِشَيْءٍ مِّنَ الْخَوْفِ وَالْجُوعِ", bn: "আমি অবশ্যই তোমাদের ভয়, ক্ষুধা ও সম্পদ-প্রাণ-ফসলের ক্ষতি দিয়ে পরীক্ষা করব; ধৈর্যশীলদের সুসংবাদ দিন।", ref: "সূরা আল-বাকারা • ১৫৫" }
       ]
     };
 
@@ -2321,9 +2431,14 @@
         </div>
       `).join('');
 
-      // হোমপেজের মিনি নামায বার আপডেট
-      document.getElementById('miniPrayerStatus').textContent =
-        `ফজর ${list[0][1].replace(' AM','')} • যোহর ${list[2][1].replace(' AM','').replace(' PM','')} • আসর ${list[3][1].replace(' PM','')} • মাগরিব ${list[4][1].replace(' PM','')} • এশা ${list[5][1].replace(' PM','')}`;
+      // হোমপেজের সমন্বিত তারিখ-নামায কার্ড আপডেট
+      const homePrayer = document.getElementById('miniPrayerStatus');
+      if (homePrayer) {
+        const homePrayerItems = [list[0], list[2], list[3], list[4], list[5]];
+        homePrayer.innerHTML = homePrayerItems.map(t =>
+          `<span class="rounded-lg bg-white/10 px-2 py-2"><span class="block text-[11px] text-emerald-100">${t[0]}</span><span class="block font-bold text-white">${t[1].replace(' AM','').replace(' PM','')}</span></span>`
+        ).join('');
+      }
       if (typeof evaluateJummahSpecialMode === 'function') evaluateJummahSpecialMode();
     }
 
@@ -5649,6 +5764,20 @@
       void wrap.offsetWidth;
       wrap.classList.add('native-tab-enter');
 
+      const instantActions = {
+        anxiety: 'ধীরে কয়েকবার শ্বাস নিন, শান্ত জায়গায় বসুন, ওযু করুন এবং যে বিষয়টি নিয়ন্ত্রণে আছে তার একটি ছোট পদক্ষেপ নিন।',
+        loneliness: 'বিশ্বস্ত বন্ধু বা পরিবারের কাউকে ফোন করুন; একা না থেকে ভালো সঙ্গ নিন এবং আল্লাহর কাছে নিজের ভাষায় দোয়া করুন।',
+        grief: 'নিজেকে সময় দিন, ইন্না লিল্লাহি ওয়া ইন্না ইলাইহি রাজিউন পড়ুন এবং কাছের কারও সহায়তা নিন।',
+        fear: 'নিরাপদ স্থানে যান, আল্লাহর কাছে আশ্রয় চান, আয়াতুল কুরসী ও ফালাক-নাস পড়ুন; বাস্তব বিপদ থাকলে সাহায্য ডাকুন।',
+        despair: 'আজকের জন্য একটি ছোট কাজ বেছে নিন, একা থাকবেন না এবং প্রয়োজন হলে মানসিক স্বাস্থ্য-পেশাজীবীর সহায়তা নিন।',
+        anger: 'কথা বা সিদ্ধান্ত কিছুক্ষণ স্থগিত রাখুন, আউযুবিল্লাহ পড়ুন, সম্ভব হলে অবস্থান বদলান ও ওযু করুন।',
+        overwhelm: 'কাজগুলো লিখে জরুরি একটি কাজ বেছে নিন; বাকিগুলো ভাগ করে নিন এবং প্রয়োজনে সাহায্য চান।',
+        gratitude: 'আজকের তিনটি নেয়ামত মনে করুন, আলহামদুলিল্লাহ বলুন এবং একটি ভালো কাজের মাধ্যমে কৃতজ্ঞতা প্রকাশ করুন।',
+        guidance: 'দোয়া করুন, বিশ্বস্ত জ্ঞানী ব্যক্তির পরামর্শ নিন এবং সিদ্ধান্তে তাড়াহুড়া করবেন না।',
+        'rabbana-closeness': 'ফরয সালাত সময়মতো আদায়, অল্প কুরআন তিলাওয়াত ও আন্তরিক তাওবার মাধ্যমে ছোট একটি নিয়মিত আমল শুরু করুন।',
+        weakness_faith: 'ফরয ইবাদতকে অগ্রাধিকার দিন, অল্প হলেও নিয়মিত কুরআন পড়ুন এবং ভালো সঙ্গ বেছে নিন.'
+      };
+      const instantAction = m.step_action || instantActions[m.id] || 'একটু থামুন, নিরাপদ ও শান্ত জায়গায় বসুন, আল্লাহর কাছে দোয়া করুন এবং প্রয়োজন হলে বিশ্বস্ত কারও সহায়তা নিন।';
       wrap.innerHTML = `
         <div class="bg-amber-50/80 dark:bg-slate-900 border border-amber-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-2.5 shadow-sm">
           <div class="flex items-center gap-3">
@@ -5658,7 +5787,7 @@
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${m.tagline}</p>
             </div>
           </div>
-          ${m.step_action ? `<div class="rounded-xl bg-white/90 dark:bg-slate-800/80 border border-emerald-200/70 dark:border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm text-emerald-950 dark:text-emerald-200"><strong>⚡ তাৎক্ষণিক করণীয়:</strong> ${m.step_action}</div>` : ''}
+          <div class="rounded-xl bg-white/90 dark:bg-slate-800/80 border border-emerald-200/70 dark:border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm text-emerald-950 dark:text-emerald-200"><strong>⚡ তাৎক্ষণিক করণীয়:</strong> ${instantAction}</div>
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">
@@ -5974,7 +6103,12 @@
     // =========================================================================
     // Ruqyah Shar'iyyah Guide (Protection, Anxiety, Illness & Rules)
     // =========================================================================
-    const RUQYAH_DATA = [{"cat": "সুরক্ষা ও বদনজর", "badge": "🛡️ দৈনিক সুরক্ষা", "title": "সূরা আল-ফাতিহা, আল-ফালাক ও আন-নাস (৩ কুল)", "ar": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ • قُلْ أَعُوذُ بِرَبِّ النَّاسِ", "bn": "সকল প্রকার সৃষ্টিজীবের অনিষ্ট, বদনজর, রাতের অন্ধকারের অনিষ্ট এবং মানুষের অন্তরে কুমন্ত্রণাদানকারী শয়তানের অনিষ্ট থেকে আল্লাহর কাছে আশ্রয় প্রার্থনা।", "method": "সকাল-সন্ধ্যা এবং ঘুমানোর আগে উভয় হাত একত্রিত করে ৩ বার পড়ে হাতে ফুঁ দিয়ে মুখ থেকে শুরু করে সমস্ত শরীরে যথাসম্ভব মাসেহ করুন। অসুস্থতা বা বদনজরের ক্ষেত্রেও ৩ বার পড়ে ফুঁ দিন।", "ref": "সহীহ বুখারী: ৫০১৭, সুনানে আবু দাউদ: ৩৮৮০", "surahNum": 113}, {"cat": "সুরক্ষা ও বদনজর", "badge": "🔒 সর্বোচ্চ সুরক্ষা", "title": "আয়াতুল কুরসী (সূরা আল-বাকারা • ২:২৫৫)", "ar": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...", "bn": "আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই; তিনি চিরঞ্জীব ও সর্বসত্তার ধারক। তাঁকে তন্দ্রা বা নিদ্রা স্পর্শ করে না। আসমান ও জমিনে যা কিছু আছে সবই তাঁর।", "method": "প্রতি ফরয নামাযের পর এবং রাতে ঘুমানোর সময় একবার পাঠ করুন। হাদীস অনুযায়ী রাতে পড়লে সকাল পর্যন্ত আল্লাহর পক্ষ থেকে একজন পাহারাদার নিযুক্ত থাকেন এবং শয়তান কাছে ঘেঁষতে পারে না।", "ref": "সহীহ বুখারী: ২৩১১, ৫০১০", "surahNum": 2}, {"cat": "সুরক্ষা ও বদনজর", "badge": "🌿 বদনজর ও শয়তান তাড়ানো", "title": "নবীজী (সা.)-এর বদনজর ও সুরক্ষার মাসনুন দোয়া", "ar": "أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ", "bn": "আমি তোমাদের উভয়কে আল্লাহর পরিপূর্ণ কালেমাগুলোর আশ্রয়ে সমর্পণ করছি—প্রত্যেক শয়তান, বিষাক্ত প্রাণী এবং প্রত্যেক ক্ষতিকর বদনজর থেকে।", "method": "নিজের বা সন্তানের বদনজর, ভয় ও অস্থিরতা দূর করতে এই দোয়াটি ৩ বার বা ৭ বার পড়ে ফুঁ দিন।", "ref": "সহীহ বুখারী: ৩৩৭১", "surahNum": 68}, {"cat": "অস্থিরতা ও মানসিক চাপ", "badge": "💚 মানসিক প্রশান্তি", "title": "দুশ্চিন্তা, মানসিক চাপ ও হৃদয়ের প্রশান্তির আয়াত", "ar": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ • وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ", "bn": "জেনে রেখো, কেবল আল্লাহর জিকিরেই অন্তরসমূহ প্রশান্তি লাভ করে। আর আমি কুরআনে এমন বিষয় নাযিল করি যা মুমিনদের জন্য শিফা (আরোগ্য) ও রহমত।", "method": "মনে অস্থিরতা, অতিরিক্ত চিন্তা বা ঘুমে ব্যাঘাত ঘটলে বুকের ওপর হাত রেখে শান্ত মনে আয়াতগুলো ৩ বা ৭ বার পাঠ করুন।", "ref": "সূরা আর-রাদ: ২৮, সূরা আল-ইসরা: ৮২", "surahNum": 13}, {"cat": "অস্থিরতা ও মানসিক চাপ", "badge": "🌊 গভীর সংকটে মুক্তি", "title": "দোয়া ইউনুস — চরম অস্থিরতা ও বিপদ মুক্তির দোয়া", "ar": "لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ", "bn": "তুমি ছাড়া কোনো সত্য উপাস্য নেই, তুমি মহাপবিত্র! নিশ্চয়ই আমি নিজের প্রতি জুলুমকারীদের অন্তর্ভুক্ত ছিলাম।", "method": "অবসাদ, মানসিক ভারসাম্যহীনতা বা কঠিন বিপদে যেকোনো মুমিন এই দোয়াটি পাঠ করলে আল্লাহ তাঁর দুশ্চিন্তা ও বিপদ দূর করে দেন।", "ref": "সূরা আল-আম্বিয়া: ৮৭, সুনানে তিরমিযী: ৩৫০৫", "surahNum": 21}, {"cat": "অসুস্থতা ও আরোগ্য", "badge": "🩺 শারীরিক ও আত্মিক শিফা", "title": "কুরআনের ৬টি 'শিফা' (আরোগ্য) আয়াত", "ar": "وَيَشْفِ صُدُورَ قَوْمٍ مُّؤْمِنِينَ • وَشِفَاءٌ لِّمَا فِي الصُّدُورِ • فِيهِ شِفَاءٌ لِّلنَّاسِ", "bn": "আল্লাহ মুমিন সম্প্রদায়ের অন্তরসমূহকে আরোগ্য দান করবেন; অন্তরের ব্যাধির নিরাময় রয়েছে; আর এতে মানুষের জন্য আরোগ্য নিহিত রয়েছে।", "method": "অসুস্থতার সময় ওযুসহ পরিষ্কার পানি বা নিজের ব্যথার স্থানে হাত রেখে শিফার আয়াতগুলো ও সূরা ফাতিহা পড়ে দোয়া করুন।", "ref": "সূরা আত-তাওবা: ১৪, সূরা ইউনুস: ৫৭, সূরা আন-নাহল: ৬৯", "surahNum": 16}, {"cat": "অসুস্থতা ও আরোগ্য", "badge": "🤲 রোগমুক্তির দোয়া", "title": "রোগী ও নিজের সুস্থতার জন্য নবীজীর দোয়া", "ar": "اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا", "bn": "হে আল্লাহ! মানুষের রব! কষ্ট দূর করে দিন, আরোগ্য দান করুন—আপনিই তো প্রকৃত আরোগ্যদাতা; আপনার আরোগ্য ছাড়া কোনো আরোগ্য নেই, এমন আরোগ্য দিন যা কোনো রোগ বাকি রাখে না।", "method": "কষ্টদায়ক স্থানে ডান হাত রেখে ৩ বার 'বিসমিল্লাহ' এবং ৭ বার 'আউযু বিল্লাহি ওয়া কুদরাতিহী মিন শাররি মা আজিদু ওয়া উহাজিরু' পড়ার পর এই দোয়াটি পড়ুন।", "ref": "সহীহ বুখারী: ৫৬৭৫, সহীহ মুসলিম: ২২০২", "surahNum": 1}, {"cat": "রুকইয়াহর নিয়মাবলী", "badge": "📌 শরয়ী নীতিমালা", "title": "রুকইয়াহ শারইয়্যাহ করার সঠিক নিয়ম ও সতর্কতা", "summary": "শিরক ও কুসংস্কারমুক্ত বিশুদ্ধ রুকইয়াহর জন্য নিচের নিয়মগুলো মেনে চলা জরুরি:", "points": ["১. একমাত্র আল্লাহর ওপর পূর্ণ তাওয়াক্কুল রাখুন—আয়াত বা দোয়া মাধ্যম মাত্র, প্রকৃত আরোগ্যদাতা কেবল আল্লাহ।", "২. ওযু অবস্থায় একাগ্রতার সাথে পড়ুন এবং পাঠের সময় হাত বা পরিষ্কার পানিতে ফুঁ দিন।", "৩. তাবীয-কবচ, অস্পষ্ট মন্ত্র বা জ্যোতিষ-গণকের শরণাপন্ন হবেন না—এগুলো শিরক বা গুনাহের কাজ।", "৪. শারীরিক অসুস্থতায় প্রয়োজনীয় চিকিৎসা ও ডাক্তারের পরামর্শও সাথে রাখুন।"]}];
+    const RUQYAH_DATA = [{"cat": "সুরক্ষা ও বদনজর", "badge": "🛡️ দৈনিক সুরক্ষা", "title": "সূরা আল-ফাতিহা, আল-ফালাক ও আন-নাস (৩ কুল)", "ar": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ • قُلْ أَعُوذُ بِرَبِّ النَّاسِ", "bn": "সকল প্রকার সৃষ্টিজীবের অনিষ্ট, বদনজর, রাতের অন্ধকারের অনিষ্ট এবং মানুষের অন্তরে কুমন্ত্রণাদানকারী শয়তানের অনিষ্ট থেকে আল্লাহর কাছে আশ্রয় প্রার্থনা।", "method": "সকাল-সন্ধ্যা এবং ঘুমানোর আগে উভয় হাত একত্রিত করে ৩ বার পড়ে হাতে ফুঁ দিয়ে মুখ থেকে শুরু করে সমস্ত শরীরে যথাসম্ভব মাসেহ করুন। অসুস্থতা বা বদনজরের ক্ষেত্রেও ৩ বার পড়ে ফুঁ দিন।", "ref": "সহীহ বুখারী: ৫০১৭, সুনানে আবু দাউদ: ৩৮৮০", "surahNum": 113}, {"cat": "সুরক্ষা ও বদনজর", "badge": "🔒 সর্বোচ্চ সুরক্ষা", "title": "আয়াতুল কুরসী (সূরা আল-বাকারা • ২:২৫৫)", "ar": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...", "bn": "আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই; তিনি চিরঞ্জীব ও সর্বসত্তার ধারক। তাঁকে তন্দ্রা বা নিদ্রা স্পর্শ করে না। আসমান ও জমিনে যা কিছু আছে সবই তাঁর।", "method": "প্রতি ফরয নামাযের পর এবং রাতে ঘুমানোর সময় একবার পাঠ করুন। হাদীস অনুযায়ী রাতে পড়লে সকাল পর্যন্ত আল্লাহর পক্ষ থেকে একজন পাহারাদার নিযুক্ত থাকেন এবং শয়তান কাছে ঘেঁষতে পারে না।", "ref": "সহীহ বুখারী: ২৩১১, ৫০১০", "surahNum": 2}, {"cat": "সুরক্ষা ও বদনজর", "badge": "🌿 বদনজর ও শয়তান তাড়ানো", "title": "নবীজী (সা.)-এর বদনজর ও সুরক্ষার মাসনুন দোয়া", "ar": "أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ", "bn": "আমি তোমাদের উভয়কে আল্লাহর পরিপূর্ণ কালেমাগুলোর আশ্রয়ে সমর্পণ করছি—প্রত্যেক শয়তান, বিষাক্ত প্রাণী এবং প্রত্যেক ক্ষতিকর বদনজর থেকে।", "method": "নিজের বা সন্তানের বদনজর, ভয় ও অস্থিরতা দূর করতে এই দোয়াটি ৩ বার বা ৭ বার পড়ে ফুঁ দিন।", "ref": "সহীহ বুখারী: ৩৩৭১", "surahNum": 68}, {"cat": "অস্থিরতা ও মানসিক চাপ", "badge": "💚 মানসিক প্রশান্তি", "title": "দুশ্চিন্তা, মানসিক চাপ ও হৃদয়ের প্রশান্তির আয়াত", "ar": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ • وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ", "bn": "জেনে রেখো, কেবল আল্লাহর জিকিরেই অন্তরসমূহ প্রশান্তি লাভ করে। আর আমি কুরআনে এমন বিষয় নাযিল করি যা মুমিনদের জন্য শিফা (আরোগ্য) ও রহমত।", "method": "মনে অস্থিরতা, অতিরিক্ত চিন্তা বা ঘুমে ব্যাঘাত ঘটলে বুকের ওপর হাত রেখে শান্ত মনে আয়াতগুলো ৩ বা ৭ বার পাঠ করুন।", "ref": "সূরা আর-রাদ: ২৮, সূরা আল-ইসরা: ৮২", "surahNum": 13}, {"cat": "অস্থিরতা ও মানসিক চাপ", "badge": "🌊 গভীর সংকটে মুক্তি", "title": "দোয়া ইউনুস — চরম অস্থিরতা ও বিপদ মুক্তির দোয়া", "ar": "لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ", "bn": "তুমি ছাড়া কোনো সত্য উপাস্য নেই, তুমি মহাপবিত্র! নিশ্চয়ই আমি নিজের প্রতি জুলুমকারীদের অন্তর্ভুক্ত ছিলাম।", "method": "অবসাদ, মানসিক ভারসাম্যহীনতা বা কঠিন বিপদে যেকোনো মুমিন এই দোয়াটি পাঠ করলে আল্লাহ তাঁর দুশ্চিন্তা ও বিপদ দূর করে দেন।", "ref": "সূরা আল-আম্বিয়া: ৮৭, সুনানে তিরমিযী: ৩৫০৫", "surahNum": 21}, {"cat": "অসুস্থতা ও আরোগ্য", "badge": "🩺 শারীরিক ও আত্মিক শিফা", "title": "কুরআনের ৬টি 'শিফা' (আরোগ্য) আয়াত", "ar": "وَيَشْفِ صُدُورَ قَوْمٍ مُّؤْمِنِينَ • وَشِفَاءٌ لِّمَا فِي الصُّدُورِ • فِيهِ شِفَاءٌ لِّلنَّاسِ", "bn": "আল্লাহ মুমিন সম্প্রদায়ের অন্তরসমূহকে আরোগ্য দান করবেন; অন্তরের ব্যাধির নিরাময় রয়েছে; আর এতে মানুষের জন্য আরোগ্য নিহিত রয়েছে।", "method": "অসুস্থতার সময় ওযুসহ পরিষ্কার পানি বা নিজের ব্যথার স্থানে হাত রেখে শিফার আয়াতগুলো ও সূরা ফাতিহা পড়ে দোয়া করুন।", "ref": "সূরা আত-তাওবা: ১৪, সূরা ইউনুস: ৫৭, সূরা আন-নাহল: ৬৯", "surahNum": 16}, {"cat": "অসুস্থতা ও আরোগ্য", "badge": "🤲 রোগমুক্তির দোয়া", "title": "রোগী ও নিজের সুস্থতার জন্য নবীজীর দোয়া", "ar": "اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا", "bn": "হে আল্লাহ! মানুষের রব! কষ্ট দূর করে দিন, আরোগ্য দান করুন—আপনিই তো প্রকৃত আরোগ্যদাতা; আপনার আরোগ্য ছাড়া কোনো আরোগ্য নেই, এমন আরোগ্য দিন যা কোনো রোগ বাকি রাখে না।", "method": "কষ্টদায়ক স্থানে ডান হাত রেখে ৩ বার 'বিসমিল্লাহ' এবং ৭ বার 'আউযু বিল্লাহি ওয়া কুদরাতিহী মিন শাররি মা আজিদু ওয়া উহাজিরু' পড়ার পর এই দোয়াটি পড়ুন।", "ref": "সহীহ বুখারী: ৫৬৭৫, সহীহ মুসলিম: ২২০২", "surahNum": 1}, {"cat": "রুকইয়াহর নিয়মাবলী", "badge": "📌 শরয়ী নীতিমালা", "title": "রুকইয়াহ শারইয়্যাহ করার সঠিক নিয়ম ও সতর্কতা", "summary": "শিরক ও কুসংস্কারমুক্ত বিশুদ্ধ রুকইয়াহর জন্য নিচের নিয়মগুলো মেনে চলা জরুরি:", "points": ["১. একমাত্র আল্লাহর ওপর পূর্ণ তাওয়াক্কুল রাখুন—আয়াত বা দোয়া মাধ্যম মাত্র, প্রকৃত আরোগ্যদাতা কেবল আল্লাহ।", "২. ওযু অবস্থায় একাগ্রতার সাথে পড়ুন এবং পাঠের সময় হাত বা পরিষ্কার পানিতে ফুঁ দিন।", "৩. তাবীয-কবচ, অস্পষ্ট মন্ত্র বা জ্যোতিষ-গণকের শরণাপন্ন হবেন না—এগুলো শিরক বা গুনাহের কাজ।", "৪. শারীরিক অসুস্থতায় প্রয়োজনীয় চিকিৎসা ও ডাক্তারের পরামর্শও সাথে রাখুন।"]},
+      {"cat":"সুরক্ষা ও বদনজর","badge":"🌙 ঘুমের আগের সুরক্ষা","title":"সূরা আল-বাকারার শেষ দুই আয়াত (২:২৮৫–২৮৬)","ar":"آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ • لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا","bn":"রাসূল ও মুমিনগণ তাঁদের রবের পক্ষ থেকে যা নাযিল হয়েছে তাতে ঈমান এনেছেন। আল্লাহ কাউকে তার সাধ্যের বাইরে দায়িত্ব দেন না।","method":"রাতে ঘুমানোর আগে সূরা আল-বাকারার শেষ দুই আয়াত পাঠ করুন।","ref":"সহীহ বুখারী: ৫০০৯; সহীহ মুসলিম: ৮০৮","surahNum":2},
+      {"cat":"সুরক্ষা ও বদনজর","badge":"🛡️ সকাল-সন্ধ্যার আমল","title":"সূরা ইখলাস, ফালাক ও নাস","ar":"قُلْ هُوَ اللَّهُ أَحَدٌ • قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ • قُلْ أَعُوذُ بِرَبِّ النَّاسِ","bn":"তাওহীদ ঘোষণা এবং সৃষ্টির অনিষ্ট ও কুমন্ত্রণা থেকে আল্লাহর আশ্রয় প্রার্থনা।","method":"সকাল ও সন্ধ্যায় তিনবার করে সূরা ইখলাস, ফালাক ও নাস পাঠ করুন।","ref":"সুনানে আবু দাউদ: ৫০৮২; জামে তিরমিযী: ৩৫৭৫","surahNum":112},
+      {"cat":"অসুস্থতা ও আরোগ্য","badge":"🤲 ব্যথা বা কষ্টের সময়","title":"ব্যথার স্থানে হাত রেখে আশ্রয় প্রার্থনা","ar":"بِسْمِ اللَّهِ • أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ","bn":"আল্লাহর নামে। আমি যে কষ্ট অনুভব করছি এবং যার আশঙ্কা করছি, তার অনিষ্ট থেকে আল্লাহ ও তাঁর ক্ষমতার আশ্রয় চাই।","method":"ব্যথার স্থানে হাত রেখে ৩ বার বিসমিল্লাহ বলুন, এরপর ৭ বার আশ্রয় প্রার্থনার দোয়া পড়ুন।","ref":"সহীহ মুসলিম: ২২০২","surahNum":1},
+      {"cat":"অস্থিরতা ও মানসিক চাপ","badge":"🕊️ দুশ্চিন্তার দোয়া","title":"দুশ্চিন্তা ও দুঃখ থেকে আশ্রয়ের দোয়া","ar":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ","bn":"হে আল্লাহ! আমি আপনার কাছে দুশ্চিন্তা ও দুঃখ থেকে আশ্রয় চাই।","method":"দুশ্চিন্তার সময়ে অর্থ বুঝে আন্তরিকভাবে দোয়াটি পড়ুন।","ref":"সহীহ বুখারী: ৬৩৬৯","surahNum":2},
+      {"cat":"রুকইয়াহর নিয়মাবলী","badge":"⚠️ গুরুত্বপূর্ণ সতর্কতা","title":"রুকইয়াহ চিকিৎসার বিকল্প নয়","summary":"রুকইয়াহ শরয়িয়াহ ইবাদত ও দোয়া; এটি চিকিৎসা বন্ধ করার কারণ নয়।","points":["শারীরিক উপসর্গ বা দীর্ঘস্থায়ী অসুস্থতায় চিকিৎসকের পরামর্শ নিন।","তীব্র মানসিক কষ্ট বা দৈনন্দিন কাজে ব্যাঘাত হলে যোগ্য স্বাস্থ্য-পেশাজীবীর সহায়তা নিন।","অজানা মন্ত্র, শিরক, তাবিজ-কবচ, নির্যাতন বা ভয় দেখিয়ে অর্থ আদায় থেকে দূরে থাকুন।","রুকইয়াহ নিজে কুরআন ও সহীহ দোয়া পড়ে করা যায়; প্রয়োজনে নির্ভরযোগ্য আলেমের পরামর্শ নিন।"]}];
     let currentRuqyahCat = 'সব';
 
     function renderRuqyahCategories() {
@@ -6212,7 +6346,7 @@
       'toggleDetailSurahAudio', 'toggleAutoNextSurah', 'setAyahDisplayMode', 'loadFullSurahAyahs',
       'toggleTodayAmalDone', 'toggleSalahPrepItem', 'resetSalahPrepChecklist', 'quickJumpSalahCard',
       'exportNotebookAsTxt', 'printNotebookNotes', 'setAudioPlaybackSpeed', 'setAudioSleepTimer',
-      'clearAudioSleepTimer', 'smoothScrollToTop', 'onTasbihDhikrChange', 'copyCurrentTasbihFazilat', 'sendTasbihToCardStudio', 'setStoryCatalogCat', 'toggleStoryExpand', 'copyCatalogStory', 'sendCatalogStoryToCard', 'renderStoriesCatalog', 'copyMoodAyahItem', 'copyMoodDuaItem', 'sendMoodDuaToCard', 'toggleElderlyReadabilityMode', 'openAdjacentDetailSurah', 'toggleStoryReadMark', 'toggleMoreHomeOptions', 'toggleOfflinePdfFilter', 'openReadabilitySheet', 'closeReadabilitySheet'
+      'clearAudioSleepTimer', 'smoothScrollToTop', 'onTasbihDhikrChange', 'copyCurrentTasbihFazilat', 'sendTasbihToCardStudio', 'setStoryCatalogCat', 'toggleStoryExpand', 'copyCatalogStory', 'sendCatalogStoryToCard', 'renderStoriesCatalog', 'copyMoodAyahItem', 'copyMoodDuaItem', 'sendMoodDuaToCard', 'toggleElderlyReadabilityMode', 'openAdjacentDetailSurah', 'toggleStoryReadMark', 'toggleMoreHomeOptions', 'toggleOfflinePdfFilter'
     ].forEach(fnName => {
       try {
         if (typeof window[fnName] !== 'function' && eval(`typeof ${fnName} === 'function'`)) {
@@ -6703,7 +6837,7 @@
     }
 
     // =========================================================================
-    // Home Device Clock, Bangla Calendar & Collapsible Extra Options
+    // Local Device Time, Bangla Calendar & Collapsible Extra Options
     // =========================================================================
     function formatBanglaCalendarApprox(dateObj) {
       const bnMonths = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
@@ -7102,38 +7236,7 @@
         return;
       }
       const escaped = content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      win.document.write(`<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>Quran Alo Notes</title><style>body{font-family:sans-serif;padding:24px;line-height:1.7;color:#0f172a;white-space:pre-wrap;}</style></head><body>${escaped}
-  <!-- Unified Readability Settings Sheet -->
-  <div id="readabilitySheetModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeReadabilitySheet();">
-    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-emerald-200 dark:border-slate-700 shadow-2xl p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between gap-2 border-b border-emerald-100 dark:border-slate-800 pb-3">
-        <div>
-          <h3 class="font-bold text-base sm:text-lg text-emerald-950 dark:text-emerald-200">👓 পাঠ ও অ্যাক্সেসিবিলিটি সেটিংস</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">বয়স্ক ও আরামদায়ক পাঠের জন্য এক জায়গায় সব নিয়ন্ত্রণ</p>
-        </div>
-        <button type="button" onclick="closeReadabilitySheet()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">✕</button>
-      </div>
-      <div class="space-y-3">
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">লেখার আকার (Font Size)</span>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="adjustFont(-1)" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 text-xs font-bold">A−</button>
-            <button type="button" onclick="adjustFont(1)" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">A+</button>
-          </div>
-        </div>
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">বয়স্কদের সহজ পাঠ (স্পেসিং ও কনট্রাস্ট)</span>
-          <button type="button" onclick="toggleElderlyReadabilityMode()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-sm">চালু / বন্ধ</button>
-        </div>
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">ডার্ক / লাইট মোড</span>
-          <button type="button" onclick="toggleDarkMode()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold">🌙 পরিবর্তন করুন</button>
-        </div>
-      </div>
-      <button type="button" onclick="closeReadabilitySheet()" class="w-full py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow">সম্পন্ন</button>
-    </div>
-  </div>
-</body></html>`);
+      win.document.write(`<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>Quran Alo Notes</title><style>body{font-family:sans-serif;padding:24px;line-height:1.7;color:#0f172a;white-space:pre-wrap;}</style></head><body>${escaped}</body></html>`);
       win.document.close();
       win.focus();
       setTimeout(() => win.print(), 200);
@@ -7497,16 +7600,6 @@
 
     updateOfflinePdfStatusBadge();
 
-    // Unified Readability Settings Sheet
-    function openReadabilitySheet() {
-      const m = document.getElementById('readabilitySheetModal');
-      if (m) m.classList.remove('hidden');
-    }
-    function closeReadabilitySheet() {
-      const m = document.getElementById('readabilitySheetModal');
-      if (m) m.classList.add('hidden');
-    }
-
     // Direct Note Share Link (?note=36)
     const urlNoteParam = parseInt(new URLSearchParams(window.location.search).get('note') || '', 10);
     if (urlNoteParam >= 1 && urlNoteParam <= 114) {
@@ -7515,3 +7608,107 @@
   </script>
 </body>
 </html>
+
+<style id="quran-alo-button-system">
+/* Unified button system — visual/layout only; all existing handlers and IDs remain intact. */
+:root{--qa-btn-radius:12px;--qa-btn-min:40px}
+button{font-family:inherit;line-height:1.35;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+main button{
+  min-height:var(--qa-btn-min);
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  border-radius:var(--qa-btn-radius)!important;
+  font-weight:650;letter-spacing:.002em;
+  white-space:normal;text-align:center;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .14s ease,filter .18s ease;
+}
+main button:active{transform:translateY(1px) scale(.985)}
+main button:disabled,[aria-disabled="true"]{opacity:.48;cursor:not-allowed;filter:saturate(.55);transform:none!important;box-shadow:none!important}
+main button:focus-visible,header button:focus-visible,nav button:focus-visible{outline:3px solid rgba(201,154,59,.65)!important;outline-offset:3px}
+/* Standardize action clusters while allowing controls to flow on narrow screens. */
+main .flex.items-center:has(> button),main .flex:has(> button + button){flex-wrap:wrap;row-gap:.55rem}
+main .flex.items-center:has(> button){align-items:center}
+/* Primary actions: emerald/gold; secondary actions: quiet bordered surfaces. */
+main button[class*="bg-emerald-7"],main button[class*="bg-emerald-8"],main button[class*="bg-emerald-9"]{box-shadow:0 3px 10px rgba(8,118,91,.12)}
+main button[class*="bg-amber-"]{box-shadow:0 3px 10px rgba(185,132,36,.13)}
+main button[class*="border"][class*="bg-white"],main button[class*="dark:bg-slate"]{border-width:1px}
+/* Tiny utility controls retain compact proportions. */
+main button.text-\[11px\],main button.text-xs{min-height:34px}
+/* Navigation is intentionally horizontally scrollable, not wrapped. */
+header nav,nav.md\\:hidden.fixed,nav.hidden.md\\:block{flex-wrap:nowrap!important}
+@media(max-width:640px){
+  main button{min-height:42px;padding-left:.8rem;padding-right:.8rem}
+  main .flex.items-center:has(> button),main .flex:has(> button + button){column-gap:.5rem}
+  main button.w-full,main button[class~="block"]{width:100%}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
+
+
+/* Quran Alo dark-mode visibility repair: only normalize light utilities that
+   do not already provide an explicit dark: counterpart. No content is hidden. */
+.dark main [class*="bg-white"]:not([class*="dark:bg-"]),
+.dark main [class*="bg-slate-50"]:not([class*="dark:bg-"]),
+.dark main [class*="bg-slate-100"]:not([class*="dark:bg-"]),
+.dark main [class*="bg-slate-200"]:not([class*="dark:bg-"]),
+.dark main [class*="bg-emerald-50"]:not([class*="dark:bg-"]),
+.dark main [class*="bg-emerald-100"]:not([class*="dark:bg-"]),
+.dark main [class*="bg-emerald-200"]:not([class*="dark:bg-"]),
+.dark main [class*="bg-amber-50"]:not([class*="dark:bg-"]),
+.dark main [class*="bg-amber-100"]:not([class*="dark:bg-"]),
+.dark main [class*="bg-amber-200"]:not([class*="dark:bg-"]) {
+  background-color:#172b27 !important;
+  background-image:none;
+}
+.dark main [class*="text-slate-950"]:not([class*="dark:text-"]),
+.dark main [class*="text-slate-900"]:not([class*="dark:text-"]),
+.dark main [class*="text-slate-800"]:not([class*="dark:text-"]),
+.dark main [class*="text-slate-700"]:not([class*="dark:text-"]),
+.dark main [class*="text-slate-600"]:not([class*="dark:text-"]),
+.dark main [class*="text-slate-500"]:not([class*="dark:text-"]),
+.dark main [class*="text-emerald-950"]:not([class*="dark:text-"]),
+.dark main [class*="text-emerald-900"]:not([class*="dark:text-"]),
+.dark main [class*="text-emerald-800"]:not([class*="dark:text-"]),
+.dark main [class*="text-emerald-700"]:not([class*="dark:text-"]),
+.dark main [class*="text-amber-950"]:not([class*="dark:text-"]),
+.dark main [class*="text-amber-900"]:not([class*="dark:text-"]),
+.dark main [class*="text-amber-800"]:not([class*="dark:text-"]),
+.dark main [class*="text-amber-700"]:not([class*="dark:text-"]) {
+  color:#e2e8f0 !important;
+}
+.dark main [class*="border-slate-200"]:not([class*="dark:border-"]),
+.dark main [class*="border-slate-300"]:not([class*="dark:border-"]),
+.dark main [class*="border-emerald-100"]:not([class*="dark:border-"]),
+.dark main [class*="border-emerald-200"]:not([class*="dark:border-"]),
+.dark main [class*="border-amber-200"]:not([class*="dark:border-"]),
+.dark main [class*="border-amber-300"]:not([class*="dark:border-"]) {
+  border-color:#3b554e !important;
+}
+.dark main input:not([class*="dark:bg-"]),
+.dark main textarea:not([class*="dark:bg-"]),
+.dark main select:not([class*="dark:bg-"]) {
+  color:#f1f5f9;
+  background-color:#172b27;
+  border-color:#456158;
+  color-scheme:dark;
+}
+.dark main input::placeholder,
+.dark main textarea::placeholder { color:#94a3b8 !important; opacity:1; }
+.dark main option { color:#f1f5f9; background:#172b27; }
+.dark main table th, .dark main table td { border-color:#334b44; }
+.dark main a:not([class*="text-"]) { color:#6ee7b7; }
+.dark main .shadow-sm, .dark main .shadow, .dark main .shadow-md {
+  --tw-shadow-color:rgba(0,0,0,.22);
+}
+.dark main :focus-visible { outline-color:#d6b66d; }
+
+/* Tasbih target presets: high-contrast, readable in both light and dark themes. */
+#tab-tasbih .tasbih-target-btn{background:#d1fae5!important;color:#064e3b!important;border:1px solid #6ee7b7!important;min-width:54px;min-height:42px;font-size:15px;font-weight:800!important;box-shadow:0 2px 7px rgba(6,78,59,.10)}
+.dark #tab-tasbih .tasbih-target-btn{background:#145044!important;color:#f0fdf4!important;border-color:#34d399!important}
+#tab-tasbih .tasbih-target-btn:focus-visible{outline:3px solid #fbbf24!important;outline-offset:2px}
+/* Home page spacing and card polish. */
+#tab-home{gap:1.15rem}
+#tab-home .home-quick-card{border-radius:1.25rem;min-height:116px}
+#tab-home .home-quick-card h3{color:#064e3b}
+.dark #tab-home .home-quick-card h3{color:#a7f3d0}
+#tab-home .home-quick-card p{line-height:1.55}
+#tab-prayer #dailyAyahArabic{line-height:2.05}
+</style>

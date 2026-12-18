@@ -1,3 +1,6 @@
+/* Quran Alo Service Worker — release 50
+ * Bump STATIC_CACHE when publishing a new app shell so installed users receive updates.
+ */
 const STATIC_CACHE = 'quran-alo-static-v50';
 const API_CACHE = 'quran-alo-api-v2';
 const PDF_CACHE = 'quran-alo-offline-pdfs-v1';
@@ -20,115 +23,89 @@ const EXTERNAL_PRECACHE = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(STATIC_CACHE).then(async (cache) => {
-      await cache.addAll(APP_SHELL);
-      await Promise.allSettled(
-        EXTERNAL_PRECACHE.map((extUrl) =>
-          fetch(extUrl, { mode: 'cors' })
-            .then((res) => {
-              if (res && res.ok) return cache.put(extUrl, res);
-            })
-            .catch(() => {})
-        )
-      );
-    })
-  );
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(STATIC_CACHE);
+    // Keep app-shell files together; a missing asset must not silently leave a partial install.
+    await cache.addAll(APP_SHELL);
+    await Promise.allSettled(EXTERNAL_PRECACHE.map(async (url) => {
+      const response = await fetch(url, { mode: 'cors' });
+      if (response && response.ok) await cache.put(url, response);
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== STATIC_CACHE && key !== API_CACHE && key !== PDF_CACHE)
-          .map((key) => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keep = new Set([STATIC_CACHE, API_CACHE, PDF_CACHE]);
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((key) => key.startsWith('quran-alo-') && !keep.has(key)).map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
+  if (request.method !== 'GET' || request.headers.has('range')) return;
+
   const url = new URL(request.url);
+  if (url.hostname.includes('mp3quran.net')) return;
 
-  if (
-    request.method !== 'GET' ||
-    request.headers.has('range') ||
-    url.hostname.includes('mp3quran.net')
-  ) {
-    return;
-  }
-
-  // Offline-saved PDFs: Cache-First so saved notes work without internet
+  // Offline PDFs are kept in their own cache and are never removed during app-shell upgrades.
   if (url.pathname.toLowerCase().endsWith('.pdf')) {
-    event.respondWith(
-      caches.open(PDF_CACHE).then((cache) =>
-        cache.match(request).then((cachedPdf) => {
-          if (cachedPdf) return cachedPdf;
-          return fetch(request).catch(() => new Response('', { status: 503, statusText: 'Offline PDF' }));
-        })
-      )
-    );
+    event.respondWith((async () => {
+      const cache = await caches.open(PDF_CACHE);
+      const saved = await cache.match(request);
+      if (saved) return saved;
+      try { return await fetch(request); }
+      catch { return new Response('', { status: 503, statusText: 'Offline PDF' }); }
+    })());
     return;
   }
 
-  // Navigation requests: Network-First with guaranteed offline index.html fallback
+  // Always try the live page first, then fall back to the cached app shell while offline.
   if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const clone = res.clone();
-            caches.open(STATIC_CACHE).then((cache) => cache.put('./index.html', clone));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
-    );
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response && response.status === 200) {
+          const cache = await caches.open(STATIC_CACHE);
+          await cache.put('./index.html', response.clone());
+        }
+        return response;
+      } catch {
+        const cache = await caches.open(STATIC_CACHE);
+        return (await cache.match('./index.html')) || (await cache.match('./')) || Response.error();
+      }
+    })());
     return;
   }
 
-  // Quran & Prayer API responses: Network-First with cached fallback
+  // Quran and prayer APIs: network-first with cached response fallback.
   if (url.hostname.includes('api.alquran.cloud') || url.hostname.includes('api.aladhan.com') || url.hostname.includes('cdn.jsdelivr.net')) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(API_CACHE).then((cache) => cache.put(request, clone));
-          }
-          return response;
-        })
-        .catch(() =>
-          caches.match(request).then(
-            (cached) =>
-              cached ||
-              new Response(JSON.stringify({ code: 503, offline: true, data: null }), {
-                headers: { 'Content-Type': 'application/json' }
-              })
-          )
-        )
-    );
+    event.respondWith((async () => {
+      const cache = await caches.open(API_CACHE);
+      try {
+        const response = await fetch(request);
+        if (response && response.status === 200) await cache.put(request, response.clone());
+        return response;
+      } catch {
+        return (await cache.match(request)) || new Response(JSON.stringify({ code: 503, offline: true, data: null }), {
+          status: 503, headers: { 'Content-Type': 'application/json' }
+        });
+      }
+    })());
     return;
   }
 
-  // Fonts, Tailwind CDN, Icons & App Assets: Stale-While-Revalidate + resilient fallback
-  event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      const networkFetch = fetch(request)
-        .then((networkResponse) => {
-          if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
-            const clone = networkResponse.clone();
-            caches.open(STATIC_CACHE).then((cache) => cache.put(request, clone));
-          }
-          return networkResponse;
-        })
-        .catch(() => cachedResponse);
-
-      return cachedResponse || networkFetch;
-    })
-  );
+  // Static assets: stale-while-revalidate.
+  event.respondWith((async () => {
+    const cache = await caches.open(STATIC_CACHE);
+    const cached = await cache.match(request);
+    const network = fetch(request).then(async (response) => {
+      if (response && (response.status === 200 || response.type === 'opaque')) await cache.put(request, response.clone());
+      return response;
+    }).catch(() => cached);
+    return cached || (await network) || Response.error();
+  })());
 });
