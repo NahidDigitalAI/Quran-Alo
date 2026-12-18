@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'quran-alo-static-v33';
+const STATIC_CACHE = 'quran-alo-static-v50';
 const API_CACHE = 'quran-alo-api-v2';
 const PDF_CACHE = 'quran-alo-offline-pdfs-v1';
 
@@ -92,7 +92,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Quran & Prayer API responses: Network-First with cached fallback
-  if (url.hostname.includes('api.alquran.cloud') || url.hostname.includes('api.aladhan.com')) {
+  if (url.hostname.includes('api.alquran.cloud') || url.hostname.includes('api.aladhan.com') || url.hostname.includes('cdn.jsdelivr.net')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
