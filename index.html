@@ -23,7 +23,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -31,7 +31,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Noto Sans Bengali"', 'sans-serif'],
+            sans: ['Inter', '"Noto Sans Bengali"', 'sans-serif'],
             arabic: ['"Amiri"', 'serif']
           }
         }
@@ -249,7 +249,11 @@
 /* Quran Alo — Modern Islamic visual layer. Functional markup and scripts intentionally untouched. */
 :root{--qa-emerald:#08765b;--qa-deep:#064e3b;--qa-mint:#e9f7f0;--qa-gold:#c99a3b;--qa-ink:#172b25;--qa-line:#dcebe3;--qa-card:#fff;--qa-shadow:0 8px 28px rgba(8,78,59,.07)}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:#f4f8f5!important;color:var(--qa-ink)!important;font-family:Inter,"Noto Sans Bengali",system-ui,-apple-system,sans-serif;letter-spacing:.005em}
+body{background:#f4f8f5!important;color:var(--qa-ink)!important;font-family:Inter,"Noto Sans Bengali",system-ui,-apple-system,sans-serif;letter-spacing:.005em;font-synthesis:none;text-rendering:optimizeLegibility}
+/* Script-aware typography: Bengali UI, Arabic Quran, Latin/English UI. */
+:lang(bn),:lang(as){font-family:"Noto Sans Bengali",Inter,system-ui,sans-serif}
+:lang(ar),.arabic-text{font-family:Amiri,"Noto Naskh Arabic",serif}
+button,input,select,textarea{font-family:inherit}
 body.dark{background:#071b16!important;color:#e5f4ed!important}
 header.sticky{background:linear-gradient(115deg,#064e3b 0%,#08765b 58%,#0b8063 100%)!important;box-shadow:0 5px 24px rgba(4,54,40,.2)!important;border-bottom:1px solid rgba(255,255,255,.12)}
 header.sticky>div{max-width:1200px!important;min-height:68px}
@@ -650,6 +654,7 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
                   <span id="detAudioLabel">চালু করুন</span>
                 </button>
                 <button type="button" id="autoNextSurahBtn" onclick="toggleAutoNextSurah()" title="একটি সূরা শেষ হলে স্বয়ংক্রিয়ভাবে পরবর্তী সূরা চালু হবে" class="bg-emerald-950/90 hover:bg-emerald-800 text-emerald-200 border border-emerald-600/70 rounded-xl px-3 py-2 text-xs font-bold transition">🔁 অটো নেক্সট: চালু</button>
+                <button type="button" id="ayahSyncToggleBtn" onclick="toggleAyahSyncMode()" title="আয়াত শেষ হলে পরের আয়াত চালু হবে এবং চলমান আয়াত হাইলাইট হবে" class="bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold transition">✨ আয়াত Sync: চালু</button>
               </div>
             </div>
           </div>
@@ -1302,34 +1307,67 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
 
   </main>
 
-  <!-- Persistent Background Audio Bar (sits above mobile bottom nav) -->
-  <div id="audioBar" class="hidden fixed bottom-[64px] md:bottom-0 left-0 right-0 z-40 bg-emerald-950/95 text-white border-t border-emerald-800 backdrop-blur px-3 sm:px-4 py-2 shadow-2xl">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <button onclick="toggleAudioPlay()" id="audioPlayPauseBtn" class="w-10 h-10 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold flex items-center justify-center shrink-0">▶</button>
-        <div class="min-w-0">
-          <p id="audioTitle" class="text-sm font-bold truncate">সূরা আল-ফাতিহা — মিশারী রশিদ আল-আফাসী</p>
-          <p id="audioStatus" class="text-xs text-emerald-300">ব্যাকগ্রাউন্ড অডিও প্রস্তুত</p>
-        </div>
+  <!-- Quran Alo player: full controls only on Surah detail; compact background dock elsewhere -->
+  <div id="audioBar" class="hidden qalo-mini-player fixed bottom-[64px] md:bottom-0 left-0 right-0 z-40 text-white px-3 sm:px-4 pt-2 pb-2" aria-live="polite">
+    <div class="qalo-mini-inner max-w-6xl mx-auto">
+      <div class="qalo-mini-progress"><span id="qaloMiniProgress"></span></div>
+      <div class="flex items-center gap-2.5 min-w-0 py-1.5">
+        <div class="qalo-artwork" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 40 14v20L24 43 8 34V14L24 5Z"/><path d="M16 19c5-3 11-2 16 1M17 24c4-2 9-1 13 1M18 29c3-1 6 0 9 1"/></svg></div>
+        <button type="button" class="min-w-0 flex-1 text-left cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300" onclick="openCurrentPlayingAyah()" title="বর্তমান সূরা ও আয়াত খুলুন" aria-label="বর্তমানে চলা সূরা ও আয়াত খুলুন">
+          <p id="audioTitle" class="text-sm font-extrabold truncate">সূরা আল-ফাতিহা — মিশারী রশিদ আল-আফাসী</p>
+          <p id="audioStatus" class="text-[11px] text-emerald-200 truncate">ব্যাকগ্রাউন্ড অডিও প্রস্তুত · খুলতে ট্যাপ করুন</p>
+        </button>
+        <button onclick="toggleAudioPlay()" id="audioPlayPauseBtn" class="qalo-mini-play" aria-label="Play or pause">▶</button>
+        <button type="button" onclick="stopAndHideAudioBar()" class="qalo-close-btn" aria-label="অডিও বন্ধ করে প্লেয়ার বন্ধ করুন" title="বন্ধ করুন">×</button>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-        <select id="audioSpeedSelect" onchange="setAudioPlaybackSpeed(this.value)" title="প্লেব্যাক স্পিড" class="bg-emerald-900 text-amber-200 border border-emerald-700 rounded-lg px-2 py-1.5 text-xs font-bold">
-          <option value="0.75">0.75x</option>
-          <option value="1" selected>1x</option>
-          <option value="1.25">1.25x</option>
+      <div class="qalo-mini-extra" aria-label="Surah page playback controls">
+        <button onclick="stepSyncedAyah(-1)" title="আগের আয়াত" aria-label="আগের আয়াত">⏮</button>
+        <button onclick="stepSyncedAyah(1)" title="পরের আয়াত" aria-label="পরের আয়াত">⏭</button>
+        <select id="audioSpeedSelect" onchange="setAudioPlaybackSpeed(this.value)" title="প্লেব্যাক স্পিড" aria-label="Playback speed">
+          <option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option>
         </select>
-        <select id="audioSleepTimerSelect" onchange="setAudioSleepTimer(this.value)" title="স্লিপ টাইমার" class="bg-emerald-900 text-emerald-100 border border-emerald-700 rounded-lg px-2 py-1.5 text-xs font-semibold">
-          <option value="0">⏱ টাইমার: বন্ধ</option>
-          <option value="15">⏱ ১৫ মিনিট</option>
-          <option value="30">⏱ ৩০ মিনিট</option>
-          <option value="60">⏱ ৬০ মিনিট</option>
+        <select id="audioSleepTimerSelect" onchange="setAudioSleepTimer(this.value)" title="স্লিপ টাইমার" aria-label="Sleep timer">
+          <option value="0">⏱ বন্ধ</option><option value="15">১৫ মিনিট</option><option value="30">৩০ মিনিট</option><option value="60">৬০ মিনিট</option>
         </select>
         <span id="sleepTimerBadge" class="hidden text-[11px] font-bold px-2 py-1 rounded-lg bg-amber-400/20 text-amber-300"></span>
-        <button onclick="playPrevSurah()" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs" title="পূর্ববর্তী সূরা">⏮</button>
-        <button onclick="playNextSurah()" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs" title="পরবর্তী সূরা">⏭</button>
-        <button onclick="stopAndHideAudioBar()" class="px-2.5 py-1.5 rounded-lg bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold" title="অডিও বন্ধ করুন">✕</button>
+        <button onclick="playPrevSurah()" title="আগের সূরা">সূরা ⏮</button>
+        <button onclick="playNextSurah()" title="পরের সূরা">সূরা ⏭</button>
+        <button onclick="stopAndHideAudioBar()" class="qalo-stop-btn" title="অডিও বন্ধ করুন">■ Stop</button>
       </div>
     </div>
+  </div>
+
+  <!-- Expanded premium player sheet -->
+  <div id="qaloExpandedPlayer" class="hidden fixed inset-0 z-[85] qalo-player-overlay" role="dialog" aria-modal="true" aria-label="Quran Alo audio player">
+    <button class="qalo-player-backdrop" onclick="toggleQaloPlayerExpanded(false)" aria-label="Close player"></button>
+    <section class="qalo-player-sheet">
+      <div class="qalo-sheet-handle"></div>
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <button onclick="toggleQaloPlayerExpanded(false)" class="qalo-sheet-icon" aria-label="Minimize player"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button>
+        <div class="text-center min-w-0"><p class="qalo-overline">NOW PLAYING</p><p class="text-xs text-emerald-100/75">QURAN ALO · SMART RECITATION</p></div>
+        <button onclick="stopAndHideAudioBar();toggleQaloPlayerExpanded(false)" class="qalo-sheet-icon" aria-label="Stop playback"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
+      </div>
+      <div class="qalo-cover-art"><div class="qalo-cover-orbit"></div><div class="qalo-cover-center"><span>القرآن</span><small>QURAN ALO</small></div></div>
+      <div class="flex items-start justify-between gap-3 mt-6">
+        <div class="min-w-0"><h2 id="qaloExpandedTitle" class="text-xl font-extrabold truncate">সূরা আল-ফাতিহা</h2><p id="qaloExpandedStatus" class="text-sm text-emerald-200 mt-1">আয়াত Sync প্রস্তুত</p></div>
+        <span class="qalo-live-pill"><i></i> RECITATION</span>
+      </div>
+      <div class="mt-5">
+        <input id="qaloSeekRange" class="qalo-seek" type="range" min="0" max="1000" value="0" step="1" oninput="seekQaloAudio(this.value)" aria-label="অডিওর অবস্থান" />
+        <div class="flex justify-between text-[11px] text-emerald-100/65 tabular-nums mt-1"><span id="qaloElapsed">0:00</span><span id="qaloDuration">--:--</span></div>
+      </div>
+      <div class="qalo-main-controls mt-5">
+        <button onclick="stepSyncedAyah(-1)" aria-label="Previous ayah"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 6l-9 6 9 6V6Z"/></svg></button>
+        <button onclick="toggleAudioPlay()" id="qaloExpandedPlay" class="qalo-expanded-play" aria-label="Play or pause"><span id="qaloExpandedPlayGlyph">Ⅱ</span></button>
+        <button onclick="stepSyncedAyah(1)" aria-label="Next ayah"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 6l9 6-9 6V6Z"/></svg></button>
+      </div>
+      <div class="qalo-player-options mt-6">
+        <label>ক্বারী<select id="qaloExpandedQari" onchange="changeQari(this.value)"><option value="afs">মিশারী আল-আফাসী</option><option value="sds">আব্দুর রহমান আস-সুদাইস</option><option value="s_gmd">সাদ আল-গামদী</option><option value="basit">আব্দুল বাসিত</option></select></label>
+        <label>গতি<select id="qaloExpandedSpeed" onchange="setAudioPlaybackSpeed(this.value)"><option value="0.75">0.75x</option><option value="1" selected>1.0x</option><option value="1.25">1.25x</option></select></label>
+        <label>Sleep timer<select id="qaloExpandedSleep" onchange="setAudioSleepTimer(this.value)"><option value="0">বন্ধ</option><option value="15">১৫ মিনিট</option><option value="30">৩০ মিনিট</option><option value="60">৬০ মিনিট</option></select></label>
+      </div>
+      <div class="flex items-center justify-between gap-3 mt-5"><span class="text-xs text-emerald-100/65">আয়াতভিত্তিক অটো প্লে</span><span class="qalo-sync-badge">✨ AYAH SYNC ON</span></div>
+    </section>
   </div>
 
 
@@ -1898,6 +1936,10 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       });
       const homeBtn = document.getElementById('headerHomeBtn');
       if (homeBtn) homeBtn.classList.toggle('hidden', tab === 'home');
+      if (tab !== 'surahs' || tab === 'surahs') {
+        document.body.classList.remove('surah-detail-active');
+        updateQaloPlayerLayout();
+      }
       if (typeof resetAutoHomeTimer === 'function') resetAutoHomeTimer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       setTimeout(updateScrollIndicators, 120);
@@ -2016,7 +2058,7 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       if (pane === 'ayahs') {
         const container = document.getElementById('ayahsContainer');
         if (container && !container.children.length) {
-          loadFullSurahAyahs();
+          window.qaloAyahLoadPromise = loadFullSurahAyahs();
         }
       }
     }
@@ -2090,6 +2132,8 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       const detailViewEl = document.getElementById('surahDetailView');
       listViewEl.classList.add('hidden');
       detailViewEl.classList.remove('hidden');
+      document.body.classList.add('surah-detail-active');
+      updateQaloPlayerLayout();
       detailViewEl.classList.remove('surah-detail-enter');
       void detailViewEl.offsetWidth;
       detailViewEl.classList.add('surah-detail-enter');
@@ -2127,6 +2171,8 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       const detailViewEl = document.getElementById('surahDetailView');
       const listViewEl = document.getElementById('surahListView');
       detailViewEl.classList.add('hidden');
+      document.body.classList.remove('surah-detail-active');
+      updateQaloPlayerLayout();
       listViewEl.classList.remove('hidden');
       listViewEl.classList.remove('surah-list-enter');
       void listViewEl.offsetWidth;
@@ -2175,6 +2221,7 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
         const div = document.createElement('div');
         div.id = `ayah-card-${currentSurahNum}-${ayahNum}`;
         div.className = 'p-3.5 sm:p-4 rounded-2xl bg-emerald-50/60 dark:bg-slate-800/60 border border-emerald-100 dark:border-slate-700 space-y-2.5 overflow-hidden max-w-full transition-shadow';
+        if (currentAudioMode === 'ayah' && currentAyahNum === ayahNum) div.classList.add('ayah-sync-active', 'ring-2', 'ring-amber-400', 'bg-amber-50', 'dark:bg-amber-950/40');
 
         const arHtml = (ayahDisplayMode === 'both' || ayahDisplayMode === 'ar') && arText
           ? `<div class="w-full overflow-x-auto"><p class="arabic-text text-xl sm:text-2xl text-right text-emerald-950 dark:text-amber-100">${arText}</p></div>`
@@ -2193,6 +2240,7 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
             <span class="font-bold shrink-0 bg-emerald-100/80 dark:bg-emerald-900/50 px-2.5 py-0.5 rounded-full">আয়াত ${toBanglaDigits(ayahNum)}</span>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 hover:bg-emerald-200 font-bold transition" onclick="saveLastSurahPosition(${currentSurahNum}, ${ayahNum}, 'আয়াত পাঠ'); showAppToast('🔖 সূরা ${s[1]} • আয়াত ${toBanglaDigits(ayahNum)} পর্যন্ত সেভ হয়েছে')">🔖 এখানে রাখুন</button>
+              <button type="button" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 hover:bg-amber-200 font-bold transition" onclick="playAyahSync(${currentSurahNum}, ${ayahNum}, '${String(s[1]).replace("'", "\'")}')" title="এই আয়াত থেকে Sync তিলাওয়াত চালু করুন">▶ শুনুন</button>
               <button type="button" class="px-2.5 py-1 rounded-lg bg-amber-100/80 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 hover:bg-amber-200 font-bold transition" onclick="sendToCard('${safeAr}', '${safeBn}', '${safeRef}')">🎨 কার্ড বানান</button>
             </div>
           </div>
@@ -2245,10 +2293,10 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
     // Persistent Background Audio + Multi-Qari Switcher + MediaSession
     const audioPlayer = document.getElementById('quranAloAudio');
     const QARIS = {
-      afs: { name: 'মিশারী রশিদ আল-আফাসী', base: 'https://server8.mp3quran.net/afs/' },
-      sds: { name: 'আব্দুর রহমান আস-সুদাইস', base: 'https://server11.mp3quran.net/sds/' },
-      s_gmd: { name: 'সাদ আল-গামদী', base: 'https://server7.mp3quran.net/s_gmd/' },
-      basit: { name: 'আব্দুল বাসিত (মুরাত্তাল)', base: 'https://server7.mp3quran.net/basit/' }
+      afs: { name: 'মিশারী রশিদ আল-আফাসী', base: 'https://server8.mp3quran.net/afs/', ayahFolder: 'Alafasy_128kbps' },
+      sds: { name: 'আব্দুর রহমান আস-সুদাইস', base: 'https://server11.mp3quran.net/sds/', ayahFolder: 'Abdurrahmaan_As-Sudais_192kbps' },
+      s_gmd: { name: 'সাদ আল-গামদী', base: 'https://server7.mp3quran.net/s_gmd/', ayahFolder: 'Ghamadi_40kbps' },
+      basit: { name: 'আব্দুল বাসিত (মুরাত্তাল)', base: 'https://server7.mp3quran.net/basit/', ayahFolder: 'Abdul_Basit_Murattal_192kbps' }
     };
     let currentQariKey = localStorage.getItem('quranAloQari_v1') || 'afs';
     if (!QARIS[currentQariKey]) currentQariKey = 'afs';
@@ -2261,8 +2309,10 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
     function syncQariSelectors() {
       const s2 = document.getElementById('modalQariSelect');
       const s3 = document.getElementById('detQariSelect');
+      const s4 = document.getElementById('qaloExpandedQari');
       if (s2) s2.value = currentQariKey;
       if (s3) s3.value = currentQariKey;
+      if (s4) s4.value = currentQariKey;
     }
 
     function changeQari(qariKey) {
@@ -2272,21 +2322,33 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       syncQariSelectors();
     syncAyahDisplayModeButtons();
     updateAutoNextSurahUI();
+    updateAyahSyncToggleUI();
       const s = SURAHS.find(x => x[0] === currentSurahNum) || SURAHS[0];
       document.getElementById('audioTitle').textContent = `সূরা ${s[1]} — ${QARIS[currentQariKey].name}`;
-      if (!audioPlayer.paused && audioPlayer.src) {
-        playSurahAudio(s[0], s[1]);
+      if (audioPlayer.src) {
+        if (currentAudioMode === 'ayah') playAyahSync(currentSurahNum, currentAyahNum, s[1]);
+        else if (!audioPlayer.paused) playFullSurahAudio(s[0], s[1]);
       }
       showAppToast(`ক্বারী পরিবর্তন হয়েছে: ${QARIS[currentQariKey].name}`);
+    }
+
+    function updateQaloPlayerLayout() {
+      const detail = document.getElementById('surahDetailView');
+      const onSurahDetail = !!(detail && !detail.classList.contains('hidden') && document.body.classList.contains('surah-detail-active'));
+      document.body.classList.toggle('qalo-surah-player-mode', onSurahDetail);
+      const bar = document.getElementById('audioBar');
+      if (bar) bar.classList.toggle('qalo-background-mode', !onSurahDetail);
     }
 
     function showAudioBar() {
       const bar = document.getElementById('audioBar');
       if (bar) bar.classList.remove('hidden');
       document.body.classList.add('has-audio-bar');
+      updateQaloPlayerLayout();
     }
 
     function stopAndHideAudioBar() {
+      ++ayahSequenceToken;
       audioPlayer.pause();
       audioPlayer.currentTime = 0;
       document.getElementById('audioPlayPauseBtn').textContent = '▶';
@@ -2298,7 +2360,8 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       updateModalAudioBtn();
     }
 
-    function playSurahAudio(num, name) {
+    function playFullSurahAudio(num, name) {
+      currentAudioMode = 'surah';
       currentSurahNum = num;
       saveLastSurahPosition(num, 1, 'অডিও তিলাওয়াত');
       showAudioBar();
@@ -2348,12 +2411,194 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       });
     }
 
+    // Smart Quran Player: verse-by-verse audio with synchronized ayah highlighting.
+    let ayahSyncEnabled = localStorage.getItem('quranAloAyahSync_v1') !== '0';
+    let currentAudioMode = 'surah';
+    let currentAyahNum = 1;
+    let ayahSequenceToken = 0;
+
+    function updateAyahSyncToggleUI() {
+      const btn = document.getElementById('ayahSyncToggleBtn');
+      if (!btn) return;
+      btn.textContent = ayahSyncEnabled ? '✨ আয়াত Sync: চালু' : '🎧 সূরা অডিও: চালু';
+      btn.className = ayahSyncEnabled
+        ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold transition'
+        : 'bg-emerald-950/90 hover:bg-emerald-800 text-emerald-200 border border-emerald-600/70 rounded-xl px-3 py-2 text-xs font-bold transition';
+    }
+
+    updateAyahSyncToggleUI();
+
+    function toggleAyahSyncMode() {
+      ayahSyncEnabled = !ayahSyncEnabled;
+      localStorage.setItem('quranAloAyahSync_v1', ayahSyncEnabled ? '1' : '0');
+      updateAyahSyncToggleUI();
+      if (ayahSyncEnabled) {
+        showAppToast('✨ আয়াত Sync চালু। পরেরবার তিলাওয়াত শুরু করলে আয়াত ধরে চলবে।');
+      } else {
+        showAppToast('🎧 সম্পূর্ণ সূরা অডিও মোড চালু হয়েছে।');
+        if (currentAudioMode === 'ayah' && !audioPlayer.paused) {
+          const s = SURAHS.find(x => x[0] === currentSurahNum) || SURAHS[0];
+          playFullSurahAudio(s[0], s[1]);
+        }
+      }
+    }
+
+    function getAyahAudioUrl(surahNum, ayahNum) {
+      const qari = QARIS[currentQariKey] || QARIS.afs;
+      const file = String(surahNum).padStart(3, '0') + String(ayahNum).padStart(3, '0') + '.mp3';
+      return `https://everyayah.com/data/${qari.ayahFolder}/${file}`;
+    }
+
+    function highlightSyncedAyah(surahNum, ayahNum, shouldScroll = true) {
+      document.querySelectorAll('.ayah-sync-active').forEach(el => {
+        el.classList.remove('ayah-sync-active', 'ring-2', 'ring-amber-400', 'bg-amber-50', 'dark:bg-amber-950/40');
+      });
+      const card = document.getElementById(`ayah-card-${surahNum}-${ayahNum}`);
+      if (card) {
+        card.classList.add('ayah-sync-active', 'ring-2', 'ring-amber-400', 'bg-amber-50', 'dark:bg-amber-950/40');
+        const detail = document.getElementById('surahDetailView');
+        const isSurahReaderVisible = detail && !detail.classList.contains('hidden') && document.body.classList.contains('surah-detail-active');
+        if (shouldScroll && isSurahReaderVisible) {
+          requestAnimationFrame(() => card.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' }));
+        }
+      }
+    }
+
+    function updateSyncedAudioStatus(surahNum, ayahNum) {
+      const s = SURAHS.find(x => x[0] === surahNum) || [surahNum, `সূরা ${surahNum}`, '', '', 0];
+      const title = document.getElementById('audioTitle');
+      const status = document.getElementById('audioStatus');
+      if (title) title.textContent = `সূরা ${s[1]} · আয়াত ${toBanglaDigits(ayahNum)} — ${QARIS[currentQariKey].name}`;
+      if (status) status.textContent = `আয়াত Sync চলছে · ${toBanglaDigits(ayahNum)} / ${toBanglaDigits(s[4] || 0)}`;
+      const playBtn = document.getElementById('audioPlayPauseBtn');
+      if (playBtn) playBtn.textContent = '⏸';
+      highlightSyncedAyah(surahNum, ayahNum, true);
+      updateDetailAudioBtn();
+      updateModalAudioBtn();
+    }
+
+    async function playAyahSync(surahNum, ayahNum = 1, surahName = '') {
+      const s = SURAHS.find(x => x[0] === Number(surahNum)) || [Number(surahNum), surahName || `সূরা ${surahNum}`, '', '', 0];
+      const maxAyah = Number(s[4]) || 0;
+      if (!maxAyah || ayahNum < 1 || ayahNum > maxAyah) return;
+      currentSurahNum = Number(surahNum);
+      currentAyahNum = Number(ayahNum);
+      currentAudioMode = 'ayah';
+      const token = ++ayahSequenceToken;
+      const detailVisible = !document.getElementById('surahDetailView')?.classList.contains('hidden');
+      if (detailVisible) {
+        setSurahDetailPane('ayahs');
+        if (cachedLoadedSurahNum !== currentSurahNum || !cachedLoadedAyahs) await loadFullSurahAyahs();
+      }
+      showAudioBar();
+      saveLastSurahPosition(currentSurahNum, currentAyahNum, 'আয়াত Sync তিলাওয়াত');
+      updateSyncedAudioStatus(currentSurahNum, currentAyahNum);
+      if (detailVisible) {
+        requestAnimationFrame(() => {
+          const activeCard = document.getElementById(`ayah-card-${currentSurahNum}-${currentAyahNum}`);
+          if (activeCard) activeCard.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+        });
+      }
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      audioPlayer.src = getAyahAudioUrl(currentSurahNum, currentAyahNum);
+      audioPlayer.playbackRate = currentAudioSpeed || 1;
+      try {
+        await audioPlayer.play();
+        if (token !== ayahSequenceToken) return;
+        updateSyncedAudioStatus(currentSurahNum, currentAyahNum);
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: `সূরা ${s[1]} · আয়াত ${currentAyahNum}`,
+            artist: QARIS[currentQariKey].name,
+            album: 'Quran Alo · Ayah Sync',
+            artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }]
+          });
+          navigator.mediaSession.setActionHandler('play', () => audioPlayer.play());
+          navigator.mediaSession.setActionHandler('pause', () => audioPlayer.pause());
+          navigator.mediaSession.setActionHandler('previoustrack', () => stepSyncedAyah(-1));
+          navigator.mediaSession.setActionHandler('nexttrack', () => stepSyncedAyah(1));
+        }
+      } catch (err) {
+        if (token === ayahSequenceToken) {
+          const status = document.getElementById('audioStatus');
+          if (status) status.textContent = 'অডিও লোড হয়নি—ইন্টারনেট সংযোগ পরীক্ষা করে আবার চালু করুন';
+          showAppToast('এই আয়াতের অডিও চালু করা যায়নি। আবার চেষ্টা করুন।');
+        }
+      }
+    }
+
+    // Smoothly navigate from any tab to the currently playing Surah/Ayah.
+    let qaloCurrentAyahNavigation = false;
+    async function openCurrentPlayingAyah() {
+      if (qaloCurrentAyahNavigation) return;
+      qaloCurrentAyahNavigation = true;
+      const targetSurah = Number(currentSurahNum) || 1;
+      const targetAyah = currentAudioMode === 'ayah' ? (Number(currentAyahNum) || 1) : 1;
+      try {
+        // First switch the main tab, then allow its enter animation to begin.
+        switchTab('surahs');
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        openSurahDetail(targetSurah, 'ayahs');
+
+        // Wait until the Ayah list has finished loading and the detail transition settles.
+        if (window.qaloAyahLoadPromise) await window.qaloAyahLoadPromise;
+        if (cachedLoadedSurahNum !== targetSurah || !cachedLoadedAyahs) {
+          window.qaloAyahLoadPromise = loadFullSurahAyahs();
+          await window.qaloAyahLoadPromise;
+        }
+        await new Promise(resolve => setTimeout(resolve, 260));
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+        if (currentAudioMode === 'ayah') {
+          // Keep playback untouched; only refresh the visual sync/highlight.
+          highlightSyncedAyah(targetSurah, targetAyah, false);
+          const card = document.getElementById(`ayah-card-${targetSurah}-${targetAyah}`);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+        } else {
+          const pane = document.getElementById('detPane-ayahs');
+          if (pane) pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        showAudioBar();
+      } finally {
+        qaloCurrentAyahNavigation = false;
+      }
+    }
+
+    function stepSyncedAyah(step) {
+      if (currentAudioMode !== 'ayah') return;
+      const s = SURAHS.find(x => x[0] === currentSurahNum) || SURAHS[0];
+      let nextSurah = currentSurahNum;
+      let nextAyah = currentAyahNum + step;
+      if (nextAyah < 1) {
+        nextSurah = currentSurahNum > 1 ? currentSurahNum - 1 : 114;
+        const prev = SURAHS.find(x => x[0] === nextSurah);
+        nextAyah = prev ? prev[4] : 1;
+      } else if (nextAyah > s[4]) {
+        nextSurah = currentSurahNum < 114 ? currentSurahNum + 1 : 1;
+        nextAyah = 1;
+      }
+      const next = SURAHS.find(x => x[0] === nextSurah) || SURAHS[0];
+      if (nextSurah !== currentSurahNum && !document.getElementById('surahDetailView')?.classList.contains('hidden')) {
+        openSurahDetail(nextSurah, 'ayahs');
+      }
+      playAyahSync(nextSurah, nextAyah, next[1]);
+    }
+
+    function playSurahAudio(num, name) {
+      if (ayahSyncEnabled) return playAyahSync(num, 1, name);
+      return playFullSurahAudio(num, name);
+    }
+
     function toggleAudioPlay() {
       if (!audioPlayer.src) {
         playSurahAudio(1, 'আল-ফাতিহা');
         return;
       }
       if (audioPlayer.paused) {
+        const activeSurah = SURAHS.find(x => x[0] === currentSurahNum) || SURAHS[0];
+        if (ayahSyncEnabled && currentAudioMode !== 'ayah') { playAyahSync(currentSurahNum, currentAyahNum || 1, activeSurah[1]); return; }
+        if (!ayahSyncEnabled && currentAudioMode === 'ayah') { playFullSurahAudio(currentSurahNum, activeSurah[1]); return; }
         audioPlayer.play();
         document.getElementById('audioPlayPauseBtn').textContent = '⏸';
         document.getElementById('audioStatus').textContent = 'ব্যাকগ্রাউন্ডে চলছে';
@@ -2363,6 +2608,60 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
         document.getElementById('audioStatus').textContent = 'বিরতি দেওয়া হয়েছে';
       }
     }
+    function toggleQaloPlayerExpanded(force) {
+      // Expanded overlay intentionally disabled: controls stay inline on Surah detail only.
+      const modal = document.getElementById('qaloExpandedPlayer');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      updateQaloPlayerLayout();
+    }
+
+    function seekQaloAudio(value) {
+      if (!audioPlayer || !isFinite(audioPlayer.duration) || !audioPlayer.duration) return;
+      audioPlayer.currentTime = (Number(value) / 1000) * audioPlayer.duration;
+      const range = document.getElementById('qaloSeekRange'); if (range) range.style.setProperty('--seek', (Number(value)/10) + '%');
+      updateQaloPlayerUI();
+    }
+
+    function updateQaloPlayerUI() {
+      if (!audioPlayer) return;
+      const duration = Number.isFinite(audioPlayer.duration) ? audioPlayer.duration : 0;
+      const current = Number.isFinite(audioPlayer.currentTime) ? audioPlayer.currentTime : 0;
+      const pct = duration > 0 ? Math.min(100, Math.max(0, current / duration * 100)) : 0;
+      const mini = document.getElementById('qaloMiniProgress');
+      if (mini) mini.style.width = pct + '%';
+      const range = document.getElementById('qaloSeekRange');
+      if (range && !range.matches(':active')) range.value = String(Math.round(pct * 10));
+      if (range) range.style.setProperty('--seek', pct + '%');
+      const elapsed = document.getElementById('qaloElapsed');
+      const total = document.getElementById('qaloDuration');
+      if (elapsed) elapsed.textContent = formatPlaybackSec(current);
+      if (total) total.textContent = duration ? formatPlaybackSec(duration) : '--:--';
+      const title = document.getElementById('audioTitle')?.textContent || 'কুরআন তিলাওয়াত';
+      const status = document.getElementById('audioStatus')?.textContent || 'আয়াত Sync';
+      const expandedTitle = document.getElementById('qaloExpandedTitle');
+      const expandedStatus = document.getElementById('qaloExpandedStatus');
+      if (expandedTitle) expandedTitle.textContent = title.split(' — ')[0];
+      if (expandedStatus) expandedStatus.textContent = status;
+      const playing = !audioPlayer.paused && !audioPlayer.ended;
+      const glyph = playing ? 'Ⅱ' : '▶';
+      const miniPlay = document.getElementById('audioPlayPauseBtn'); if (miniPlay) miniPlay.textContent = playing ? 'Ⅱ' : '▶';
+      ['qaloMiniPlayGlyph','qaloExpandedPlayGlyph'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=glyph; });
+      const qari = document.getElementById('qaloExpandedQari');
+      if (qari && typeof currentQariKey !== 'undefined') qari.value = currentQariKey;
+      const speed = document.getElementById('qaloExpandedSpeed');
+      if (speed) speed.value = String(audioPlayer.playbackRate || 1);
+      const sleep = document.getElementById('qaloExpandedSleep');
+      const compactSleep = document.getElementById('audioSleepTimerSelect');
+      if (sleep && compactSleep) sleep.value = compactSleep.value;
+    }
+
+    if (audioPlayer) {
+      ['timeupdate','loadedmetadata','durationchange','play','pause','ended','ratechange','seeked'].forEach(ev => {
+        audioPlayer.addEventListener(ev, updateQaloPlayerUI);
+      });
+    }
+
     function playPrevSurah() {
       const prev = currentSurahNum > 1 ? currentSurahNum - 1 : 114;
       const s = SURAHS.find(x => x[0] === prev);
@@ -4165,7 +4464,7 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       const s = SURAHS.find(x => x[0] === modalPdfSurahNum) || [modalPdfSurahNum, `সূরা ${modalPdfSurahNum}`];
       const expectedUrl = getSurahAudioUrl(modalPdfSurahNum);
 
-      if (audioPlayer.src === expectedUrl) {
+      if (audioPlayer.src === expectedUrl || (currentAudioMode === 'ayah' && currentSurahNum === modalPdfSurahNum)) {
         if (audioPlayer.paused) {
           audioPlayer.play();
           document.getElementById('audioPlayPauseBtn').textContent = '⏸';
@@ -4186,7 +4485,7 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       const label = document.getElementById('detAudioLabel');
       const btn = document.getElementById('detPlayAudioBtn');
       if (!icon || !label || !btn) return;
-      const isPlayingThis = !audioPlayer.paused && audioPlayer.src === getSurahAudioUrl(currentSurahNum);
+      const isPlayingThis = !audioPlayer.paused && currentSurahNum > 0 && (currentAudioMode === 'ayah' || audioPlayer.src === getSurahAudioUrl(currentSurahNum));
       if (isPlayingThis) {
         icon.textContent = '⏹';
         label.textContent = 'স্টপ করুন';
@@ -4201,7 +4500,8 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
     function toggleDetailSurahAudio() {
       const s = SURAHS.find(x => x[0] === currentSurahNum) || [currentSurahNum, `সূরা ${currentSurahNum}`];
       const expectedUrl = getSurahAudioUrl(currentSurahNum);
-      if (audioPlayer.src === expectedUrl && !audioPlayer.paused) {
+      if ((currentAudioMode === 'ayah' || audioPlayer.src === expectedUrl) && !audioPlayer.paused) {
+        ++ayahSequenceToken;
         audioPlayer.pause();
         audioPlayer.currentTime = 0;
         document.getElementById('audioPlayPauseBtn').textContent = '▶';
@@ -4235,6 +4535,23 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
     }
 
     audioPlayer.addEventListener('ended', () => {
+      if (currentAudioMode === 'ayah') {
+        const activeSurah = SURAHS.find(x => x[0] === currentSurahNum) || SURAHS[0];
+        if (currentAyahNum < activeSurah[4]) {
+          playAyahSync(currentSurahNum, currentAyahNum + 1, activeSurah[1]);
+        } else if (autoNextSurahEnabled) {
+          const nextNum = currentSurahNum < 114 ? currentSurahNum + 1 : 1;
+          const nextObj = SURAHS.find(x => x[0] === nextNum) || [nextNum, `সূরা ${nextNum}`];
+          if (!document.getElementById('surahDetailView')?.classList.contains('hidden')) openSurahDetail(nextNum, 'ayahs');
+          playAyahSync(nextObj[0], 1, nextObj[1]);
+        } else {
+          document.getElementById('audioPlayPauseBtn').textContent = '▶';
+          document.getElementById('audioStatus').textContent = 'সূরার তিলাওয়াত শেষ হয়েছে';
+        }
+        updateModalAudioBtn();
+        updateDetailAudioBtn();
+        return;
+      }
       if (autoNextSurahEnabled) {
         const nextNum = currentSurahNum < 114 ? currentSurahNum + 1 : 1;
         const nextObj = SURAHS.find(x => x[0] === nextNum) || [nextNum, `সূরা ${nextNum}`];
@@ -7267,6 +7584,10 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       const rate = parseFloat(val) || 1;
       currentAudioSpeed = rate;
       if (audioPlayer) audioPlayer.playbackRate = rate;
+      const compactSpeed = document.getElementById('audioSpeedSelect');
+      const expandedSpeed = document.getElementById('qaloExpandedSpeed');
+      if (compactSpeed) compactSpeed.value = String(rate);
+      if (expandedSpeed) expandedSpeed.value = String(rate);
       showAppToast(`🎧 প্লেব্যাক স্পিড: ${rate}x`);
     }
 
@@ -7293,6 +7614,10 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
         sleepTimerInterval = null;
       }
       const badge = document.getElementById('sleepTimerBadge');
+      const compactTimer = document.getElementById('audioSleepTimerSelect');
+      const expandedTimer = document.getElementById('qaloExpandedSleep');
+      if (compactTimer) compactTimer.value = String(mins);
+      if (expandedTimer) expandedTimer.value = String(mins);
       if (mins <= 0) {
         sleepTimerRemainingSec = 0;
         if (badge) badge.classList.add('hidden');
@@ -7804,4 +8129,71 @@ header nav,nav.md\\:hidden.fixed,nav.hidden.md\\:block{flex-wrap:nowrap!importan
 @media(max-width:380px){.home-pdf-filter-row{grid-template-columns:minmax(0,1fr)}.home-pdf-offline-status{justify-content:space-around}.home-pdf-stat{gap:.45rem}.home-pdf-select-wrap select{font-size:.84rem}}
 @media(min-width:640px){.home-pdf-controls{max-width:720px}.home-pdf-filter-row{grid-template-columns:minmax(0,1.15fr) minmax(170px,.85fr)}}
 @media(prefers-reduced-motion:reduce){.home-pdf-search-wrap input,.home-pdf-offline-status,.home-pdf-select-wrap{transition:none!important}}
+
+    .ayah-sync-active { transition: background-color .25s ease, box-shadow .25s ease, border-color .25s ease; border-color: #f59e0b !important; }
+    @media (prefers-reduced-motion: reduce) { .ayah-sync-active { transition: none !important; } }
+
+/* Premium Spotify-inspired player skin — original Quran Alo visual identity */
+.qalo-mini-player{background:linear-gradient(105deg,rgba(3,39,31,.98),rgba(5,76,57,.98));border-top:1px solid rgba(110,231,183,.24);box-shadow:0 -12px 35px rgba(0,0,0,.2);backdrop-filter:blur(18px);}
+.qalo-mini-inner{position:relative;border-radius:17px;background:linear-gradient(110deg,rgba(13,85,65,.78),rgba(8,57,46,.78));padding:2px 10px 5px;border:1px solid rgba(167,243,208,.12);}
+.qalo-mini-progress{height:2px;background:rgba(255,255,255,.13);border-radius:10px;overflow:hidden;margin:0 -1px 2px}.qalo-mini-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#34d399,#f6c453);transition:width .18s linear;}
+.qalo-artwork{width:43px;height:43px;flex:0 0 43px;border-radius:12px;background:linear-gradient(145deg,#d5a947,#0c7658 55%,#064e3b);display:grid;place-items:center;box-shadow:0 5px 15px rgba(0,0,0,.2)}.qalo-artwork svg{width:30px;height:30px;fill:none;stroke:#fff2c7;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.qalo-mini-play{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#e8bd58;color:#082f25;font-size:20px;font-weight:900;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .16s,background .16s}.qalo-mini-play:active,.qalo-expanded-play:active{transform:scale(.94)}
+.qalo-expand-btn,.qalo-sheet-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.08);color:#d1fae5}.qalo-expand-btn svg,.qalo-sheet-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qalo-mini-extra{display:none;align-items:center;justify-content:flex-end;gap:6px;padding:3px 0 2px}.qalo-mini-extra button,.qalo-mini-extra select{background:rgba(255,255,255,.09);border:1px solid rgba(167,243,208,.13);color:#e6fff3;border-radius:9px;padding:6px 8px;font-size:11px;font-weight:700}.qalo-mini-extra select{max-width:105px}.qalo-stop-btn{color:#fecaca!important}
+.qalo-player-overlay{display:flex;align-items:flex-end;justify-content:center}.qalo-player-backdrop{position:absolute;inset:0;background:rgba(0,15,11,.72);backdrop-filter:blur(7px);animation:qaloFade .22s ease}.qalo-player-sheet{position:relative;width:min(100%,620px);max-height:94dvh;overflow:auto;padding:12px 23px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:radial-gradient(ellipse at 50% 0%,rgba(21,117,84,.8),transparent 55%),linear-gradient(155deg,#073e30,#03271f 72%);border:1px solid rgba(202,165,80,.28);color:#fff;box-shadow:0 -18px 65px rgba(0,0,0,.4);animation:qaloSheetUp .28s cubic-bezier(.2,.8,.2,1)}
+.qalo-sheet-handle{width:42px;height:4px;border-radius:9px;background:rgba(236,253,245,.32);margin:0 auto 17px}.qalo-overline{font-size:10px;letter-spacing:.22em;font-weight:900;color:#f1cc72}.qalo-cover-art{width:min(62vw,260px);aspect-ratio:1;margin:0 auto;border-radius:26px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 25%,#e9c66f 0,#a77b35 14%,transparent 15%),linear-gradient(145deg,#0b7958,#064432 55%,#032b21);box-shadow:0 18px 42px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,230,163,.35)}
+.qalo-cover-art:before,.qalo-cover-art:after{content:"";position:absolute;width:78%;height:78%;border:1px solid rgba(255,230,163,.32);transform:rotate(45deg);border-radius:24px}.qalo-cover-art:after{width:58%;height:58%;transform:rotate(0);border-radius:50%;border-style:dashed}.qalo-cover-orbit{position:absolute;width:120%;height:120%;border-radius:50%;border:1px solid rgba(255,232,176,.13);animation:qaloRotate 32s linear infinite}.qalo-cover-center{z-index:1;display:flex;flex-direction:column;align-items:center;gap:7px;color:#fff0c3;text-shadow:0 2px 8px #063d2e}.qalo-cover-center span{font-family:serif;font-size:clamp(34px,10vw,52px);font-weight:700}.qalo-cover-center small{font-size:9px;letter-spacing:.28em;font-weight:900;color:#f3d27f}.qalo-live-pill,.qalo-sync-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(238,198,102,.28);background:rgba(238,198,102,.1);color:#f6d98e;padding:6px 9px;border-radius:30px;font-size:9px;letter-spacing:.08em;font-weight:900;white-space:nowrap}.qalo-live-pill i{width:6px;height:6px;border-radius:50%;background:#54dfa5;box-shadow:0 0 0 4px rgba(84,223,165,.12)}
+.qalo-seek{appearance:none;width:100%;height:5px;border-radius:9px;background:linear-gradient(90deg,#e9c15e 0%,#e9c15e var(--seek,0%),rgba(255,255,255,.2) var(--seek,0%),rgba(255,255,255,.2) 100%);outline:none;cursor:pointer}.qalo-seek::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#f5d27b;border:2px solid #fff;box-shadow:0 1px 7px rgba(0,0,0,.3)}.qalo-seek::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#f5d27b;border:2px solid #fff}
+.qalo-main-controls{display:flex;align-items:center;justify-content:center;gap:38px}.qalo-main-controls>button:not(.qalo-expanded-play){width:38px;height:38px;display:grid;place-items:center;color:#d1fae5}.qalo-main-controls svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.qalo-expanded-play{width:66px;height:66px;border-radius:50%;background:linear-gradient(145deg,#f4d47f,#d5a63f);color:#073c2d;font-size:28px;font-weight:900;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .16s}
+.qalo-player-options{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:8px}.qalo-player-options label{display:flex;flex-direction:column;gap:6px;color:#b9e5d4;font-size:10px;font-weight:800}.qalo-player-options select{width:100%;min-width:0;background:#0a4a38;border:1px solid rgba(167,243,208,.2);color:#f4e4b8;border-radius:11px;padding:9px 7px;font-size:11px;font-weight:700;outline:none}
+@keyframes qaloFade{from{opacity:0}to{opacity:1}}@keyframes qaloSheetUp{from{transform:translateY(35px);opacity:.7}to{transform:translateY(0);opacity:1}}@keyframes qaloRotate{to{transform:rotate(360deg)}}
+@media(min-width:768px){.qalo-mini-player{bottom:0}.qalo-mini-inner{padding:2px 14px 5px}.qalo-mini-extra{display:flex}.qalo-player-overlay{align-items:center;padding:20px}.qalo-player-sheet{border-radius:28px;max-height:90vh;padding:15px 30px 28px}.qalo-cover-art{width:230px}}
+@media(max-width:390px){.qalo-mini-inner{padding-left:7px;padding-right:7px}.qalo-artwork{width:38px;height:38px;flex-basis:38px}.qalo-mini-play{width:38px;height:38px;flex-basis:38px}.qalo-expand-btn{width:29px;height:29px}.qalo-player-sheet{padding-left:17px;padding-right:17px}.qalo-player-options{gap:6px}.qalo-player-options select{font-size:10px;padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){.qalo-player-sheet,.qalo-player-backdrop,.qalo-cover-orbit{animation:none!important}.qalo-mini-play,.qalo-expanded-play{transition:none!important}}
+
+
+/* Quran Alo: unobtrusive playback dock and Surah-only transport controls */
+.qalo-mini-player{transition:transform .22s ease,opacity .22s ease;}
+.qalo-mini-inner{border-radius:15px;padding:3px 10px 5px;}
+.qalo-artwork{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#0b7858,#064333);border:1px solid rgba(241,207,123,.35);}
+.qalo-artwork svg{width:25px;height:25px;fill:none;stroke:#f4d58a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.qalo-mini-play{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:#e8bd58;color:#082f25;font-size:19px;font-weight:900;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.2);transition:transform .16s,background .16s;}
+.qalo-mini-play:active,.qalo-close-btn:active,.qalo-mini-extra button:active{transform:scale(.94);}
+.qalo-close-btn{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:#f7d98d;font-size:23px;line-height:1;}
+.qalo-mini-extra{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:7px 0 3px;border-top:1px solid rgba(167,243,208,.13);margin-top:2px;}
+.qalo-mini-extra button,.qalo-mini-extra select{background:rgba(255,255,255,.09);border:1px solid rgba(167,243,208,.16);color:#e6fff3;border-radius:10px;padding:7px 9px;font-size:12px;font-weight:700;min-height:34px;}
+.qalo-mini-extra select{max-width:105px;color-scheme:dark;}
+.qalo-mini-extra .qalo-stop-btn{color:#fecaca!important;border-color:rgba(248,113,113,.25);}
+body.qalo-surah-player-mode .qalo-mini-extra{display:flex;animation:qaloControlsIn .18s ease both;}
+body.qalo-surah-player-mode .qalo-mini-player{bottom:64px;}
+body.qalo-surah-player-mode.has-audio-bar{padding-bottom:calc(190px + env(safe-area-inset-bottom));}
+.qalo-background-mode .qalo-mini-extra{display:none!important;}
+.qalo-background-mode .qalo-expand-btn{display:none!important;}
+body:not(.qalo-surah-player-mode) .qalo-mini-player{padding-top:5px;padding-bottom:5px;}
+body:not(.qalo-surah-player-mode).has-audio-bar{padding-bottom:calc(132px + env(safe-area-inset-bottom));}
+@keyframes qaloControlsIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:768px){body.qalo-surah-player-mode .qalo-mini-player{bottom:0;}body.qalo-surah-player-mode.has-audio-bar{padding-bottom:150px;}body:not(.qalo-surah-player-mode).has-audio-bar{padding-bottom:92px;}}
+@media(max-width:390px){.qalo-mini-inner{padding-left:7px;padding-right:7px}.qalo-mini-extra{gap:5px}.qalo-mini-extra button,.qalo-mini-extra select{font-size:11px;padding:6px 7px;}}
+@media(prefers-reduced-motion:reduce){.qalo-mini-player,.qalo-mini-play,.qalo-close-btn,.qalo-mini-extra{transition:none!important;animation:none!important;}}
+
+
+/* Release 58: keep the Surah reader player compact; secondary controls must not cover Ayahs. */
+body.qalo-surah-player-mode .qalo-mini-extra{display:none!important;}
+body.qalo-surah-player-mode.has-audio-bar{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important;}
+body.qalo-surah-player-mode .qalo-mini-player{padding-top:4px!important;padding-bottom:4px!important;}
+body.qalo-surah-player-mode .qalo-mini-inner{max-width:760px;border-radius:14px;padding:2px 9px 3px!important;}
+body.qalo-surah-player-mode .qalo-mini-inner>div.flex{padding-top:3px!important;padding-bottom:3px!important;gap:8px!important;}
+@media(min-width:768px){body.qalo-surah-player-mode.has-audio-bar{padding-bottom:100px!important;}}
+
+/* Release 57: prevent the expanded sheet CSS from overriding the hidden state. */
+#qaloExpandedPlayer.hidden,.qalo-player-overlay.hidden{display:none!important;}
+/* Background playback stays as a small unobtrusive dock; never reserve a large page area. */
+body:not(.qalo-surah-player-mode).has-audio-bar{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;}
+body:not(.qalo-surah-player-mode) .qalo-mini-player{bottom:calc(58px + env(safe-area-inset-bottom));padding:4px 10px!important;}
+body:not(.qalo-surah-player-mode) .qalo-mini-inner{max-width:760px;border-radius:14px;background:linear-gradient(110deg,rgba(4,68,49,.98),rgba(7,91,65,.98));box-shadow:0 5px 22px rgba(0,0,0,.20);}
+body:not(.qalo-surah-player-mode) .qalo-mini-progress{height:2px;}
+body:not(.qalo-surah-player-mode) .qalo-mini-extra{display:none!important;}
+.ayah-sync-active{scroll-margin-top:100px;scroll-margin-bottom:150px;transition:background-color .25s ease,box-shadow .25s ease,border-color .25s ease;}
+@media(prefers-reduced-motion:reduce){.ayah-sync-active{transition:none!important;}}
 </style>
