@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Quran Alo | কুরআন আলো — বাংলা অনুবাদ, শানে নুযুল ও অডিও</title>
+  <title>Quran Alo | القرآن الكريم — বাংলা অনুবাদ ও ব্যাখ্যা</title>
   <meta name="description" content="পবিত্র কুরআনের ১১৪টি সূরা, শানে নুযুল, গল্পের আকারে বাংলা ব্যাখ্যা, ব্যাকগ্রাউন্ড অডিও তিলাওয়াত, নামাযের সময়সূচী, তাসবীহ ও আয়াত কার্ড স্টুডিও।" />
 
   <!-- Favicon & PWA Icons (Relative paths work everywhere) -->
@@ -326,8 +326,8 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchTab('home')">
         <img src="icons/icon-192.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow border border-amber-400/50 shrink-0" /><div class="hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-800 border border-amber-400/50 text-amber-300 font-bold text-base flex items-center justify-center shrink-0">ق</div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-xl font-bold tracking-tight leading-none truncate">কুরআন আলো <span class="hidden sm:inline text-amber-300 text-sm font-normal">(Quran Alo)</span></h1>
-          <p class="text-[11px] sm:text-xs text-emerald-200 mt-0.5 truncate">১১৪টি সূরা • শানে নুযুল • PDF নোট</p>
+          <h1 class="text-base sm:text-xl font-bold tracking-tight leading-none truncate">Quran Alo <span class="text-amber-300 text-sm font-normal">القرآن الكريم</span></h1>
+          <p class="text-[11px] sm:text-xs text-emerald-200 mt-0.5 truncate">১১৪টি সূরা • বাংলা অনুবাদ • বিস্তারিত ব্যাখ্যা</p>
         </div>
       </div>
 
@@ -395,7 +395,8 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
             </div>
           </div>
           <div id="homeDayDateBadge" class="text-xs sm:text-sm font-bold text-amber-200 leading-snug"></div>
-          <h2 class="text-lg sm:text-2xl font-bold tracking-tight leading-snug max-w-full">কুরআনের আলোয় প্রতিদিনের পথচলা</h2>
+          <h2 class="text-lg sm:text-2xl font-bold tracking-tight leading-snug max-w-full">A Daily Journey with the Quran</h2>
+          <p class="text-sm sm:text-base font-semibold text-emerald-100">نور القرآن — কুরআনের আলোয় প্রতিদিনের পথচলা</p>
           <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm leading-snug">
             <p id="homeBanglaCalendarText" class="text-emerald-100"></p>
             <span class="text-emerald-300/80">•</span>
@@ -533,10 +534,20 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
             <h2 class="text-xl sm:text-2xl font-bold text-emerald-950 dark:text-emerald-200">কুরআন নোট ও ইনফোগ্রাফিক লাইব্রেরি</h2>
             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">প্রতিটি সূরার গভীর শব্দবিশ্লেষণ, চার্ট ও ডায়াগ্রাম — আল্ট্রা-HD ও নাইট রিডার মোডে পড়ুন</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-            <input type="text" id="homePdfSearch" oninput="renderHomePdfGrid()" placeholder="সূরা খুঁজুন (যেমন: ফাতিহা, ৩৬, ইউসুফ)..." class="flex-1 sm:w-64 px-4 py-2.5 rounded-xl border border-emerald-200 dark:border-slate-700 bg-emerald-50/40 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            <button type="button" id="offlinePdfStatusBadge" onclick="toggleOfflinePdfFilter()" title="অফলাইনে সেভ করা সূরাগুলো দেখুন" class="px-3 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-900 dark:text-emerald-200 border border-emerald-300/70 dark:border-emerald-700 text-xs font-bold whitespace-nowrap shadow-sm transition">📥 অফলাইন: ০ • 🌐 অনলাইন: ১১৪</button>
-            <select id="homePdfFilter" onchange="renderHomePdfGrid()" class="px-3 py-2.5 rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold">
+          <div class="home-pdf-controls w-full">
+            <label class="home-pdf-search-wrap" for="homePdfSearch">
+              <svg class="home-pdf-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+              <input type="search" id="homePdfSearch" oninput="renderHomePdfGrid()" placeholder="সূরা খুঁজুন (যেমন: ফাতিহা, ৩৬, ইউসুফ)..." autocomplete="off" />
+            </label>
+            <div class="home-pdf-filter-row">
+              <button type="button" id="offlinePdfStatusBadge" onclick="toggleOfflinePdfFilter()" title="অফলাইনে সেভ করা সূরাগুলো দেখুন" aria-label="অফলাইন ও অনলাইন সূরার সংখ্যা; চাপ দিলে অফলাইন সূরা ফিল্টার হবে" class="home-pdf-offline-status">
+                <span class="home-pdf-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/></svg><span class="home-pdf-stat-label">অফলাইন</span><strong id="homePdfOfflineCount">০</strong></span>
+                <span class="home-pdf-status-divider" aria-hidden="true"></span>
+                <span class="home-pdf-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="home-pdf-stat-label">অনলাইন</span><strong id="homePdfOnlineCount">১১৪</strong></span>
+              </button>
+              <label class="home-pdf-select-wrap" for="homePdfFilter">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>
+                <select id="homePdfFilter" onchange="renderHomePdfGrid()">
               <option value="all">সব (১১৪)</option>
               <option value="মাক্কী">মাক্কী</option>
               <option value="মাদানী">মাদানী</option>
@@ -544,8 +555,10 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
               <option value="unread">বাকি আছে</option>
               <option value="favorite">❤️ প্রিয় সূরা</option>
               <option value="hasnote">📝 ব্যক্তিগত নোট</option>
-              <option value="offline">📥 অফলাইনে সেভ</option>
-            </select>
+                  <option value="offline">📥 অফলাইনে সেভ</option>
+                </select>
+              </label>
+            </div>
           </div>
         </div>
 
@@ -1966,17 +1979,19 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
         return matchF && matchQ;
       }).forEach(s => {
         const card = document.createElement('div');
-        card.className = 'bg-white dark:bg-slate-900 p-4 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 cursor-pointer transition flex items-center justify-between gap-3 shadow-sm';
+        card.className = 'surah-list-card bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 cursor-pointer shadow-sm';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `সূরা ${s[1]} খুলুন`);
         card.onclick = () => openSurahDetail(s[0]);
+        card.onkeydown = (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openSurahDetail(s[0]); } };
         card.innerHTML = `
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 font-bold flex items-center justify-center text-sm">${s[0]}</div>
-            <div>
-              <h4 class="font-bold text-sm sm:text-base">${s[1]}</h4>
-              <p class="text-xs text-slate-500">${s[3]} • ${s[4]} আয়াত • ${s[5]}</p>
-            </div>
+          <span class="surah-number-badge" aria-hidden="true">${toBanglaDigits(s[0])}</span>
+          <div class="surah-list-info">
+            <h4 class="surah-list-name">${s[1]}</h4>
+            <p class="surah-list-meta">${s[3]} <span aria-hidden="true">•</span> ${toBanglaDigits(s[4])} আয়াত <span aria-hidden="true">•</span> ${s[5]}</p>
           </div>
-          <div class="arabic-text text-xl text-emerald-800 dark:text-emerald-300">${s[2]}</div>
+          <div class="surah-list-arabic arabic-text" lang="ar" dir="rtl">${s[2]}</div>
         `;
         grid.appendChild(card);
       });
@@ -7548,7 +7563,15 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
       if (!badge || typeof getOfflinePdfs !== 'function') return;
       const offCount = getOfflinePdfs().length;
       const onlineCount = Math.max(0, 114 - offCount);
-      badge.textContent = `📥 অফলাইন: ${toBanglaDigits(offCount)} • 🌐 অনলাইন: ${toBanglaDigits(onlineCount)}`;
+      const offlineCount = document.getElementById('homePdfOfflineCount');
+      const onlineCountEl = document.getElementById('homePdfOnlineCount');
+      if (offlineCount && onlineCountEl) {
+        offlineCount.textContent = toBanglaDigits(offCount);
+        onlineCountEl.textContent = toBanglaDigits(onlineCount);
+      } else {
+        badge.textContent = `অফলাইন: ${toBanglaDigits(offCount)} • অনলাইন: ${toBanglaDigits(onlineCount)}`;
+      }
+      badge.setAttribute('aria-label', `অফলাইন ${toBanglaDigits(offCount)}টি, অনলাইন ${toBanglaDigits(onlineCount)}টি। অফলাইন সূরা ফিল্টার করতে চাপ দিন।`);
     }
 
     function toggleOfflinePdfFilter() {
@@ -7700,6 +7723,46 @@ header nav,nav.md\\:hidden.fixed,nav.hidden.md\\:block{flex-wrap:nowrap!importan
 }
 .dark main :focus-visible { outline-color:#d6b66d; }
 
+
+/* Surah list cards: stable three-column layout on phones; prevent Arabic glyph wrapping. */
+#surahGrid { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+@media (min-width: 640px) { #surahGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; } }
+@media (min-width: 1024px) { #surahGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.surah-list-card {
+  width:100%; min-width:0; min-height:88px; padding:.9rem;
+  display:flex; align-items:center; gap:.8rem; text-align:left;
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.surah-list-card:active { transform:scale(.99); }
+.surah-list-card:focus-visible { outline:3px solid rgba(16,185,129,.55); outline-offset:3px; }
+.surah-number-badge {
+  width:44px; height:44px; min-width:44px; flex:0 0 44px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:13px; background:#d1fae5; color:#064e3b;
+  border:1px solid #6ee7b7; font-family:'Noto Sans Bengali',sans-serif;
+  font-size:1rem; font-weight:800; line-height:1;
+}
+.dark .surah-number-badge { background:#145044; color:#ecfdf5; border-color:#34d399; }
+.surah-list-info { flex:1 1 auto; min-width:0; }
+.surah-list-name { margin:0; color:#102b24; font-size:1rem; line-height:1.45; font-weight:800; overflow-wrap:anywhere; }
+.dark .surah-list-name { color:#f1f5f9; }
+.surah-list-meta { margin:.18rem 0 0; color:#64748b; font-size:.76rem; line-height:1.45; overflow-wrap:anywhere; }
+.dark .surah-list-meta { color:#a8b8b2; }
+.surah-list-arabic {
+  flex:0 0 auto; min-width:max-content; max-width:42%;
+  padding:0!important; margin:0; color:#065f46; font-size:clamp(1.2rem, 4.8vw, 1.55rem);
+  line-height:1.5!important; white-space:nowrap!important; word-break:normal!important;
+  overflow-wrap:normal!important; direction:rtl; text-align:right; unicode-bidi:plaintext;
+}
+.dark .surah-list-arabic { color:#6ee7b7; }
+@media(max-width:380px) {
+  .surah-list-card { gap:.55rem; padding:.7rem; }
+  .surah-number-badge { width:39px; height:39px; min-width:39px; flex-basis:39px; }
+  .surah-list-arabic { font-size:1.12rem; max-width:39%; }
+  .surah-list-name { font-size:.93rem; }
+  .surah-list-meta { font-size:.7rem; }
+}
+
 /* Tasbih target presets: high-contrast, readable in both light and dark themes. */
 #tab-tasbih .tasbih-target-btn{background:#d1fae5!important;color:#064e3b!important;border:1px solid #6ee7b7!important;min-width:54px;min-height:42px;font-size:15px;font-weight:800!important;box-shadow:0 2px 7px rgba(6,78,59,.10)}
 .dark #tab-tasbih .tasbih-target-btn{background:#145044!important;color:#f0fdf4!important;border-color:#34d399!important}
@@ -7711,4 +7774,34 @@ header nav,nav.md\\:hidden.fixed,nav.hidden.md\\:block{flex-wrap:nowrap!importan
 .dark #tab-home .home-quick-card h3{color:#a7f3d0}
 #tab-home .home-quick-card p{line-height:1.55}
 #tab-prayer #dailyAyahArabic{line-height:2.05}
+
+
+/* Mobile-first Quran notes controls: clear labels, balanced sizing and lightweight motion. */
+.home-pdf-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;min-width:0}
+.home-pdf-search-wrap{position:relative;display:flex;align-items:center;width:100%;min-width:0}
+.home-pdf-search-icon{position:absolute;left:1rem;width:1.15rem;height:1.15rem;fill:none;stroke:#0f766e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.home-pdf-search-wrap input{width:100%;min-width:0;min-height:48px;padding:.75rem 1rem .75rem 2.85rem;border:1px solid #b7d9cc;border-radius:1rem;background:#f0faf5;color:#12372e;font-size:.9rem;outline:none;transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+.home-pdf-search-wrap input::placeholder{color:#82978f;opacity:1}
+.home-pdf-search-wrap input:focus{border-color:#0f9b72;box-shadow:0 0 0 3px rgba(16,185,129,.15);background:#fff}
+.home-pdf-filter-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.65rem;align-items:stretch;min-width:0}
+.home-pdf-offline-status{width:100%;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:space-evenly;gap:.35rem;padding:.45rem .55rem;border:1px solid #08765b;border-radius:1rem;background:linear-gradient(135deg,#08664f,#064e3b);color:#fff!important;box-shadow:0 3px 10px rgba(6,78,59,.12);font-size:.76rem;font-weight:700;line-height:1.2;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.home-pdf-offline-status:hover{filter:brightness(1.06);box-shadow:0 5px 14px rgba(6,78,59,.2)}
+.home-pdf-offline-status:active{transform:scale(.985)}
+.home-pdf-stat{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-width:0;white-space:nowrap}
+.home-pdf-stat svg,.home-pdf-select-wrap>svg{width:1.05rem;height:1.05rem;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.home-pdf-stat strong{font-size:.82rem;color:#fef3c7;font-variant-numeric:tabular-nums}
+.home-pdf-status-divider{height:23px;width:1px;background:rgba(255,255,255,.28);flex:0 0 1px}
+.home-pdf-select-wrap{display:flex;align-items:center;gap:.4rem;min-width:0;min-height:48px;padding:0 .65rem;border:1px solid #b7d9cc;border-radius:1rem;background:#fff;color:#0f513f;transition:border-color .2s ease,box-shadow .2s ease}
+.home-pdf-select-wrap:focus-within{border-color:#0f9b72;box-shadow:0 0 0 3px rgba(16,185,129,.13)}
+.home-pdf-select-wrap>svg{color:#0f766e}
+.home-pdf-select-wrap select{width:100%;min-width:0;min-height:44px;border:0!important;outline:none;background:transparent!important;color:#12372e!important;font-size:.78rem;font-weight:700;padding:.5rem 0;appearance:auto}
+.dark .home-pdf-search-wrap input{background:#172b27;color:#f1f5f9;border-color:#456158}
+.dark .home-pdf-search-wrap input:focus{background:#10251f;border-color:#34d399}
+.dark .home-pdf-search-icon{stroke:#6ee7b7}
+.dark .home-pdf-select-wrap{background:#172b27;color:#d1fae5;border-color:#456158}
+.dark .home-pdf-select-wrap>svg{color:#6ee7b7}
+.dark .home-pdf-select-wrap select{color:#f1f5f9!important;color-scheme:dark}
+@media(max-width:380px){.home-pdf-filter-row{grid-template-columns:minmax(0,1fr)}.home-pdf-offline-status{justify-content:space-around}.home-pdf-stat{gap:.45rem}.home-pdf-select-wrap select{font-size:.84rem}}
+@media(min-width:640px){.home-pdf-controls{max-width:720px}.home-pdf-filter-row{grid-template-columns:minmax(0,1.15fr) minmax(170px,.85fr)}}
+@media(prefers-reduced-motion:reduce){.home-pdf-search-wrap input,.home-pdf-offline-status,.home-pdf-select-wrap{transition:none!important}}
 </style>

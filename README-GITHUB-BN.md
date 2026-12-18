@@ -22,7 +22,7 @@
 
 ## Web/PWA update করার নিয়ম
 
-প্রতিবার নতুন build প্রকাশের সময় শুধু `index.html` নয়—এই release-এর সব ফাইল একসাথে update করুন। Service Worker-এর app-shell পরিবর্তন হলে `sw.js`-এর `STATIC_CACHE` নামের version বাড়ান (যেমন v50 → v51)। একই cache name রেখে দিলে কিছু ব্যবহারকারীর ডিভাইসে পুরোনো ফাইল দেখা যেতে পারে।
+প্রতিবার নতুন build প্রকাশের সময় শুধু `index.html` নয়—এই release-এর সব ফাইল একসাথে update করুন। Service Worker-এর app-shell পরিবর্তন হলে `sw.js`-এর `STATIC_CACHE` নামের version বাড়ান (যেমন v50 → v52)। একই cache name রেখে দিলে কিছু ব্যবহারকারীর ডিভাইসে পুরোনো ফাইল দেখা যেতে পারে।
 
 ## গুরুত্বপূর্ণ
 
@@ -31,3 +31,11 @@
 - Quran/prayer API, remote audio এবং external CDN-এর কিছু feature internet-এর ওপর নির্ভরশীল। Offline অবস্থায় সব online feature কাজ করবে না।
 - GitHub Pages publish হওয়ার পর Chrome/Android-এ একবার reload করুন। পুরোনো installed PWA আপডেট নিতে কিছু সময় লাগতে পারে; প্রয়োজন হলে app বন্ধ করে আবার খুলুন।
 - GitHub Pages-এর URL যদি `https://username.github.io/repository/` হয়, root-level custom-domain URL-এর মতো নয়; সব internal asset path relative (`./`) রাখা হয়েছে।
+
+
+## Language and title convention
+- App/website name: **Quran Alo** (English).
+- Main Arabic identity/title: **القرآن الكريم** and **نور القرآن**.
+- Quranic verses and duas: Arabic script.
+- Translation, tafsir-style explanations, instructions and detailed resources: Bengali.
+- On every new release, update `index.html`, `manifest.json` and the `STATIC_CACHE` version in `sw.js` together.

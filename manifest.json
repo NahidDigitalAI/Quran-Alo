@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Quran Alo — কুরআন আলো",
+  "name": "Quran Alo | القرآن الكريم",
   "short_name": "Quran Alo",
-  "description": "পবিত্র কুরআনের ১১৪টি সূরা, শানে নুযুল, গল্পের আকারে বাংলা ব্যাখ্যা, ব্যাকগ্রাউন্ড অডিও তিলাওয়াত, ৬৪ জেলার নামাযের সময়সূচী, তাসবীহ ও আয়াত কার্ড স্টুডিও।",
+  "description": "The Holy Quran with Arabic text, Bengali translation and detailed explanations, 114 Surahs, prayer times, duas, tasbih and learning resources.",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
