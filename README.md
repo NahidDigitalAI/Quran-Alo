@@ -1,2 +1,0 @@
-# Quran-Alo
-Quran-Alo
