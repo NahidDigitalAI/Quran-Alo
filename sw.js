@@ -1,7 +1,7 @@
-/* Quran Alo Service Worker — release 53
+/* Quran Alo Service Worker — release 75
  * Bump STATIC_CACHE when publishing a new app shell so installed users receive updates.
  */
-const STATIC_CACHE = 'quran-alo-static-v53';
+const STATIC_CACHE = 'quran-alo-static-v75';
 const API_CACHE = 'quran-alo-api-v2';
 const PDF_CACHE = 'quran-alo-offline-pdfs-v1';
 

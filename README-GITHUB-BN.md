@@ -1,41 +1,32 @@
-# Quran Alo — GitHub Pages Deployment
+# Quran Alo — Ultimate Premium v66
 
-এই প্যাকেজটি সম্পূর্ণ static web/PWA build। GitHub-এ ZIP ফাইলটি সরাসরি ওয়েবসাইট হিসেবে চালু হবে না; ZIP extract করে এর **ভেতরের সব ফাইল ও `icons/` folder** repository-র root-এ upload করতে হবে।
+এটি পুরোনো পূর্ণাঙ্গ Quran Alo (v65) ফিচার-সেটকে ভিত্তি করে Premium visual refinement-সহ প্রস্তুত করা হয়েছে। নতুন simplified prototype দিয়ে পুরোনো ফিচার প্রতিস্থাপন করা হয়নি।
 
-## GitHub-এ আপলোড
+## GitHub Pages deploy
+1. ZIP extract করুন।
+2. এই ফোল্ডারের ভেতরের সব ফাইল repository root-এ upload/replace করুন।
+3. GitHub → Settings → Pages থেকে branch/root deploy নিশ্চিত করুন।
+4. পুরোনো ইনস্টল করা PWA-তে update না এলে app বন্ধ করে আবার খুলুন; প্রয়োজন হলে browser site data/cache refresh করুন।
 
-1. GitHub-এ `Quran-Alo` repository খুলুন।
-2. ZIP extract করুন।
-3. Extract করা ফোল্ডারের `index.html`, `sw.js`, `manifest.json`, `surah-pdfs.json`, `favicon.ico`, `icons/`, `sync_pdfs_json.py` এবং `REDESIGN-NOTES.txt` repository-র root-এ upload করুন।
-4. Commit changes করুন।
-5. Repository → **Settings → Pages** খুলুন।
-6. **Deploy from a branch** নির্বাচন করুন; branch `main`, folder `/ (root)` দিয়ে Save করুন।
-7. GitHub Pages-এর দেওয়া HTTPS URL দিয়ে ওয়েবসাইট খুলুন।
+## অন্তর্ভুক্ত
+- ১১৪ সূরা, বাংলা/আরবি পাঠ, অনুবাদ ও ব্যাখ্যা
+- অডিও তিলাওয়াত, compact/background player এবং আয়াত navigation/highlight sync
+- Bookmark, Last Read, reading goal ও Hifz practice
+- Global search, topic-based ayat, mood-based Quran comfort
+- Salah timetable UI, district selector, prayer guides ও daily amal
+- Tasbih, Duas, Asmaul Husna (device TTS ছাড়া), Ruqyah
+- Stories, Prophets, quiz, ayah card/gallery, notebook/backup tools
+- PWA manifest, service worker, offline app shell ও PDF cache
 
-## এই release-এ কী আপডেট
-
-- Compact Home header: শিরোনাম সর্বোচ্চ দুই লাইনে রাখার জন্য সর্বশেষ UI build অন্তর্ভুক্ত।
-- Home date/header-এর নিচে Prayer Times একই কার্ডে রাখা হয়েছে।
-- Service Worker static cache `quran-alo-static-v50` করা হয়েছে, যাতে আগের v49 app-shell cache নতুন release-এর পর বাদ যায়।
-- `icons/` ও `favicon.ico` যোগ করা হয়েছে; manifest ও Service Worker-এর asset paths এখন প্যাকেজে উপস্থিত।
-- Offline PDF cache আলাদা রাখা হয়েছে, তাই app-shell upgrade-এর সময় সংরক্ষিত PDF cache মুছে যাবে না।
-
-## Web/PWA update করার নিয়ম
-
-প্রতিবার নতুন build প্রকাশের সময় শুধু `index.html` নয়—এই release-এর সব ফাইল একসাথে update করুন। Service Worker-এর app-shell পরিবর্তন হলে `sw.js`-এর `STATIC_CACHE` নামের version বাড়ান (যেমন v50 → v52)। একই cache name রেখে দিলে কিছু ব্যবহারকারীর ডিভাইসে পুরোনো ফাইল দেখা যেতে পারে।
-
-## গুরুত্বপূর্ণ
-
-- GitHub Pages-এ HTTPS ব্যবহার করুন; Service Worker/PWA-এর জন্য HTTPS প্রয়োজন (localhost ব্যতিক্রম)।
-- প্রথমবার online অবস্থায় ওয়েবসাইট খুলুন, যাতে app shell ও প্রয়োজনীয় assets cache হয়।
-- Quran/prayer API, remote audio এবং external CDN-এর কিছু feature internet-এর ওপর নির্ভরশীল। Offline অবস্থায় সব online feature কাজ করবে না।
-- GitHub Pages publish হওয়ার পর Chrome/Android-এ একবার reload করুন। পুরোনো installed PWA আপডেট নিতে কিছু সময় লাগতে পারে; প্রয়োজন হলে app বন্ধ করে আবার খুলুন।
-- GitHub Pages-এর URL যদি `https://username.github.io/repository/` হয়, root-level custom-domain URL-এর মতো নয়; সব internal asset path relative (`./`) রাখা হয়েছে।
+## গুরুত্বপূর্ণ সীমাবদ্ধতা
+- কিছু Quran/audio/translation/prayer তথ্যের জন্য নেটওয়ার্ক/API প্রয়োজন হতে পারে।
+- Prayer calculation/source-কে Islamic Foundation Bangladesh-এর অফিসিয়াল timetable ধরে নেবেন না, যতক্ষণ না নির্দিষ্ট জেলার অফিসিয়াল ডেটা যুক্ত ও যাচাই করা হয়।
+- Local bookmarks/progress/notes browser/device-এ থাকতে পারে; cloud sync স্বয়ংক্রিয় নয়।
+- এই প্যাকেজে source-level validation করা হয়েছে; সব Android/browser/device-এ live QA সম্পন্ন হয়েছে—এমন দাবি করা হচ্ছে না।
 
 
-## Language and title convention
-- App/website name: **Quran Alo** (English).
-- Main Arabic identity/title: **القرآن الكريم** and **نور القرآن**.
-- Quranic verses and duas: Arabic script.
-- Translation, tafsir-style explanations, instructions and detailed resources: Bengali.
-- On every new release, update `index.html`, `manifest.json` and the `STATIC_CACHE` version in `sw.js` together.
+## v69 নেভিগেশন
+মোবাইলে নিচে Home, Quran, Prayer, Duas ও More—এই পাঁচটি প্রধান সেকশন থাকবে। More-এর মধ্যে Discover ও My Journey-এর অতিরিক্ত ফিচারগুলো সাজানো হয়েছে। পুরোনো ফিচার সেকশনগুলোর ID ও মূল JavaScript handler অক্ষত রাখা হয়েছে।
+
+### v72 আপডেট
+Prayer সেকশনে প্রথমে জেলার নামাযের সময়সূচী, এরপর Daily Ayah, তারপর ছোট ছোট Learning Cards দেখাবে। যেকোনো কার্ডে চাপ দিলে আলাদা বিস্তারিত প্যানেলে বিষয়বস্তু খুলবে।

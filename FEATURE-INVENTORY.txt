@@ -1,0 +1,28 @@
+GLOBAL UI UPDATE v73: Consistent Main Card > Sub-card > Information visual hierarchy applied across all sections.
+
+Verified source anchors in index.html:
+- Quran reader
+- Topic-based Quran
+- Prayer and Salah guides
+- Digital Tasbih
+- Duas
+- Asmaul Husna
+- Mood comfort
+- Ruqyah
+- Stories
+- Prophets
+- Quiz
+- Ayah gallery
+- Notebook
+- Bookmark
+- Hifz practice
+- Global search
+
+Ruqyah v70: Quran al-Fatihah, morning/evening three Quls, bedtime practice, last two Baqarah verses, prophetic healing duas, pain supplication, self-ruqyah steps, safety notes, source links.
+
+Prayer learning v71: seven short surahs with Arabic/reading/meaning; Hanafi wudu nullifiers/non-nullifiers; fasting invalidators/non-invalidators; common masail; source links and madhhab caveat.
+
+v74 UI update: More hub feature tiles use vertically stacked, wrapping text. Ruqyah resources display as compact category-filtered cards and open full details in a modal.
+
+
+v75 offline fix: Ruqyah category filters and resource cards are rendered on section navigation from bundled local data; detail modal remains local/offline.

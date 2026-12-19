@@ -1,75 +1,69 @@
-## Release 52 — Surah List Mobile Layout Fix
-- Fixed invisible/low-contrast Surah number badges.
-- Kept Arabic Surah names on one line with RTL-safe sizing.
-- Improved mobile card alignment, spacing, and keyboard accessibility.
-- Bumped service-worker static cache to v52.
+# Quran Alo — v73
 
-# Changelog
+## Global card hierarchy
+- Applied a consistent visual hierarchy across all app sections: large main cards, smaller nested sub-cards, and information inside those sub-cards.
+- Added subtle borders, depth, responsive corner radii, dark-mode styling, and reduced-motion support.
+- Existing buttons, navigation, detail panels, and feature-specific interactions are preserved; the styling layer does not turn non-interactive content into fake buttons.
+- Service worker static cache bumped to v73.
 
-## GitHub Full Build — 2026-12-18
-- Included latest compact home header and merged prayer-time card UI.
-- Updated service-worker static cache to v50.
-- Added PWA icon assets and favicon required by the manifest/app shell.
-- Preserved the separate offline PDF cache.
+# Quran Alo — Release 65
 
-## Release 51 — Bilingual branding
-- App and browser title now use the English brand name **Quran Alo** with the Arabic title **القرآن الكريم**.
-- Home hero uses an English headline with an Arabic phrase and Bengali supporting line.
-- Arabic Quranic text and Bengali translations/explanations remain unchanged.
-- PWA manifest metadata updated and service-worker static cache bumped to v51.
+## Personal Quran Journey additions
+- Added device-local ayah bookmarks with quick navigation from Home.
+- Added a daily ayah reading goal card (5/10/20/50) with progress controls.
+- Added Hifz practice mode to temporarily hide ayah text and reveal it for self-testing.
+- Preserved existing Quran modes, player, prayer section, Ruqyah, search, and other existing sections.
+- Bumped service-worker static cache to v65.
 
-## Release 53
-- Rebuilt Quran Notes library search, offline/online status and filter controls for mobile clarity.
-- Added inline SVG icons, visible labels/counts, responsive layout and reduced-motion-aware micro-interactions.
-- Bumped service-worker static cache to v53.
+## Notes
+- Bookmarks and daily goal are stored locally in the current browser/device; they are not cloud-synced.
+- Daily progress is manually incremented with the + button; it does not automatically count ayahs read.
+- Hifz mode is a simple hide/reveal aid, not an assessment or tajwid checker.
 
 
-## Release 54 — Smart Quran Player
-- Added ayah-by-ayah Qari playback using EveryAyah individual verse audio files.
-- Automatically advances to the next ayah and highlights the currently recited ayah.
-- Added per-ayah play buttons, previous/next ayah controls, and a Surah-audio fallback mode.
-- Existing full-Surah audio playback and Qari selection remain available.
-- Service worker static cache bumped to v54.
+## v69 — More navigation icon
+- Replaced the decorative sparkle symbol on desktop and mobile More navigation with a compass SVG icon.
+- Kept the existing More label, tab IDs, click handlers, and navigation behavior unchanged.
 
 
-## Release 55 — Premium Smart Quran Player UI
-- Reworked the persistent player into a compact Spotify-inspired mini player with artwork, live progress and play/pause.
-- Added an animated expanded player sheet with seek bar, previous/next ayah, Qari selector, playback speed and sleep timer.
-- Kept the existing audio element, Qari URLs, Ayah Sync sequence, Media Session and existing controls/handlers.
-- Bumped static service-worker cache to v55.
+## v69 — Stability & Experience Update
+- Added a dedicated Settings & Accessibility page under More → My Journey.
+- Added persisted text-size preference and Reduce Motion control.
+- Added a seven-day reading activity summary based on manually logged daily progress; included it in JSON backup.
+- Added clear prayer-time provenance and explicit offline-fallback warning; no claim of official Bangladesh Islamic Foundation timing.
+- Preserved existing Quran, audio, bookmarks, Hifz, Duas, Ruqyah, prayer, and backup flows.
 
 
-## v56 — Simple Surah-first playback UI
-- Replaced expanded player-first interaction with a compact inline playback dock.
-- Full transport controls (previous/next ayah, play/pause, speed, sleep timer, stop) appear only while a Surah detail page is open.
-- Leaving the Surah page keeps audio playing and reduces the dock to a small background player.
-- Close button stops playback and hides the dock.
-- Preserved the existing Qari audio and ayah-sync engine.
+## v70 — Ruqyah Resources Expansion
+- Expanded Ruqyah with sourced Quran and authentic Sunnah resources, Arabic text, Bangla pronunciation/meaning, practical reading guidance and source links.
+- Added self-ruqyah routine and safety guidance; clarified that ruqyah does not replace medical care.
+- Corrected several fixed-count and reference mismatches in existing cards.
 
 
-## Release 57 — Player visibility and Ayah sync fixes
-- Force-hide the expanded player overlay when its hidden state is set (fixes CSS display override).
-- Keep background playback as a compact dock without large reserved page spacing or extra controls.
-- Smooth-scroll to the active Ayah only while the Surah reader is visible.
-- Preserve background audio when navigating to notes, PDFs, and other sections.
-- Bumped service-worker static cache to v57.
+## v71 — Prayer Learning Library
+- Expanded Prayer → Practical Ibadah Guide with short surahs for salah (Arabic, Bangla pronunciation and meaning).
+- Added Hanafi-oriented wudu nullifiers and common non-nullifiers with a madhhab-difference note and source links.
+- Added fasting basics: common invalidators and situations that generally do not invalidate the fast, with qada/kaffara caution.
+- Added common daily salah/purity questions and quick-jump chips for short surahs and fasting.
+- Added a persistent fiqh scope note; content is educational and not a substitute for a personal fatwa.
+- Bumped service-worker cache to v71.
+
+## v72 — Prayer section layout refinement
+- Moved the district prayer schedule to the very top of the Prayer section.
+- Placed the Daily Ayah card directly below the prayer schedule.
+- Reworked Salah learning topics into compact, responsive sub-cards.
+- Added an on-click detail panel for each learning topic, including verses, Arabic, pronunciation, meaning, points and source links.
+- Updated quick-jump chips to open the matching detail directly.
+- Bumped the service-worker cache to `quran-alo-static-v72`.
+
+## v74 — Explore card text layout & Ruqyah resource details
+- Fixed the More to Explore feature tiles: icon, title and Bengali description now stack vertically with explicit wrapping and min-width handling to prevent split-side text on narrow phones.
+- Reworked Ruqyah resources into compact, tappable sub-cards with category filters and a dedicated detail modal.
+- Detail view presents Arabic text, Bengali pronunciation, meaning, method/steps, references, source links and Quran navigation where available.
+- Updated the service-worker static cache key to v74.
 
 
-## Release 58 — Compact Surah Player
-- Removed the expanded multi-row controls from the bottom dock while reading a Surah.
-- Kept the compact player row with Surah/Ayah status, Play/Pause, and Close.
-- Reduced reserved bottom space so the player covers less Quran reading content.
-- Bumped the service-worker static cache to v58.
-
-
-## Release 59 — Tap mini-player to return to current Ayah
-- Tapping the mini-player Surah/Ayah title from Home or any other tab opens the Surah reader directly.
-- Opens the Ayahs pane, highlights the currently playing Ayah, and scrolls it into view.
-- Playback continues uninterrupted; Play/Pause and Close controls retain their original actions.
-\n\n## Release 60 — Smooth player navigation\n- Smoothly transitions from any tab to the current Surah reader.\n- Waits for the Ayah list to render and the detail transition to settle before scrolling.\n- Highlights and centers the currently playing Ayah without restarting or pausing audio.\n
-
-## Release 61 — Script-aware typography
-- Sets Inter as the English/Latin UI font, Noto Sans Bengali for Bengali text, and Amiri for Arabic Quran text.
-- Adds consistent font inheritance for controls and improves text rendering.
-- Updates the service-worker cache version.
-- Fonts continue to load from Google Fonts; font binaries are not bundled in this release because the build environment could not retrieve the font files.
+## v75 — Offline Ruqyah Render Fix
+- Fixed navigation so Ruqyah categories and resource cards render every time the section is opened.
+- Ruqyah content remains bundled locally in `index.html`; category filtering and detail modal need no network request.
+- Bumped Service Worker static cache to `quran-alo-static-v75` so deployed clients can receive the fix.
