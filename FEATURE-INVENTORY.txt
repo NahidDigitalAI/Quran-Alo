@@ -24,5 +24,45 @@ Prayer learning v71: seven short surahs with Arabic/reading/meaning; Hanafi wudu
 
 v74 UI update: More hub feature tiles use vertically stacked, wrapping text. Ruqyah resources display as compact category-filtered cards and open full details in a modal.
 
+- v75: Ruqyah categories/cards render on section open; bundled content and details are available offline after app-shell caching.
 
-v75 offline fix: Ruqyah category filters and resource cards are rendered on section navigation from bundled local data; detail modal remains local/offline.
+
+v76: Global card hierarchy styling — Main Card / Sub-card / Details surfaces across app sections.
+
+
+VERSION 77 ADDITIONS
+- Qibla Compass (GPS bearing with independent compass permission and device-sensor fallback)
+- Interactive Learning starter lessons
+- Word-by-Word Quran lookup (online API; viewed verses cached locally)
+- Dua category filters reused; dua save action added
+- Saved Collection for daily ayah and dua
+- Islamic Calendar via Intl Islamic calendar locale (local moon-sighting may differ)
+- Searchable starter Masala library (Hanafi-oriented, educational only)
+- Offline Library app-shell cache manager
+- Islamic Quiz starter set with scoring and feedback
+
+
+## v78 Reliability Repair
+- Main application JavaScript restored and loaded as all-inline.js.
+- Static HTML handlers audited: 285; unresolved function references: 0.
+- Generated-template handlers audited: 58; unresolved function references: 0.
+- Navigation audit: 20 destinations, all with matching sections.
+- Service worker precaches all-inline.js and preserves the Offline Library cache.
+- Restored the audio player and floating scroll controls by repairing the unclosed HTML comment.
+- Fixed a CSS selector syntax error in the live prayer-card update.
+- Tailwind CDN failure no longer prevents app interactions from initializing.
+
+
+v81 PREMIUM QURAN STUDY FOUNDATION
+- Per-Ayah personal study notes (local browser storage)
+- Study Notes library: list, open linked Ayah, edit
+- Export study notes to JSON
+- Existing reading, translation modes, bookmarks, audio, Hifz and prior tools retained
+LIMITATION: Notes are device/browser-local; no cloud sync. Word-by-word Bangla and verified Tafsir sources are not introduced in this release.
+
+V82 PREMIUM LEARNING EXPANSION
+- Quran Study Assistant: curated topic search and verse references (not generative AI/fatwa)
+- Tajweed Learning: introductory rules, examples and practice tips (not automated tajweed detection)
+- Quran Knowledge Academy: 3 levels, quiz feedback, local score history
+- Offline Library: app-shell save/status and existing cached-content visibility; not a full Quran/audio bulk downloader
+- Existing v81 study notes and all earlier features retained
