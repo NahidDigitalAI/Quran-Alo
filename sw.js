@@ -1,10 +1,10 @@
 /* Quran Alo Service Worker — release 83
  * Bump STATIC_CACHE when publishing a new app shell so installed users receive updates.
  */
-const STATIC_CACHE = 'quran-alo-static-v83';
-const USER_LIBRARY_CACHE = 'quran-alo-user-library-v83';
+const STATIC_CACHE = 'quran-alo-static-v84';
+const USER_LIBRARY_CACHE = 'quran-alo-user-library-v84';
 const API_CACHE = 'quran-alo-api-v2';
-const PREVIOUS_USER_LIBRARY_CACHES = ['quran-alo-user-library-v82','quran-alo-user-library-v81','quran-alo-user-library-v80','quran-alo-user-library-v79','quran-alo-user-library-v78'];
+const PREVIOUS_USER_LIBRARY_CACHES = ['quran-alo-user-library-v83','quran-alo-user-library-v82','quran-alo-user-library-v81','quran-alo-user-library-v80','quran-alo-user-library-v79','quran-alo-user-library-v78'];
 const PDF_CACHE = 'quran-alo-offline-pdfs-v1';
 
 const APP_SHELL = [

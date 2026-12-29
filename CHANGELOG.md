@@ -124,3 +124,11 @@
 - Added six-hour local content cache and service-worker API network-first fallback for QuranEnc, HadeethEnc and IslamHouse.
 - Added three original English QuranEnc PDF files under `resources/quran-translations/` with source/version attribution.
 - Preserved existing Bengali Quran reader as the default and kept previous study features.
+
+
+## v84 — Dedicated Islamic Library & Bilingual UI
+- Added a separate Library navigation destination for QuranEnc, HadeethEnc and IslamHouse resources.
+- Moved the three API-based content cards out of the general Islamic Tools hub.
+- Added direct access to the three original English Quran PDF editions with separate version labels.
+- Added persistent English/Bangla interface-language preference in the header and Settings.
+- Preserved the existing Tools hub and previous Quran-Alo features.

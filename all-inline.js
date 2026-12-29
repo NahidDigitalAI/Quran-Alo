@@ -182,7 +182,7 @@
     // Navigation
     function switchTab(tab) {
       try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
-      const allTabs = ['home','surahs','topics','roots','stories','prayer','tasbih','duas','asma','quiz','gallery','mood','prophets','connections','notebook','ruqyah','card','more','tools','settings'];
+      const allTabs = ['home','surahs','topics','roots','stories','prayer','tasbih','duas','asma','quiz','gallery','mood','prophets','connections','notebook','ruqyah','card','more','tools','library','settings'];
       allTabs.forEach(t => {
         const sec = document.getElementById('tab-' + t);
         if (sec) {
@@ -192,8 +192,8 @@
           if (isTarget) { void sec.offsetWidth; sec.classList.add('native-tab-enter'); }
         }
       });
-      const primary = tab === 'surahs' ? 'quran' : (['home','prayer','duas','more'].includes(tab) ? tab : 'more');
-      ['home','quran','prayer','duas','more'].forEach(key => {
+      const primary = tab === 'surahs' ? 'quran' : (['home','prayer','duas','more','library'].includes(tab) ? tab : 'more');
+      ['home','quran','prayer','duas','more','library'].forEach(key => {
         const nav = document.getElementById('nav-' + key);
         const mob = document.getElementById('mob-' + key);
         if (nav) nav.classList.toggle('tab-active', key === primary);
@@ -6664,4 +6664,25 @@
   ];
   window.renderAcademy=function(host){host.innerHTML=`<div class="rounded-2xl bg-emerald-950 text-white p-4"><b class="text-lg">Quran Knowledge Academy</b><p class="text-sm text-emerald-100 mt-1">নিজের শেখার স্তর বেছে নিয়ে কুইজ দিন। অগ্রগতি এই ডিভাইসে সংরক্ষিত হবে।</p></div><div class="grid grid-cols-3 gap-2">${['Beginner','Intermediate','Advanced'].map(x=>`<button class="qaloAcademyLevel p-3 rounded-xl border border-emerald-200 dark:border-slate-700 text-sm font-bold" data-level="${x}">${x}</button>`).join('')}</div><div id="qaloAcademyQuiz" class="p-4 rounded-2xl border border-emerald-100 dark:border-slate-700"><p class="text-sm text-slate-500">একটি লেভেল নির্বাচন করুন।</p></div><div id="qaloAcademyStats" class="text-xs text-slate-500"></div><p class="text-[11px] text-slate-500">এটি সাধারণ Quran knowledge quiz, হিফজ/তাজবীদ পরীক্ষার বিকল্প নয়। তথ্যভিত্তিক প্রশ্নে মতভেদ বা সংস্করণভেদে পার্থক্য থাকতে পারে; গুরুত্বপূর্ণ বিষয়ে নির্ভরযোগ্য সূত্র দেখুন।</p>`;const stats=()=>{const a=JSON.parse(localStorage.getItem('qaloAcademyHistory')||'[]');$('qaloAcademyStats').textContent=`Completed quizzes: ${a.length} • Best score: ${a.length?Math.max(...a.map(x=>x.score)):0}/${a.length?Math.max(...a.map(x=>x.total)):0}`;};host.querySelectorAll('.qaloAcademyLevel').forEach(b=>b.onclick=()=>runLevel(b.dataset.level));stats();};
   function runLevel(level){const qs=academyQuestions.filter(q=>q.level===level),out=$('qaloAcademyQuiz');let i=0,score=0,locked=false;const draw=()=>{if(i>=qs.length){const hist=JSON.parse(localStorage.getItem('qaloAcademyHistory')||'[]');hist.push({level,score,total:qs.length,date:new Date().toISOString()});try{localStorage.setItem('qaloAcademyHistory',JSON.stringify(hist.slice(-100)));}catch(_){}out.innerHTML=`<div class="text-center"><b class="text-xl text-emerald-800 dark:text-emerald-200">Level completed!</b><p class="text-4xl font-black my-3">${score}/${qs.length}</p><p class="text-sm">আপনার ফলাফল এই ডিভাইসে সংরক্ষিত হয়েছে।</p><button id="qaloAcademyAgain" class="mt-3 px-4 py-3 rounded-xl bg-emerald-700 text-white">Try again</button></div>`;$('qaloAcademyAgain').onclick=()=>runLevel(level);const a=JSON.parse(localStorage.getItem('qaloAcademyHistory')||'[]');$('qaloAcademyStats').textContent=`Completed quizzes: ${a.length} • Best score: ${Math.max(...a.map(x=>x.score))}/${Math.max(...a.map(x=>x.total))}`;return;}const q=qs[i];locked=false;out.innerHTML=`<div class="flex justify-between text-xs"><b>${esc(level)}</b><span>${i+1}/${qs.length} • Score ${score}</span></div><h4 class="font-bold text-lg mt-3">${esc(q.q)}</h4><div class="grid sm:grid-cols-2 gap-2 mt-3">${q.o.map((v,n)=>`<button class="qaloAcademyOption p-3 rounded-xl border border-emerald-200 dark:border-slate-700 text-left" data-i="${n}">${esc(v)}</button>`).join('')}</div><div id="qaloAcademyFeedback" class="hidden mt-3 p-3 rounded-xl text-sm"></div><button id="qaloAcademyNext" class="hidden mt-3 px-4 py-3 rounded-xl bg-emerald-700 text-white">Next</button>`;out.querySelectorAll('.qaloAcademyOption').forEach(btn=>btn.onclick=()=>{if(locked)return;locked=true;const chosen=Number(btn.dataset.i),correct=chosen===q.a;if(correct)score++;out.querySelectorAll('.qaloAcademyOption').forEach((x,n)=>{x.disabled=true;if(n===q.a)x.classList.add('bg-emerald-100','border-emerald-500');else if(n===chosen)x.classList.add('bg-rose-100','border-rose-400');});const f=$('qaloAcademyFeedback');f.classList.remove('hidden');f.textContent=(correct?'Correct. ':'Correct answer: '+q.o[q.a]+'. ')+q.e;const next=$('qaloAcademyNext');next.classList.remove('hidden');next.onclick=()=>{i++;draw();};});};draw();}
+
+  // Persistent bilingual interface preference (English / Bangla).
+  const QALO_UI_STRINGS = {
+    home:{en:'⌂ Home',bn:'⌂ হোম'}, quran:{en:'📖 Quran',bn:'📖 কুরআন'}, prayer:{en:'🕌 Prayer',bn:'🕌 নামাজ'}, duas:{en:'🤲 Duas',bn:'🤲 দোয়া'}, more:{en:'More',bn:'আরও'}, settingsTitle:{en:'Settings & Accessibility',bn:'সেটিংস ও ব্যবহার-সহজতা'},
+    libraryTitle:{en:'Islamic Content Library',bn:'ইসলামিক কনটেন্ট লাইব্রেরি'},
+    libraryIntro:{en:'Quran translations, Hadith, books and trusted Islamic learning resources in one place.',bn:'কুরআনের অনুবাদ, হাদীস, বই ও নির্ভরযোগ্য ইসলামিক শিক্ষাসামগ্রী এক জায়গায়।'},
+    quranencTitle:{en:'QuranEnc Translations',bn:'QuranEnc অনুবাদ'}, quranencDesc:{en:'Browse English Quran translations and footnotes',bn:'ইংরেজি কুরআন অনুবাদ ও টীকা পড়ুন'},
+    hadithTitle:{en:'Hadith Library',bn:'হাদীস লাইব্রেরি'}, hadithDesc:{en:'Bangla Hadith, explanation, grading and references',bn:'বাংলা হাদীস, ব্যাখ্যা, মান ও সূত্র'},
+    islamhouseTitle:{en:'IslamHouse Library',bn:'IslamHouse লাইব্রেরি'}, islamhouseDesc:{en:'Books and Islamic learning resources',bn:'ইসলামিক বই ও শিক্ষামূলক রিসোর্স'},
+    localEditions:{en:'Your downloaded English Quran editions',bn:'তোমার ডাউনলোড করা ইংরেজি কুরআন সংস্করণ'},
+    localEditionsNote:{en:'Original PDF files are kept separately; choose the edition you want to read.',bn:'মূল PDF ফাইলগুলো আলাদা রাখা হয়েছে; পছন্দের সংস্করণ খুলে পড়ো।'}
+  };
+  window.setQaloUiLanguage=function(lang){
+    const chosen=lang==='bn'?'bn':'en';
+    try{localStorage.setItem('qaloUiLanguage_v1',chosen);}catch(_){}
+    document.documentElement.lang=chosen;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n,entry=QALO_UI_STRINGS[key];if(entry)el.textContent=entry[chosen];});
+    ['qaloUiLanguage','qaloUiLanguageSettings'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=chosen;});
+    document.documentElement.dataset.uiLanguage=chosen;
+  };
+  (function initQaloUiLanguage(){let lang='en';try{lang=localStorage.getItem('qaloUiLanguage_v1')||'en';}catch(_){};window.setQaloUiLanguage(lang);})();
 })();
