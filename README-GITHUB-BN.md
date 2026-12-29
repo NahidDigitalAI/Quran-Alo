@@ -58,10 +58,3 @@ Prayer সেকশনে প্রথমে জেলার নামাযে�
 4. Commit changes দিন। GitHub Pages/Vercel repository-র সঙ্গে যুক্ত থাকলে deployment স্বয়ংক্রিয়ভাবে শুরু হবে।
 
 **গুরুত্বপূর্ণ:** PDF ফাইলগুলো 25 MB-এর নিচে আলাদা আলাদা; ZIP-টিকে repository root-এ একটিমাত্র archive হিসেবে রাখলে ওয়েব অ্যাপের relative PDF links কাজ করবে না। ZIP Extract করে তার ভেতরের ফাইলগুলো repository root-এ upload করতে হবে।
-
-
-## v84: আলাদা Library Menu ও বাংলা/ইংরেজি UI
-- QuranEnc, HadeethEnc এবং IslamHouse-এর কনটেন্ট এখন আলাদা **Library** মেনুতে।
-- তিনটি English Quran PDF একই Library থেকে খোলা যাবে।
-- Header অথবা Settings থেকে English/বাংলা UI ভাষা বেছে নেওয়া যাবে; পছন্দটি এই ডিভাইসে সংরক্ষিত হয়।
-- v84 ZIP Extract করে আগের মতো repository root-এ ফাইল upload করুন।

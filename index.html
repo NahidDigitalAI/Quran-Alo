@@ -411,7 +411,7 @@ nav.md\:hidden.fixed button.mob-nav-active span:first-child{filter:drop-shadow(0
   .more-hub-card:hover{transform:translateY(-2px);border-color:#55a987;box-shadow:0 8px 22px rgba(6,78,59,.1)}
   .more-hub-card span{font-size:1.35rem;line-height:1.4}.more-hub-card b{font-size:.86rem}.more-hub-card small{font-size:.7rem;color:#647b70;line-height:1.45}
   .dark .more-hub-card{background:#102820;color:#d7f4e5;border-color:#24483a}.dark .more-hub-card small{color:#a9c2b5}
-  #nav-home.tab-active,#nav-quran.tab-active,#nav-prayer.tab-active,#nav-duas.tab-active,#nav-more.tab-active,#nav-library.tab-active{background:rgba(245,190,75,.18);color:#fbd98a;box-shadow:inset 0 0 0 1px rgba(245,190,75,.24)}
+  #nav-home.tab-active,#nav-quran.tab-active,#nav-prayer.tab-active,#nav-duas.tab-active,#nav-more.tab-active{background:rgba(245,190,75,.18);color:#fbd98a;box-shadow:inset 0 0 0 1px rgba(245,190,75,.24)}
   @media(max-width:767px){main{padding-bottom:112px!important}.more-hub-card{min-height:106px;padding:12px}}
 .qalo-reduce-motion *,html.qalo-reduce-motion *{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
@@ -737,7 +737,6 @@ button[onclick="openGlobalSearch()"]:active .qalo-search-icon{transform:scale(.8
         <button id="installPwaBtn" onclick="triggerAppInstall()" class="inline-flex items-center gap-1 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-2.5 sm:px-3 py-1.5 rounded-lg shadow transition" title="অ্যাপ ইনস্টল">
           <span>📲</span><span class="hidden md:inline">অ্যাপ ইনস্টল</span>
         </button>
-        <label class="inline-flex items-center gap-1 bg-emerald-800 hover:bg-emerald-700 px-2 py-1.5 rounded-lg text-xs" title="Interface language"><span aria-hidden="true">🌐</span><select id="qaloUiLanguage" aria-label="Interface language" onchange="setQaloUiLanguage(this.value)" class="bg-transparent text-white font-bold outline-none"><option value="en" class="text-slate-900">EN</option><option value="bn" class="text-slate-900">বাংলা</option></select></label>
         <button onclick="adjustFont(1)" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs font-bold" title="লেখা বড়/স্বাভাবিক করুন">A+</button>
         <button onclick="openBackupModal()" class="hidden sm:inline-flex bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm" title="ব্যাকআপ ও রিস্টোর">💾</button>
         <button onclick="toggleDarkMode()" class="bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm" id="darkModeBtn" title="ডার্ক মোড">🌙</button>
@@ -748,12 +747,11 @@ button[onclick="openGlobalSearch()"]:active .qalo-search-icon{transform:scale(.8
     <!-- Primary desktop navigation: five clear destinations -->
     <nav class="hidden md:block bg-emerald-950/60 border-t border-emerald-800/70">
       <div class="max-w-6xl mx-auto px-3 py-2 flex gap-2 overflow-x-auto no-scrollbar text-sm" aria-label="Main navigation">
-        <button onclick="switchTab('home')" id="nav-home" data-i18n="home" class="tab-active px-4 py-2 rounded-xl whitespace-nowrap font-bold transition">⌂ Home</button>
-        <button onclick="switchTab('surahs')" id="nav-quran" data-i18n="quran" class="px-4 py-2 rounded-xl whitespace-nowrap font-bold hover:bg-emerald-800/60 transition">📖 Quran</button>
-        <button onclick="switchTab('prayer')" id="nav-prayer" data-i18n="prayer" class="px-4 py-2 rounded-xl whitespace-nowrap font-bold hover:bg-emerald-800/60 transition">🕌 Prayer</button>
-        <button onclick="switchTab('duas')" id="nav-duas" data-i18n="duas" class="px-4 py-2 rounded-xl whitespace-nowrap font-bold hover:bg-emerald-800/60 transition">🤲 Duas</button>
-        <button onclick="switchTab('library')" id="nav-library" class="px-4 py-2 rounded-xl whitespace-nowrap font-bold hover:bg-emerald-800/60 transition">📚 Library</button>
-        <button onclick="switchTab('more')" id="nav-more" class="px-4 py-2 rounded-xl whitespace-nowrap font-bold hover:bg-emerald-800/60 transition inline-flex items-center gap-2"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.5 5.1-5.1 2.5 2.5-5.1 5.1-2.5Z"/><path d="M12 3v1.5M21 12h-1.5"/></svg><span data-i18n="more">More</span></button>
+        <button onclick="switchTab('home')" id="nav-home" class="tab-active px-4 py-2 rounded-xl whitespace-nowrap font-bold transition">⌂ Home</button>
+        <button onclick="switchTab('surahs')" id="nav-quran" class="px-4 py-2 rounded-xl whitespace-nowrap font-bold hover:bg-emerald-800/60 transition">📖 Quran</button>
+        <button onclick="switchTab('prayer')" id="nav-prayer" class="px-4 py-2 rounded-xl whitespace-nowrap font-bold hover:bg-emerald-800/60 transition">🕌 Prayer</button>
+        <button onclick="switchTab('duas')" id="nav-duas" class="px-4 py-2 rounded-xl whitespace-nowrap font-bold hover:bg-emerald-800/60 transition">🤲 Duas</button>
+        <button onclick="switchTab('more')" id="nav-more" class="px-4 py-2 rounded-xl whitespace-nowrap font-bold hover:bg-emerald-800/60 transition inline-flex items-center gap-2"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.5 5.1-5.1 2.5 2.5-5.1 5.1-2.5Z"/><path d="M12 3v1.5M21 12h-1.5"/></svg><span>More</span></button>
       </div>
     </nav>
   </header>
@@ -1759,15 +1757,10 @@ button[onclick="openGlobalSearch()"]:active .qalo-search-icon{transform:scale(.8
   <section id="tab-settings" class="hidden space-y-5" aria-labelledby="settingsHeading">
     <div class="rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white p-5 sm:p-7 border border-emerald-700 shadow-lg">
       <p class="text-xs uppercase tracking-[.18em] text-amber-300 font-bold">QURAN ALO · PERSONALIZE</p>
-      <h2 id="settingsHeading" data-i18n="settingsTitle" class="text-2xl font-extrabold mt-2">Settings & Accessibility</h2>
+      <h2 id="settingsHeading" class="text-2xl font-extrabold mt-2">Settings & Accessibility</h2>
       <p class="text-sm text-emerald-100 mt-2">আপনার পড়ার অভিজ্ঞতা, থিম ও ব্যক্তিগত ডেটা নিয়ন্ত্রণ করুন।</p>
     </div>
     <div class="grid sm:grid-cols-2 gap-4">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-700 p-4 space-y-3">
-        <h3 class="font-extrabold text-emerald-900 dark:text-emerald-200">🌐 Interface Language</h3>
-        <p class="text-xs text-slate-500">Choose the app interface language. Your choice is saved on this device.</p>
-        <select id="qaloUiLanguageSettings" onchange="setQaloUiLanguage(this.value)" class="w-full p-3 rounded-xl border border-emerald-200 dark:border-slate-700 bg-transparent"><option value="en">English</option><option value="bn">বাংলা</option></select>
-      </div>
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-700 p-4 space-y-3">
         <h3 class="font-extrabold text-emerald-900 dark:text-emerald-200">Reading Experience</h3>
         <div class="flex items-center justify-between gap-3"><div><b class="text-sm">Text Size</b><p class="text-xs text-slate-500">পুরো অ্যাপের লেখা ছোট-বড় করুন</p></div><div class="flex gap-2"><button onclick="adjustFont(-1)" class="border rounded-lg px-3 py-2" aria-label="লেখা ছোট করুন">A−</button><button onclick="adjustFont(1)" class="border rounded-lg px-3 py-2" aria-label="লেখা বড় করুন">A+</button></div></div>
@@ -1809,37 +1802,15 @@ button[onclick="openGlobalSearch()"]:active .qalo-search-icon{transform:scale(.8
         <button class="more-hub-card" onclick="openQaloTool('assistant')"><span>🔎</span><b>Quran Study Assistant</b><small>বিষয় ও আয়াতের রেফারেন্স খুঁজুন</small></button>
         <button class="more-hub-card" onclick="openQaloTool('tajweed')"><span>🎨</span><b>Tajweed Learning</b><small>তাজবীদের নিয়ম ও উদাহরণ</small></button>
         <button class="more-hub-card" onclick="openQaloTool('academy')"><span>🎓</span><b>Quran Academy</b><small>লেভেলভিত্তিক কুইজ ও অনুশীলন</small></button>
-      </div>
-
-    </section>
-
-    <!-- ISLAMIC CONTENT LIBRARY: QuranEnc, HadeethEnc, IslamHouse and local editions -->
-    <section id="tab-library" class="hidden space-y-5">
-      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white rounded-3xl p-5 sm:p-6 shadow-lg border border-emerald-700">
-        <span class="text-xs uppercase tracking-widest text-amber-300 font-bold">QURAN ALO · LIBRARY</span>
-        <h2 class="text-2xl font-extrabold mt-1" data-i18n="libraryTitle">Islamic Content Library</h2>
-        <p class="text-sm text-emerald-100 mt-1" data-i18n="libraryIntro">Quran translations, Hadith, books and trusted Islamic learning resources in one place.</p>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        <button class="more-hub-card" onclick="openQaloTool('quranenc')"><span>📖</span><b data-i18n="quranencTitle">QuranEnc Translations</b><small data-i18n="quranencDesc">Browse English Quran translations and footnotes</small></button>
-        <button class="more-hub-card" onclick="openQaloTool('hadith')"><span>📜</span><b data-i18n="hadithTitle">Hadith Library</b><small data-i18n="hadithDesc">Bangla Hadith, explanation, grading and references</small></button>
-        <button class="more-hub-card" onclick="openQaloTool('library')"><span>📚</span><b data-i18n="islamhouseTitle">IslamHouse Library</b><small data-i18n="islamhouseDesc">Books and Islamic learning resources</small></button>
-      </div>
-      <div class="rounded-2xl border border-emerald-100 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 space-y-3">
-        <div><h3 class="font-extrabold text-emerald-900 dark:text-emerald-200" data-i18n="localEditions">Your downloaded English Quran editions</h3><p class="text-xs text-slate-500 mt-1" data-i18n="localEditionsNote">Original PDF files are kept separately; choose the edition you want to read.</p></div>
-        <div class="grid sm:grid-cols-3 gap-2">
-          <a class="block p-3 rounded-xl border border-emerald-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-slate-800" href="resources/quran-translations/english_rwwad.mobile.pdf" target="_blank" rel="noopener"><b class="text-sm">Rwwad · Mobile</b><span class="block text-xs text-slate-500 mt-1">PDF · v1.0.22</span><span class="text-xs text-emerald-700 dark:text-emerald-300">Open PDF ↗</span></a>
-          <a class="block p-3 rounded-xl border border-emerald-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-slate-800" href="resources/quran-translations/english_rwwad.pdf" target="_blank" rel="noopener"><b class="text-sm">Rwwad · Standard</b><span class="block text-xs text-slate-500 mt-1">PDF · v1.0.19</span><span class="text-xs text-emerald-700 dark:text-emerald-300">Open PDF ↗</span></a>
-          <a class="block p-3 rounded-xl border border-emerald-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-slate-800" href="resources/quran-translations/english_rwwad.pure.pdf" target="_blank" rel="noopener"><b class="text-sm">QuranEnc · Pure</b><span class="block text-xs text-slate-500 mt-1">PDF · v1.0.22</span><span class="text-xs text-emerald-700 dark:text-emerald-300">Open PDF ↗</span></a>
-        </div>
-        <p class="text-[11px] leading-5 text-slate-500">Source: QuranEnc.com · Keep translation text unchanged and retain publisher/version attribution.</p>
+        <button class="more-hub-card" onclick="openQaloTool('quranenc')"><span>📖</span><b>QuranEnc Translations</b><small>English translation & footnotes</small></button>
+        <button class="more-hub-card" onclick="openQaloTool('hadith')"><span>📜</span><b>Hadith Library</b><small>বাংলা হাদীস, ব্যাখ্যা ও রেফারেন্স</small></button>
+        <button class="more-hub-card" onclick="openQaloTool('library')"><span>📚</span><b>IslamHouse Library</b><small>বই ও ইসলামিক রিসোর্স</small></button>
       </div>
       <div id="qaloToolWorkspace" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-emerald-100 dark:border-slate-700 p-4 sm:p-6 shadow-sm space-y-4">
         <div class="flex items-center justify-between gap-3"><div><p id="qaloToolEyebrow" class="text-[10px] uppercase tracking-widest text-emerald-700 dark:text-emerald-300 font-bold">QURAN ALO</p><h3 id="qaloToolTitle" class="text-xl font-extrabold text-emerald-950 dark:text-emerald-200">Tool</h3></div><button onclick="closeQaloTool()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm">বন্ধ করুন ✕</button></div>
         <div id="qaloToolContent" class="space-y-3"></div>
       </div>
     </section>
-
     <div id="qaloSavedModal" class="hidden fixed inset-0 z-[90] bg-slate-950/60 p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Saved Collection">
       <div class="max-w-2xl mx-auto mt-8 bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-emerald-200 dark:border-slate-700"><div class="flex justify-between items-center gap-3"><div><p class="text-xs text-emerald-700 dark:text-emerald-300 font-bold">MY JOURNEY</p><h3 class="text-xl font-extrabold">Saved Collection</h3></div><button onclick="document.getElementById('qaloSavedModal').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800">✕</button></div><div id="qaloSavedCollectionList" class="mt-4 space-y-3"></div></div>
     </div>
@@ -1927,13 +1898,12 @@ button[onclick="openGlobalSearch()"]:active .qalo-search-icon{transform:scale(.8
 
   <!-- Five-item mobile primary navigation -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 border-t border-emerald-100 dark:border-slate-800 backdrop-blur pb-safe shadow-[0_-4px_15px_rgba(0,0,0,0.08)]" aria-label="Main navigation">
-    <div class="grid grid-cols-6 h-16 items-center text-[11px] text-slate-600 dark:text-slate-400">
-      <button onclick="switchTab('home')" id="mob-home" class="mob-nav-active flex flex-col items-center justify-center gap-0.5 h-full"><span class="text-lg leading-none">⌂</span><span data-i18n="home">Home</span></button>
-      <button onclick="switchTab('surahs')" id="mob-quran" class="flex flex-col items-center justify-center gap-0.5 h-full"><span class="text-lg leading-none">📖</span><span data-i18n="quran">Quran</span></button>
-      <button onclick="switchTab('prayer')" id="mob-prayer" class="flex flex-col items-center justify-center gap-0.5 h-full"><span class="text-lg leading-none">🕌</span><span data-i18n="prayer">Prayer</span></button>
-      <button onclick="switchTab('duas')" id="mob-duas" class="flex flex-col items-center justify-center gap-0.5 h-full"><span class="text-lg leading-none">🤲</span><span data-i18n="duas">Duas</span></button>
-      <button onclick="switchTab('library')" id="mob-library" class="flex flex-col items-center justify-center gap-0.5 h-full"><span class="text-lg leading-none">📚</span><span>Library</span></button>
-      <button onclick="switchTab('more')" id="mob-more" class="flex flex-col items-center justify-center gap-0.5 h-full"><svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.5 5.1-5.1 2.5 2.5-5.1 5.1-2.5Z"/><path d="M12 3v1.5M21 12h-1.5"/></svg><span data-i18n="more">More</span></button>
+    <div class="grid grid-cols-5 h-16 items-center text-[11px] text-slate-600 dark:text-slate-400">
+      <button onclick="switchTab('home')" id="mob-home" class="mob-nav-active flex flex-col items-center justify-center gap-0.5 h-full"><span class="text-lg leading-none">⌂</span><span>Home</span></button>
+      <button onclick="switchTab('surahs')" id="mob-quran" class="flex flex-col items-center justify-center gap-0.5 h-full"><span class="text-lg leading-none">📖</span><span>Quran</span></button>
+      <button onclick="switchTab('prayer')" id="mob-prayer" class="flex flex-col items-center justify-center gap-0.5 h-full"><span class="text-lg leading-none">🕌</span><span>Prayer</span></button>
+      <button onclick="switchTab('duas')" id="mob-duas" class="flex flex-col items-center justify-center gap-0.5 h-full"><span class="text-lg leading-none">🤲</span><span>Duas</span></button>
+      <button onclick="switchTab('more')" id="mob-more" class="flex flex-col items-center justify-center gap-0.5 h-full"><svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.5 5.1-5.1 2.5 2.5-5.1 5.1-2.5Z"/><path d="M12 3v1.5M21 12h-1.5"/></svg><span>More</span></button>
     </div>
   </nav>
 

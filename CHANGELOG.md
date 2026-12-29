@@ -126,9 +126,11 @@
 - Preserved existing Bengali Quran reader as the default and kept previous study features.
 
 
-## v84 — Dedicated Islamic Library & Bilingual UI
-- Added a separate Library navigation destination for QuranEnc, HadeethEnc and IslamHouse resources.
-- Moved the three API-based content cards out of the general Islamic Tools hub.
-- Added direct access to the three original English Quran PDF editions with separate version labels.
-- Added persistent English/Bangla interface-language preference in the header and Settings.
-- Preserved the existing Tools hub and previous Quran-Alo features.
+## v86 — Hadith Detail Interaction Fix (2026-12-29)
+- Fixed Hadith Library detail opening with delegated click handling so list buttons remain actionable after result re-renders.
+- Added robust support for common HadeethEnc response shapes and ID fields.
+- Improved detail view with Arabic text, translation, explanation, hints, narrator, grade and reference when supplied by the API.
+- Added a visible close action and scroll-to-detail behavior.
+- Improved empty/missing-ID and API error states.
+- Bumped service-worker app-shell and user-library caches to v86; preserved/migrated earlier user-library caches.
+- Validation: JavaScript syntax checks and ZIP integrity check passed. Live HadeethEnc API and physical Android interaction could not be tested in this environment.

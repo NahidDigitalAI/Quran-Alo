@@ -74,9 +74,3 @@ RELEASE 83 ADDITIONS
 - IslamHouse Books browser (API; language selection and client-side filtering).
 - Original English Quran translation PDFs stored separately under resources/quran-translations.
 - Six-hour localStorage API cache; service-worker API network-first with offline fallback.
-
-
-V84 additions:
-- Dedicated Islamic Content Library menu: QuranEnc translations, HadeethEnc Hadith, IslamHouse resources.
-- Three original English QuranEnc PDF editions accessible from the Library.
-- Persistent English/Bangla UI language preference (core navigation and new Library interface).
