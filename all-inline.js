@@ -456,7 +456,7 @@
     let cachedLoadedAyahs = null;
 
     function syncAyahDisplayModeButtons() {
-      ['bn', 'both', 'ar', 'ar-en'].forEach(m => {
+      ['bn', 'both', 'ar', 'ar-en', 'qe-en'].forEach(m => {
         const btn = document.getElementById('ayahMode-' + m);
         if (!btn) return;
         btn.className = m === ayahDisplayMode
@@ -466,7 +466,7 @@
     }
 
     function setAyahDisplayMode(mode) {
-      if (!['bn', 'both', 'ar', 'ar-en'].includes(mode)) return;
+      if (!['bn', 'both', 'ar', 'ar-en', 'qe-en'].includes(mode)) return;
       ayahDisplayMode = mode;
       localStorage.setItem('quranAloAyahDisplayMode_v1', mode);
       syncAyahDisplayModeButtons();
@@ -487,17 +487,19 @@
         const arText = payload.arAyahs && payload.arAyahs[i] ? payload.arAyahs[i].text : '';
         const bnText = payload.bnAyahs && payload.bnAyahs[i] ? payload.bnAyahs[i].text : item.text;
         const enText = payload.enAyahs && payload.enAyahs[i] ? payload.enAyahs[i].text : '';
+        const footnoteText = payload.footnotes && payload.footnotes[i] ? payload.footnotes[i] : (item.footnotes || '');
         const ayahNum = item.numberInSurah || (i + 1);
         const cardAr = ayahDisplayMode === 'bn' ? '' : arText;
-        const cardBn = ['ar','ar-en'].includes(ayahDisplayMode) ? '' : bnText;
-        const cardEn = ayahDisplayMode === 'ar-en' ? enText : '';
+        const cardBn = ['ar','ar-en','qe-en'].includes(ayahDisplayMode) ? '' : bnText;
+        const cardEn = ['ar-en','qe-en'].includes(ayahDisplayMode) ? enText : '';
+        const safeFootnote = String(footnoteText || '').replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
 
         const div = document.createElement('div');
         div.id = `ayah-card-${currentSurahNum}-${ayahNum}`;
         div.className = 'p-3.5 sm:p-4 rounded-2xl bg-emerald-50/60 dark:bg-slate-800/60 border border-emerald-100 dark:border-slate-700 space-y-2.5 overflow-hidden max-w-full transition-shadow';
         if (currentAudioMode === 'ayah' && currentAyahNum === ayahNum) div.classList.add('ayah-sync-active', 'ring-2', 'ring-amber-400', 'bg-amber-50', 'dark:bg-amber-950/40');
 
-        const arHtml = (ayahDisplayMode === 'both' || ayahDisplayMode === 'ar') && arText
+        const arHtml = (ayahDisplayMode === 'both' || ayahDisplayMode === 'ar' || ayahDisplayMode === 'qe-en') && arText
           ? `<div class="w-full overflow-x-auto"><p class="arabic-text text-xl sm:text-2xl text-right text-emerald-950 dark:text-amber-100">${arText}</p></div>`
           : '';
 
@@ -505,9 +507,10 @@
           ? `<p class="${ayahDisplayMode === 'bn' ? 'text-sm sm:text-lg font-medium leading-relaxed' : 'text-sm sm:text-base leading-relaxed'} text-slate-800 dark:text-slate-100 break-words">${bnText}</p>`
           : '';
 
-        const enHtml = ayahDisplayMode === 'ar-en' && enText
+        const enHtml = ['ar-en','qe-en'].includes(ayahDisplayMode) && enText
           ? `<p lang="en" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 break-words border-t border-emerald-100/80 dark:border-slate-700/70 pt-2">${enText}</p>`
           : '';
+        const footnoteHtml = ayahDisplayMode === 'qe-en' && safeFootnote ? `<details class="text-xs border-t border-amber-200 dark:border-slate-700 pt-2"><summary class="cursor-pointer font-bold text-amber-800 dark:text-amber-300">QuranEnc footnotes</summary><p class="mt-2 leading-6 text-slate-600 dark:text-slate-300">${safeFootnote}</p></details>` : '';
 
         const safeAr = String(cardAr).replace(/'/g, "\\'").replace(/"/g, '&quot;');
         const safeBn = String(cardBn).replace(/'/g, "\\'").replace(/"/g, '&quot;');
@@ -527,6 +530,7 @@
           ${arHtml}
           ${bnHtml}
           ${enHtml}
+          ${footnoteHtml}
         `;
         container.appendChild(div);
       });
@@ -549,6 +553,29 @@
           const arAyahs = data.data.ayahs || [];
           cachedLoadedSurahNum = currentSurahNum;
           cachedLoadedAyahs = { primaryAyahs: arAyahs, arAyahs: arAyahs, bnAyahs: [] };
+          renderLoadedAyahsList(cachedLoadedAyahs);
+        } else if (ayahDisplayMode === 'qe-en') {
+          const translationKey = localStorage.getItem('qaloQuranEncTranslationKey_v1') || 'english_saheeh';
+          const [arRes, qeRes] = await Promise.all([
+            fetch(`https://api.alquran.cloud/v1/surah/${currentSurahNum}/quran-uthmani`),
+            fetch(`https://quranenc.com/api/v1/translation/sura/${encodeURIComponent(translationKey)}/${currentSurahNum}`)
+          ]);
+          if (!arRes.ok || !qeRes.ok) throw new Error('QuranEnc request failed');
+          const arData = await arRes.json();
+          const qeData = await qeRes.json();
+          const arAyahs = arData.data?.ayahs || [];
+          const rows = Array.isArray(qeData.result) ? qeData.result : (Array.isArray(qeData.data) ? qeData.data : []);
+          if (!rows.length) throw new Error('QuranEnc returned no ayahs');
+          const enAyahs = rows.map((row, i) => ({
+            numberInSurah: Number(row.aya || row.aya_number || row.ayah || (i + 1)),
+            text: String(row.translation || row.text || row.aya_text || '' )
+          }));
+          const footnotes = rows.map(row => {
+            const f = row.footnotes || row.footnote || row.notes || '';
+            return Array.isArray(f) ? f.map(x => typeof x === 'string' ? x : (x.text || x.note || '')).filter(Boolean).join('\n') : (typeof f === 'string' ? f : '');
+          });
+          cachedLoadedSurahNum = currentSurahNum;
+          cachedLoadedAyahs = { primaryAyahs: arAyahs, arAyahs, bnAyahs: [], enAyahs, footnotes };
           renderLoadedAyahsList(cachedLoadedAyahs);
         } else if (ayahDisplayMode === 'ar-en') {
           const res = await fetch(`https://api.alquran.cloud/v1/surah/${currentSurahNum}/editions/quran-uthmani,en.sahih`);
@@ -6453,7 +6480,7 @@
     {q:'কুরআনের প্রথম সূরা কোনটি?',o:['আল-বাকারা','আল-ফাতিহা','আল-ইখলাস','আন-নাস'],a:1,e:'মুসহাফের শুরুতে সূরা আল-ফাতিহা রয়েছে।'}
   ];
   let quizIndex=0,quizScore=0,quizLocked=false;
-  window.openQaloTool=function(kind){const host=$('qaloToolWorkspace'),title=$('qaloToolTitle'),content=$('qaloToolContent');if(!host||!content){console.error('Quran Alo tools workspace is missing');return;}host.classList.remove('hidden');const titles={qibla:'Qibla Compass',learn:'Interactive Learning',word:'Word-by-Word Translation',calendar:'Islamic Calendar',masala:'Masala Search',offline:'Offline Library',quiz:'Islamic Quiz',assistant:'Quran Study Assistant',tajweed:'Tajweed Learning',academy:'Quran Academy'};title.textContent=titles[kind]||'Islamic Tools';const eyebrow=$('qaloToolEyebrow');if(eyebrow)eyebrow.textContent='QURAN ALO · '+String(kind).toUpperCase();content.innerHTML='';
+  window.openQaloTool=function(kind){const host=$('qaloToolWorkspace'),title=$('qaloToolTitle'),content=$('qaloToolContent');if(!host||!content){console.error('Quran Alo tools workspace is missing');return;}host.classList.remove('hidden');const titles={qibla:'Qibla Compass',learn:'Interactive Learning',word:'Word-by-Word Translation',calendar:'Islamic Calendar',masala:'Masala Search',offline:'Offline Library',quiz:'Islamic Quiz',assistant:'Quran Study Assistant',tajweed:'Tajweed Learning',academy:'Quran Academy',hadith:'Hadith Library',library:'Islamic Content Library',quranenc:'QuranEnc English Translations'};title.textContent=titles[kind]||'Islamic Tools';const eyebrow=$('qaloToolEyebrow');if(eyebrow)eyebrow.textContent='QURAN ALO · '+String(kind).toUpperCase();content.innerHTML='';
     try {
       if(kind==='qibla') renderQibla(content);
       else if(kind==='learn') renderLessons(content);
@@ -6465,11 +6492,54 @@
       else if(kind==='assistant') renderStudyAssistant(content);
       else if(kind==='tajweed') renderTajweed(content);
       else if(kind==='academy') renderAcademy(content);
+      else if(kind==='hadith') renderHadithLibrary(content);
+      else if(kind==='library') renderIslamicLibrary(content);
+      else if(kind==='quranenc') renderQuranEncLibrary(content);
       else content.textContent='এই টুলটি পাওয়া যায়নি।';
     } catch(err) { console.error('Quran Alo tool error:',kind,err); content.innerHTML='<div class="p-4 rounded-xl bg-amber-50 text-amber-900 text-sm">এই টুলটি চালু করা যায়নি। পেজটি Refresh করে আবার চেষ্টা করুন।</div>'; }
     host.scrollIntoView({behavior:'smooth',block:'start'});
   };
   window.closeQaloTool=function(){ $('qaloToolWorkspace')?.classList.add('hidden'); };
+  // Official public Islamic content APIs. No API key required; preserve original wording and attribution.
+  const QALO_API_CACHE_TTL = 6 * 60 * 60 * 1000;
+  async function qaloApiGet(url, cacheKey) {
+    const cached = read('qaloRemoteContentCache_v1', {});
+    const hit = cached[cacheKey];
+    if (hit && Date.now() - hit.savedAt < QALO_API_CACHE_TTL) return hit.data;
+    const response = await fetch(url, { headers: { 'Accept': 'application/json' } });
+    if (response.status === 204 || response.status === 404) return null;
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    cached[cacheKey] = { savedAt: Date.now(), data };
+    const keys = Object.keys(cached);
+    if (keys.length > 80) keys.sort((a,b) => cached[a].savedAt - cached[b].savedAt).slice(0, keys.length - 80).forEach(k => delete cached[k]);
+    write('qaloRemoteContentCache_v1', cached);
+    return data;
+  }
+  const qaloApiError = (label, err) => `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 text-sm">${safe(label)} এখন লোড করা যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন। <span class="block text-xs mt-1">${safe(err?.message || '')}</span></div>`;
+  function renderQuranEncLibrary(host) {
+    host.innerHTML = `<div class="rounded-2xl bg-emerald-950 text-white p-4"><b class="text-lg">QuranEnc · English translations</b><p class="text-sm text-emerald-100 mt-1">QuranEnc থেকে অনুবাদের তালিকা ও সংস্করণ তথ্য সরাসরি লোড করুন। মূল অনুবাদ অপরিবর্তিত রাখা হয়।</p></div><div class="grid sm:grid-cols-2 gap-2"><label class="text-sm">Translation<select id="qeTranslationSelect" class="mt-1 w-full p-3 rounded-xl border bg-white text-slate-900"></select></label><label class="text-sm">Surah<select id="qeSurahSelect" class="mt-1 w-full p-3 rounded-xl border bg-white text-slate-900">${SURAHS.map(x=>`<option value="${x[0]}">${x[0]}. ${safe(x[1])}</option>`).join('')}</select></label></div><div class="flex flex-wrap gap-2"><button id="qeLoadBtn" class="px-4 py-3 rounded-xl bg-emerald-700 text-white font-bold">Load in Quran reader</button><button id="qeRefreshBtn" class="px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">Refresh translations</button></div><div id="qeMeta" class="text-xs text-slate-500">Translation metadata is loaded from QuranEnc.</div><div class="text-xs leading-6 text-slate-500">Source: <a class="underline" href="https://quranenc.com" target="_blank" rel="noopener">QuranEnc.com</a>. Translation wording must not be modified; always display its version and publisher. API content may be cached on this device.</div>`;
+    const select=$('qeTranslationSelect'),meta=$('qeMeta');
+    const load=async()=>{meta.textContent='Loading official English translation list…';try{const data=await qaloApiGet('https://quranenc.com/api/v1/translations/list/en/?localization=en','quranenc-translations-en');const arr=data?.translations||[];if(!arr.length)throw new Error('No English translations found');select.innerHTML=arr.map(x=>`<option value="${safe(x.key)}">${safe(x.title||x.key)} · ${safe(x.version||'version n/a')}</option>`).join('');const saved=localStorage.getItem('qaloQuranEncTranslationKey_v1');if(saved&&arr.some(x=>x.key===saved))select.value=saved;const update=()=>{const t=arr.find(x=>x.key===select.value)||arr[0];meta.textContent=`Publisher: QuranEnc.com • Version: ${t.version||'not supplied'} • Updated: ${t.last_update?new Date(t.last_update*1000).toLocaleDateString():'not supplied'}`;};select.onchange=update;update();}catch(e){meta.textContent='Translation list could not be loaded. A documented fallback key may still work.';select.innerHTML='<option value="english_saheeh">English Saheeh (fallback)</option>';}};
+    $('qeLoadBtn').onclick=()=>{if(!select.value)return;localStorage.setItem('qaloQuranEncTranslationKey_v1',select.value);const sn=Number($('qeSurahSelect').value)||1;switchTab('surahs');openSurahDetail(sn,'ayahs');setAyahDisplayMode('qe-en');};
+    $('qeRefreshBtn').onclick=async()=>{const c=read('qaloRemoteContentCache_v1',{});delete c['quranenc-translations-en'];write('qaloRemoteContentCache_v1',c);await load();};load();
+  }
+  function renderHadithLibrary(host) {
+    host.innerHTML = `<div class="rounded-2xl bg-emerald-950 text-white p-4"><b class="text-lg">Hadith Library · HadeethEnc</b><p class="text-sm text-emerald-100 mt-1">বাংলা হাদীস, ব্যাখ্যা, মান/গ্রেড ও রেফারেন্স—অফিসিয়াল API থেকে।</p></div><div class="flex flex-wrap gap-2"><input id="hadithSearchInput" class="flex-1 min-w-[180px] p-3 rounded-xl border bg-transparent" placeholder="হাদীস খুঁজুন (কমপক্ষে ৩ অক্ষর)"><button id="hadithSearchBtn" class="px-4 py-3 rounded-xl bg-emerald-700 text-white font-bold">Search</button></div><label class="block text-sm">Category<select id="hadithCategorySelect" class="mt-1 w-full p-3 rounded-xl border bg-white text-slate-900"><option value="">সব বিভাগ লোড হচ্ছে…</option></select></label><div id="hadithStatus" class="text-xs text-slate-500" aria-live="polite"></div><div id="hadithResults" class="space-y-2"></div><div id="hadithDetail" class="space-y-3"></div><p class="text-[11px] text-slate-500">Source: HadeethEnc.com · API language: bn. হাদীসের মূল লেখা, ব্যাখ্যা, গ্রেড ও রেফারেন্স আলাদা করে দেখানো হবে।</p>`;
+    const status=$('hadithStatus'),results=$('hadithResults'),detail=$('hadithDetail'),cat=$('hadithCategorySelect');
+    const showDetail=async id=>{detail.innerHTML='<p class="text-sm">হাদীসের বিস্তারিত লোড হচ্ছে…</p>';try{const d=await qaloApiGet(`https://hadeethenc.com/api/v1/hadeeths/one/?id=${encodeURIComponent(id)}&language=bn`,'hadith-bn-'+id);if(!d)throw new Error('No detail');const title=d.title||d.hadeeth_title||'Hadith';const ar=d.hadeeth_ar||d.arabic_text||d.hadith_ar||'';const text=d.hadeeth||d.hadith_text||d.translation||'';const exp=d.explanation||d.explanation_text||'';const grade=d.grade||d.hadeeth_grade||'';const ref=d.reference||d.attribution||d.source||'';detail.innerHTML=`<article class="p-4 rounded-2xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-800 space-y-3"><h4 class="font-extrabold text-emerald-900 dark:text-emerald-200">${safe(title)}</h4>${ar?`<p dir="rtl" class="arabic-text text-xl leading-loose text-right">${safe(ar)}</p>`:''}<div class="text-sm leading-7 whitespace-pre-line">${safe(text)}</div>${exp?`<div class="pt-3 border-t border-emerald-100 dark:border-slate-700"><b class="text-sm">ব্যাখ্যা</b><p class="text-sm leading-7 mt-1 whitespace-pre-line">${safe(exp)}</p></div>`:''}<div class="flex flex-wrap gap-2 text-xs"><span class="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-slate-700">Grade: ${safe(grade||'Not supplied')}</span><span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-700">Reference: ${safe(ref||'Not supplied')}</span></div><p class="text-[11px] text-slate-500">Source: HadeethEnc.com · এই অনুবাদ ও ব্যাখ্যা HadeethEnc-এর প্রকাশিত কনটেন্ট।</p></article>`;}catch(e){detail.innerHTML=qaloApiError('হাদীসের বিস্তারিত',e);}};
+    const showList=async url=>{results.innerHTML='<p class="text-sm">হাদীস লোড হচ্ছে…</p>';detail.innerHTML='';try{const d=await qaloApiGet(url,'hadith-list-'+url);const arr=Array.isArray(d)?d:(d?.data||[]);if(!arr.length){results.textContent='এই বিভাগে বাংলা কনটেন্ট পাওয়া যায়নি।';return;}results.innerHTML=arr.map(x=>`<button class="w-full text-left p-3 rounded-xl border border-emerald-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-slate-800" data-hid="${safe(x.id)}"><b class="text-sm">${safe(x.title||'Hadith')}</b><span class="block text-xs text-slate-500 mt-1">বিস্তারিত পড়ুন →</span></button>`).join('');results.querySelectorAll('[data-hid]').forEach(b=>b.onclick=()=>showDetail(b.dataset.hid));}catch(e){results.innerHTML=qaloApiError('হাদীসের তালিকা',e);}};
+    $('hadithSearchBtn').onclick=async()=>{const q=$('hadithSearchInput').value.trim();if(q.length<3){status.textContent='কমপক্ষে ৩ অক্ষরের শব্দ লিখুন।';return;}status.textContent='HadeethEnc-এ খোঁজা হচ্ছে…';try{const d=await qaloApiGet(`https://hadeethenc.com/api/v1/hadeeths/search/?phrase=${encodeURIComponent(q)}&language=bn`,'hadith-search-bn-'+q.toLowerCase());const arr=Array.isArray(d)?d:[];if(!arr.length){results.textContent='কোনো ফল পাওয়া যায়নি।';return;}results.innerHTML=arr.map(x=>`<button class="w-full text-left p-3 rounded-xl border border-emerald-100 dark:border-slate-700" data-hid="${safe(x.id)}"><b class="text-sm">${safe(x.title||'Hadith')}</b><span class="block text-xs text-slate-500 mt-1">${safe(x.hadith_text||'')}</span></button>`).join('');results.querySelectorAll('[data-hid]').forEach(b=>b.onclick=()=>showDetail(b.dataset.hid));status.textContent=arr.length+'টি ফল পাওয়া গেছে।';}catch(e){results.innerHTML=qaloApiError('Search',e);}};
+    $('hadithSearchInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('hadithSearchBtn').click();});
+    (async()=>{try{const d=await qaloApiGet('https://hadeethenc.com/api/v1/categories/roots/?language=bn','hadith-bn-root-categories');const arr=Array.isArray(d)?d:[];cat.innerHTML='<option value="">বিভাগ নির্বাচন করুন</option>'+arr.map(x=>`<option value="${safe(x.id)}">${safe(x.title)} (${safe(x.hadeeths_count||'')})</option>`).join('');status.textContent=arr.length+'টি প্রধান বিভাগ লোড হয়েছে।';cat.onchange=()=>{if(cat.value)showList(`https://hadeethenc.com/api/v1/hadeeths/list/?language=bn&category_id=${encodeURIComponent(cat.value)}&page=1&per_page=20`);};}catch(e){cat.innerHTML='<option value="">Category API unavailable</option>';status.textContent='বিভাগ লোড হয়নি; Search ব্যবহার করে চেষ্টা করুন।';}})();
+  }
+  function renderIslamicLibrary(host) {
+    host.innerHTML = `<div class="rounded-2xl bg-emerald-950 text-white p-4"><b class="text-lg">IslamHouse · Digital Library</b><p class="text-sm text-emerald-100 mt-1">Books and Islamic learning resources loaded from the public IslamHouse API.</p></div><div class="flex flex-wrap gap-2"><select id="ihLanguage" class="p-3 rounded-xl border bg-white text-slate-900"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option></select><button id="ihLoadBooks" class="px-4 py-3 rounded-xl bg-emerald-700 text-white font-bold">Load Books</button></div><div class="rounded-2xl border border-amber-200 dark:border-slate-700 p-3 space-y-2"><b class="text-sm text-emerald-900 dark:text-emerald-200">English Quran PDF Editions · QuranEnc</b><p class="text-xs text-slate-500">তোমার দেওয়া তিনটি মূল সংস্করণ আলাদা রাখা হয়েছে; প্রতিটি PDF অপরিবর্তিত।</p><div class="grid sm:grid-cols-3 gap-2"><a class="p-3 rounded-xl bg-emerald-50 dark:bg-slate-800 text-sm font-bold text-emerald-800 dark:text-emerald-200" href="./resources/quran-translations/english_rwwad.mobile.pdf" target="_blank" rel="noopener">Mobile Edition · v1.0.22 ↗</a><a class="p-3 rounded-xl bg-emerald-50 dark:bg-slate-800 text-sm font-bold text-emerald-800 dark:text-emerald-200" href="./resources/quran-translations/english_rwwad.pdf" target="_blank" rel="noopener">Rowad Edition · v1.0.19 ↗</a><a class="p-3 rounded-xl bg-emerald-50 dark:bg-slate-800 text-sm font-bold text-emerald-800 dark:text-emerald-200" href="./resources/quran-translations/english_rwwad.pure.pdf" target="_blank" rel="noopener">Pure Edition · v1.0.22 ↗</a></div><p class="text-[10px] text-slate-500">Publisher/source: QuranEnc.com and the publishers identified inside each edition. See resources/quran-translations/README.md.</p></div><input id="ihFilter" class="w-full p-3 rounded-xl border bg-transparent" placeholder="এই পেজের বইয়ের মধ্যে খুঁজুন…"><div id="ihStatus" class="text-xs text-slate-500"></div><div id="ihResults" class="grid sm:grid-cols-2 gap-3"></div><div class="text-xs text-slate-500">Source: <a class="underline" href="https://islamhouse.com" target="_blank" rel="noopener">IslamHouse.com</a> · Public API. Content is displayed with its source and original links.</div>`;
+    const out=$('ihResults'),status=$('ihStatus');let items=[];
+    const draw=()=>{const q=$('ihFilter').value.trim().toLowerCase();const list=items.filter(x=>String(x.title||x.name||'').toLowerCase().includes(q)||String(x.description||'').toLowerCase().includes(q));out.innerHTML=list.length?list.map(x=>{const title=x.title||x.name||'Islamic resource';const desc=x.description||x.brief||'';const url=x.url||x.link||x.item_url||'';return `<article class="p-3 rounded-2xl border border-emerald-100 dark:border-slate-700 bg-white dark:bg-slate-800"><b class="text-sm text-emerald-900 dark:text-emerald-200">${safe(title)}</b><p class="text-xs leading-6 mt-2 text-slate-600 dark:text-slate-300">${safe(desc).slice(0,420)}</p>${url?`<a class="inline-block mt-3 text-sm font-bold text-emerald-700 dark:text-emerald-300 underline" href="${safe(url)}" target="_blank" rel="noopener">Open source ↗</a>`:''}<p class="text-[10px] text-slate-500 mt-2">Source: IslamHouse.com</p></article>`;}).join(''):'<p class="text-sm text-slate-500">কোনো বই পাওয়া যায়নি বা filter-এর সঙ্গে মেলেনি।</p>';};
+    const load=async()=>{const lang=$('ihLanguage').value;status.textContent='IslamHouse থেকে বই লোড হচ্ছে…';out.innerHTML='';try{const d=await qaloApiGet(`https://api3.islamhouse.com/v3/paV29H2gm56kvLPy/main/books/${lang}/${lang}/1/20/json`,'islamhouse-books-'+lang);items=Array.isArray(d)?d:(d?.data||d?.items||d?.books||[]);if(!items.length)throw new Error('No books in response');draw();status.textContent=items.length+'টি বই/রিসোর্স লোড হয়েছে।';}catch(e){status.textContent='এই মুহূর্তে বইয়ের তালিকা লোড হয়নি।';out.innerHTML=qaloApiError('IslamHouse Books',e);}};
+    $('ihLoadBooks').onclick=load;$('ihFilter').oninput=draw;load();
+  }
   function renderQibla(host){
     if(window.__qaloQiblaCleanup){window.__qaloQiblaCleanup();window.__qaloQiblaCleanup=null;}
     host.innerHTML=`<div class="text-center space-y-3"><p class="text-sm text-slate-600 dark:text-slate-300">প্রথমে GPS দিয়ে আপনার অবস্থান থেকে কিবলার bearing বের হবে। এরপর ফোনের compass sensor পাওয়া গেলে তীরটি ফোন ঘোরানোর সঙ্গে ঘুরবে।</p><div class="mx-auto w-56 h-56 rounded-full border-8 border-emerald-100 dark:border-emerald-900 bg-emerald-50 dark:bg-slate-800 relative grid place-items-center"><div class="absolute inset-3 rounded-full border border-dashed border-emerald-300"></div><span class="absolute top-2 font-bold text-xs">N</span><div id="qiblaNeedle" class="absolute w-2 h-24 origin-bottom bottom-1/2 rounded-full bg-rose-500" style="transform:rotate(0deg)"></div><div class="absolute w-4 h-4 rounded-full bg-amber-400 border-2 border-white"></div><span class="absolute bottom-3 text-[10px] font-bold text-emerald-800 dark:text-emerald-200">কাবা</span></div><div id="qiblaResult" aria-live="polite" class="font-bold text-emerald-800 dark:text-emerald-200">অবস্থান নির্ণয় করা হয়নি</div><div id="qiblaSensorStatus" class="text-xs text-slate-500">GPS ও compass এখনো চালু হয়নি</div><button id="qiblaStartBtn" class="px-5 py-3 rounded-xl bg-emerald-700 text-white font-bold">GPS ও Compass চালু করুন</button><p class="text-[11px] text-slate-500">HTTPS-এ খুলুন, Location permission দিন, ফোনের Location/GPS চালু রাখুন। Compass কাজ না করলে ফোনটি ৮ আকৃতিতে কয়েকবার নেড়ে ক্যালিব্রেট করুন।</p></div>`;
@@ -6538,7 +6608,7 @@
   function renderMasala(host){host.innerHTML=`<input id="masalaSearch" oninput="filterQaloMasala()" class="w-full p-3 rounded-xl border border-emerald-200 dark:border-slate-700 bg-transparent" placeholder="মাসআলা খুঁজুন: ওযু, রোজা, নামাজ…"><div id="masalaResults" class="space-y-3"></div><p class="text-[11px] text-slate-500">এটি প্রাথমিক তথ্যভান্ডার, ফতোয়া নয়। বাংলাদেশে প্রচলিত হানাফি মতকে প্রাধান্য দেওয়া হয়েছে; মাজহাবভেদে মতপার্থক্য থাকতে পারে। ব্যক্তিগত ঘটনার জন্য যোগ্য আলেম/মুফতির সঙ্গে কথা বলুন।</p>`;window.filterQaloMasala();}
   window.filterQaloMasala=function(){const q=($('masalaSearch')?.value||'').trim().toLowerCase(),out=$('masalaResults');if(!out)return;const arr=masalas.filter(x=>(x.q+x.a+x.c).toLowerCase().includes(q));out.innerHTML=arr.length?arr.map(x=>`<details class="p-4 rounded-2xl border border-emerald-100 dark:border-slate-700 bg-white dark:bg-slate-800"><summary class="font-bold cursor-pointer text-emerald-900 dark:text-emerald-200">${safe(x.q)} <span class="text-xs font-normal text-slate-500">· ${safe(x.c)}</span></summary><p class="text-sm leading-7 mt-3">${safe(x.a)}</p><p class="text-[11px] text-amber-700 dark:text-amber-300 mt-2">${safe(x.r)}</p></details>`).join(''):'<p class="text-sm text-slate-500 py-5 text-center">কোনো ফল পাওয়া যায়নি।</p>';};
   async function renderOffline(host){
-    const cacheName='quran-alo-user-library-v82';
+    const cacheName='quran-alo-user-library-v83';
     const items=[['./','App home'],['./index.html','Quran Alo app'],['./all-inline.js','App interactions'],['./manifest.json','App manifest'],['./sw.js','Service worker'],['./surah-pdfs.json','Surah PDF index'],['./icons/icon-192.png','App icon'],['./icons/icon-512.png','Large app icon']];
     host.innerHTML=`<div class="rounded-2xl bg-emerald-950 text-white p-4"><b class="text-lg">Offline Library</b><p class="text-sm text-emerald-100 mt-1">অ্যাপের প্রয়োজনীয় ফাইল এবং এই ডিভাইসে আগে খোলা/ক্যাশ হওয়া Quran API content অফলাইনে ব্যবহারের জন্য রাখুন।</p></div><div class="grid grid-cols-2 gap-2"><div class="p-3 rounded-xl bg-emerald-50 dark:bg-slate-800"><p class="text-xs text-slate-500">Network</p><b id="offlineNetwork">Checking…</b></div><div class="p-3 rounded-xl bg-emerald-50 dark:bg-slate-800"><p class="text-xs text-slate-500">Saved app files</p><b id="offlineCount">—</b></div></div><div class="flex flex-wrap gap-2"><button id="offlineSaveBtn" class="px-4 py-3 rounded-xl bg-emerald-700 text-white font-bold">Save app for offline</button><button id="offlineCheckBtn" class="px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">Refresh status</button></div><div id="offlineStatus" class="text-sm text-slate-600 dark:text-slate-300" aria-live="polite"></div><p class="text-[11px] text-slate-500">নোট: এই অপশন অ্যাপ শেল ও আগে ক্যাশ হওয়া API/PDF কনটেন্ট সংরক্ষণে সহায়তা করে। প্রথমবারের জন্য সম্পূর্ণ Quran translation, Tafsir বা সব audio স্বয়ংক্রিয়ভাবে download করে না। নির্বাচিত PDF আলাদাভাবে খুলে download/cache করতে হতে পারে।</p>`;
     const refresh=async()=>{const keys=await caches.keys();let count=0;for(const k of keys){if(k.startsWith('quran-alo-')){try{count+=(await (await caches.open(k)).keys()).length;}catch(_){}}}const net=$('offlineNetwork'),num=$('offlineCount');if(net)net.textContent=navigator.onLine?'Online':'Offline';if(num)num.textContent=String(count)+' cached items';};

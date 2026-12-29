@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Quran Alo — Your Complete Quran Companion",
   "short_name": "Quran Alo",
-  "description": "The Holy Quran with Arabic text, Bengali translation and detailed explanations, 114 Surahs, prayer times, duas, tasbih and learning resources.",
+  "description": "The Holy Quran with Arabic text, Bengali and English translations, Hadith library, Islamic resources, prayer times, duas, tasbih and learning tools.",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",

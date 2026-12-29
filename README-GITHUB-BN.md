@@ -41,3 +41,20 @@ Prayer সেকশনে প্রথমে জেলার নামাযে�
 - Prayer card refresh-এর invalid selector ঠিক করা হয়েছে।
 - Service worker v78 app shell-এ `all-inline.js` precache করে এবং আগের Offline Library cache migrate করে।
 - ২০টি tab, ২৮৫টি static HTML event handler এবং ৫৮টি generated-template handler source/runtime harness-এ যাচাই করা হয়েছে।
+
+
+## v83: নতুন API ও PDF রিসোর্স
+- QuranEnc English translation reader: Tools → QuranEnc Translations → অনুবাদ ও সূরা নির্বাচন → Load in Quran reader।
+- Hadith Library: Tools → Hadith Library।
+- IslamHouse Library: Tools → IslamHouse Library।
+- তিনটি মূল PDF `resources/quran-translations/` ফোল্ডারে অপরিবর্তিতভাবে রাখা হয়েছে; ফোল্ডারের README-তে publisher/version তথ্য আছে।
+- API content ছয় ঘণ্টা ডিভাইসে cache হয়; প্রথমবার ব্যবহার করতে internet প্রয়োজন।
+
+
+## GitHub-এ v83 আপলোড
+1. `Quran-Alo-Ultimate-Premium-v83.zip` Extract করুন।
+2. GitHub repository `NahidDigitalAI/Quran-Alo`-এর `main` branch খুলে **Add file → Upload files** নির্বাচন করুন।
+3. Extract করা ফোল্ডারের ভেতরের সব ফাইল/ফোল্ডার আপলোড করুন—বিশেষ করে `index.html`, `all-inline.js`, `sw.js` root-এ এবং `resources/quran-translations/` ফোল্ডারটি একই নামে রাখুন।
+4. Commit changes দিন। GitHub Pages/Vercel repository-র সঙ্গে যুক্ত থাকলে deployment স্বয়ংক্রিয়ভাবে শুরু হবে।
+
+**গুরুত্বপূর্ণ:** PDF ফাইলগুলো 25 MB-এর নিচে আলাদা আলাদা; ZIP-টিকে repository root-এ একটিমাত্র archive হিসেবে রাখলে ওয়েব অ্যাপের relative PDF links কাজ করবে না। ZIP Extract করে তার ভেতরের ফাইলগুলো repository root-এ upload করতে হবে।

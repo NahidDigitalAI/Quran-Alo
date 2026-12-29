@@ -1,13 +1,16 @@
-/* Quran Alo Service Worker — release 75
+/* Quran Alo Service Worker — release 83
  * Bump STATIC_CACHE when publishing a new app shell so installed users receive updates.
  */
-const STATIC_CACHE = 'quran-alo-static-v75';
+const STATIC_CACHE = 'quran-alo-static-v83';
+const USER_LIBRARY_CACHE = 'quran-alo-user-library-v83';
 const API_CACHE = 'quran-alo-api-v2';
+const PREVIOUS_USER_LIBRARY_CACHES = ['quran-alo-user-library-v82','quran-alo-user-library-v81','quran-alo-user-library-v80','quran-alo-user-library-v79','quran-alo-user-library-v78'];
 const PDF_CACHE = 'quran-alo-offline-pdfs-v1';
 
 const APP_SHELL = [
   './',
   './index.html',
+  './all-inline.js',
   './manifest.json',
   './surah-pdfs.json',
   './favicon.ico',
@@ -37,8 +40,21 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keep = new Set([STATIC_CACHE, API_CACHE, PDF_CACHE]);
     const keys = await caches.keys();
+    // Migrate saved offline resources from the two previous releases before cleanup.
+    for (const legacyUserCache of [...PREVIOUS_USER_LIBRARY_CACHES, 'quran-alo-user-library-v77']) {
+      if (!keys.includes(legacyUserCache)) continue;
+      const oldCache = await caches.open(legacyUserCache);
+      const newCache = await caches.open(USER_LIBRARY_CACHE);
+      for (const request of await oldCache.keys()) {
+        if (!(await newCache.match(request))) {
+          const response = await oldCache.match(request);
+          if (response) await newCache.put(request, response);
+        }
+      }
+      await caches.delete(legacyUserCache);
+    }
+    const keep = new Set([STATIC_CACHE, API_CACHE, PDF_CACHE, USER_LIBRARY_CACHE]);
     await Promise.all(keys.filter((key) => key.startsWith('quran-alo-') && !keep.has(key)).map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
@@ -82,7 +98,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Quran and prayer APIs: network-first with cached response fallback.
-  if (url.hostname.includes('api.alquran.cloud') || url.hostname.includes('api.aladhan.com') || url.hostname.includes('cdn.jsdelivr.net')) {
+  if (url.hostname.includes('api.alquran.cloud') || url.hostname.includes('api.aladhan.com') || url.hostname.includes('cdn.jsdelivr.net') || url.hostname.includes('quranenc.com') || url.hostname.includes('hadeethenc.com') || url.hostname.includes('api3.islamhouse.com')) {
     event.respondWith((async () => {
       const cache = await caches.open(API_CACHE);
       try {

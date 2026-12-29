@@ -1159,6 +1159,7 @@ button[onclick="openGlobalSearch()"]:active .qalo-search-icon{transform:scale(.8
                 <button type="button" onclick="setAyahDisplayMode('both')" id="ayahMode-both" class="px-2.5 py-1 rounded-lg font-semibold text-slate-700 dark:text-slate-200 transition">আরবি + বাংলা</button>
                 <button type="button" onclick="setAyahDisplayMode('ar')" id="ayahMode-ar" class="px-2.5 py-1 rounded-lg font-semibold text-slate-700 dark:text-slate-200 transition">শুধু আরবি</button>
                 <button type="button" onclick="setAyahDisplayMode('ar-en')" id="ayahMode-ar-en" class="px-2.5 py-1 rounded-lg font-semibold text-slate-700 dark:text-slate-200 transition">Arabic + English</button>
+                <button type="button" onclick="setAyahDisplayMode('qe-en')" id="ayahMode-qe-en" class="px-2.5 py-1 rounded-lg font-semibold text-slate-700 dark:text-slate-200 transition">QuranEnc English</button>
               </div>
               <button type="button" id="hifzPracticeBtn" onclick="toggleHifzPractice()" class="bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 text-xs px-3 py-2 rounded-xl font-bold border border-amber-200 dark:border-amber-800">🧠 মুখস্থ অনুশীলন</button>
               <button type="button" onclick="openQaloStudyNotes()" class="bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 text-xs px-3 py-2 rounded-xl font-bold border border-amber-200 dark:border-amber-800">📝 My Study Notes</button>
@@ -1801,6 +1802,9 @@ button[onclick="openGlobalSearch()"]:active .qalo-search-icon{transform:scale(.8
         <button class="more-hub-card" onclick="openQaloTool('assistant')"><span>🔎</span><b>Quran Study Assistant</b><small>বিষয় ও আয়াতের রেফারেন্স খুঁজুন</small></button>
         <button class="more-hub-card" onclick="openQaloTool('tajweed')"><span>🎨</span><b>Tajweed Learning</b><small>তাজবীদের নিয়ম ও উদাহরণ</small></button>
         <button class="more-hub-card" onclick="openQaloTool('academy')"><span>🎓</span><b>Quran Academy</b><small>লেভেলভিত্তিক কুইজ ও অনুশীলন</small></button>
+        <button class="more-hub-card" onclick="openQaloTool('quranenc')"><span>📖</span><b>QuranEnc Translations</b><small>English translation & footnotes</small></button>
+        <button class="more-hub-card" onclick="openQaloTool('hadith')"><span>📜</span><b>Hadith Library</b><small>বাংলা হাদীস, ব্যাখ্যা ও রেফারেন্স</small></button>
+        <button class="more-hub-card" onclick="openQaloTool('library')"><span>📚</span><b>IslamHouse Library</b><small>বই ও ইসলামিক রিসোর্স</small></button>
       </div>
       <div id="qaloToolWorkspace" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-emerald-100 dark:border-slate-700 p-4 sm:p-6 shadow-sm space-y-4">
         <div class="flex items-center justify-between gap-3"><div><p id="qaloToolEyebrow" class="text-[10px] uppercase tracking-widest text-emerald-700 dark:text-emerald-300 font-bold">QURAN ALO</p><h3 id="qaloToolTitle" class="text-xl font-extrabold text-emerald-950 dark:text-emerald-200">Tool</h3></div><button onclick="closeQaloTool()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm">বন্ধ করুন ✕</button></div>

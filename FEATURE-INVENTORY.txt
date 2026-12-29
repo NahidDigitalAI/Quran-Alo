@@ -66,3 +66,11 @@ V82 PREMIUM LEARNING EXPANSION
 - Quran Knowledge Academy: 3 levels, quiz feedback, local score history
 - Offline Library: app-shell save/status and existing cached-content visibility; not a full Quran/audio bulk downloader
 - Existing v81 study notes and all earlier features retained
+
+
+RELEASE 83 ADDITIONS
+- QuranEnc English translation list + per-surah translation reader mode + footnotes (API).
+- HadeethEnc Bangla categories, search, Hadith details/explanation/grade/reference (API).
+- IslamHouse Books browser (API; language selection and client-side filtering).
+- Original English Quran translation PDFs stored separately under resources/quran-translations.
+- Six-hour localStorage API cache; service-worker API network-first with offline fallback.
